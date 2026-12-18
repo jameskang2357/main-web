@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>James Kang | Data Infrastructure Engineer</title>
+<meta name="description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<link rel="canonical" href="https://thejameskang.com/">
+<meta property="og:title" content="James Kang | Data Infrastructure Engineer">
+<meta property="og:description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thejameskang.com/">
+
+
+<style>
+:root{font-synthesis:none}html{-webkit-text-size-adjust:100%}
+:root{
+  --paper:#f8f7f2;--ink:#202220;--muted:#575b56;--line:#cfcec6;--signal:#ef4e25;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--signal);outline-offset:6px}
+::selection{background:#ffd1bf;color:#222}
+.shell{width:min(86%,1210px);margin-inline:auto}
+.header{display:flex;align-items:center;justify-content:space-between;height:91px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:center;color:var(--ink);width:48px;height:48px}
+.mark svg{width:43px}
+.nav{display:flex;gap:clamp(26px,4vw,58px);align-items:center}
+.nav a,.social{font-size:15px;font-weight:500;letter-spacing:-.018em}
+.nav a,.social,.footer a{transition:color .2s}
+.nav a:hover,.social:hover,.footer a:hover{color:#bd3e18}
+.arr{display:inline-block;vertical-align:-.12em;width:1em;height:1em;margin-left:5px;flex:none;stroke:currentColor;stroke-width:1.55;fill:none;transition:transform .22s}
+a:hover .arr{transform:translate(2px,-2px)}
+.hero{display:grid;grid-template-columns:1.03fr 1fr;align-items:center;gap:1%;padding-block:clamp(40px,4vw,66px) clamp(45px,5vw,76px)}
+.intro{padding-block:18px;position:relative;z-index:1}
+.kicker,.id,.caption,.tag{font:500 12px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.kicker{display:flex;gap:11px;align-items:center}
+.kicker::before{content:"";width:9px;height:9px;background:var(--signal)}
+h1{font:normal clamp(72px,8.55vw,124px)/1.08 var(--serif);letter-spacing:-.071em;margin:20px 0 22px -.04em}
+h1 span,.footer h2 span{color:var(--signal)}
+.lede{font-size:clamp(21px,1.88vw,27px);line-height:1.4;letter-spacing:-.031em;max-width:20em;text-wrap:pretty}
+.links{margin-top:37px;display:flex;gap:clamp(20px,2.1vw,34px);align-items:center}
+.action{background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;gap:13px;border-radius:4px;font-size:15px;font-weight:500;line-height:1.4;transition:background .2s}
+.action:hover{background:#414440}
+.action:hover .arr{transform:translateY(3px)}
+.visual{position:relative;align-self:center;margin:0}
+.visual>svg{width:100%;height:auto;display:block;overflow:visible}
+.caption{display:flex;gap:10px;justify-content:center;align-items:center;font-size:10px;letter-spacing:.085em;color:#63655f;margin-top:1px}
+.caption::before{content:"";width:19px;border-top:1px solid #85857f}
+.layer{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.visual:hover .top{transform:translateY(-7px)}.visual:hover .base{transform:translateY(7px)}}
+.section-head{display:flex;gap:25px;align-items:baseline;justify-content:space-between;padding:0 0 24px}
+.section-head h2,.approach h2{font:400 clamp(38px,3.9vw,57px)/1.1 var(--serif);letter-spacing:-.052em}
+.section-head .tag{color:var(--muted);font-size:11px}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--ink)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:6.5% 1fr 23% 42px;align-items:center;list-style:none;cursor:pointer;padding:30px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+.id{color:#797971;font-size:13px;align-self:start;margin-top:9px}
+.mainline{padding-right:24px}
+.project-title{display:block;font-weight:500;font-size:clamp(22px,1.9vw,28px);line-height:1.22;letter-spacing:-.035em}
+.desc{display:block;margin-top:7px;color:var(--muted);line-height:1.45;font-size:16px;letter-spacing:-.012em}
+.result{line-height:1.28;display:flex;flex-direction:column;gap:4px}
+.result strong{font:400 37px/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.result small{font-size:14px;color:var(--muted)}
+.toggle{justify-self:end;display:grid;place-items:center;border:1px solid #a8a99f;border-radius:50%;width:38px;height:38px;position:relative;transition:background .2s,color .2s,border-color .2s}
+.toggle::before,.toggle::after{content:"";background:currentColor;position:absolute;width:14px;height:1.5px;transition:transform .22s}
+.toggle::after{transform:rotate(90deg)}
+details[open] .toggle::after{transform:rotate(0)}
+summary:hover .toggle,details[open] .toggle{border-color:var(--ink);color:white;background:var(--ink)}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:0 7% 36px 6.5%;padding:25px 0 0;border-top:1px dashed var(--line)}
+.more p{color:#424540;margin-top:9px;line-height:1.65;font-size:16px}
+.more h3{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.approach{display:grid;grid-template-columns:1fr 1.4fr;gap:6%;padding-block:clamp(78px,9vw,134px)}
+.approach h2{margin-top:-.06em}
+.approach p{font-size:clamp(19px,1.65vw,23px);line-height:1.52;letter-spacing:-.022em;text-wrap:pretty}
+.approach p+p{margin-top:18px}
+.footer{background:#20231f;color:var(--paper)}
+.foot-main{padding-block:clamp(60px,7vw,105px);display:flex;align-items:center;justify-content:space-between;gap:30px}
+.foot-main h2{font:400 clamp(54px,6vw,88px)/1.12 var(--serif);letter-spacing:-.055em}
+.foot-main p{color:#c8cbc1;margin-top:12px;font-size:18px;max-width:31em}
+.foot-links{display:flex;gap:34px}
+.footer .social{font-size:19px;white-space:nowrap}
+.footer a:hover{color:#ff8b67}
+.end{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #50534e;padding-block:25px;font-size:14px;color:#cbcdc6}
+@media(max-width:1030px){
+.shell{width:89%}.hero{grid-template-columns:1.1fr 1fr}
+.links{gap:18px}.action{gap:4px;padding:13px 16px}
+.intro{padding-block:10px}.caption{font-size:9px}.foot-links{gap:22px}
+}
+@media(max-width:800px){
+.header{height:78px}.shell{width:88%}.hero{grid-template-columns:1fr;gap:20px;padding-block:51px 55px}
+.visual{width:min(100%,460px);margin:-4px auto 0}.intro{padding:0}
+h1{font-size:clamp(48px,15.8vw,102px);margin:13px 0 15px}
+.lede{max-width:23em;font-size:clamp(21px,3.7vw,26px)}.links{margin-top:26px;gap:26px}
+summary{grid-template-columns:7% 1fr 25% 36px}.result strong{font-size:32px}
+.approach{grid-template-columns:1fr;gap:25px}.foot-main{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:585px){
+.header{height:68px}.mark svg{width:36px}
+.nav{gap:21px}.nav a,.social,.action{font-size:14px}
+.kicker{font-size:11px}.links{gap:19px;flex-wrap:wrap}.social .arr{margin-left:2px}
+.action{padding:12px 14px}.hero{padding-block:42px 49px;gap:23px}
+.section-head{padding-bottom:19px}.section-head .tag{display:none}
+summary{grid-template-columns:1fr 35px;gap:14px;padding:22px 0}
+.id{display:none}.mainline{padding:0}.project-title{font-size:23px}.desc{font-size:15px}
+.toggle{width:33px;height:33px;align-self:start;grid-column:2;grid-row:1}
+.result{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:9px}
+.result strong{font-size:28px}.result small{font-size:14px}
+.more{margin:0 0 27px;grid-template-columns:1fr;gap:17px;padding-top:18px}
+.more p{font-size:15px;margin-top:5px}.approach{padding-block:62px}
+.foot-main p{font-size:17px}.foot-links{gap:28px}.footer .social{font-size:17px}
+}
+@media(max-width:385px){.nav{gap:15px}.links{gap:13px}.action{padding:11px}.social,.action{font-size:13px}.links .arr{margin-left:1px}.lede{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.layer.top,.layer.base{transform:none!important}}
+.id{color:#62645e}.story{font-weight:550;letter-spacing:-.025em}.story:hover,.small-link:hover{color:#ab3410}.small-link{font-size:16px;text-decoration:underline;text-underline-offset:5px}
+.mainline{max-width:610px}.result strong{font-size:32px}.result small{font-variant-numeric:tabular-nums}
+@media(min-width:801px){h1{font-size:clamp(64px,8.15vw,116px)}}
+@media(max-width:585px){.result strong{font-size:24px}.links{flex-wrap:wrap}.approach p{font-size:18px}.visual{width:90%}}
+@media(max-width:385px){.links{gap:12px}.action{padding:10px}.links .arr{margin:0}.nav{gap:12px}.nav a{font-size:13px}}
+button.story{cursor:pointer;text-align:left;border:0;background:none;padding:0;color:inherit;font:inherit;font-weight:550;letter-spacing:-.025em}
+button.story:hover{color:#ab3410}.divider{margin:35px 0;border:0;border-top:1px solid var(--line)}
+button:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
+#reader{margin:auto;padding:0;max-height:88svh;width:min(710px,92vw);background:#fffefa;color:#1e211e;border:none;border-radius:5px;overscroll-behavior:contain}
+#reader::backdrop{background:#0d1014b8;backdrop-filter:blur(4px)}
+body:has(#reader[open]){overflow:hidden}
+.readerHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d7d8d3;padding:14px 7%;background:#fffefa;position:sticky;top:0;font:500 14px/1.3 "Helvetica Neue",Arial,sans-serif}
+.readerHead button{color:#1b211f;padding:10px 0;background:transparent;border:0;cursor:pointer;font:inherit}
+.readerContent{padding:32px 7% 44px}.readerContent h2{font:400 clamp(32px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0 0 32px}
+.readerContent p{line-height:1.66;margin:15px 0;font-size:17px}.readerContent a{text-decoration:underline;text-underline-offset:4px}
+.readerContent h3,.readerContent h4{font:600 19px/1.3 "Helvetica Neue",Arial,sans-serif;margin:30px 0 15px}
+
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="up-right" viewBox="0 0 16 16"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></symbol>
+<symbol id="down" viewBox="0 0 16 16"><path d="M8 1v13m-5.5-5.5L8 14l5.5-5.5"/></symbol>
+</defs></svg>
+<header class="header shell">
+  <a class="mark" href="#top" aria-label="James Kang, home">
+    <svg viewBox="0 0 46 43" aria-hidden="true" fill="currentColor">
+      <path d="M1 28 23 39 45 28v5L23 44 1 33z" transform="translate(0 -2)"/>
+      <path d="M1 18 23 29 45 18v5L23 34 1 23z"/>
+      <path fill="#ef4e25" d="M1 12 23 1 45 12 23 23z"/>
+    </svg>
+  </a>
+  <nav class="nav" aria-label="Main"><a href="#work">Work</a><a href="#approach">Writing</a><a href="#connect">Contact <svg class="arr" aria-hidden="true"><use href="#down"/></svg></a></nav>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="name">
+    <div class="intro">
+      <p class="kicker">Data Infrastructure Engineer</p>
+      <h1 id="name">James Kang<span>.</span></h1>
+      <p class="lede">I design data platforms at Valon. At BILL, I built the pipelines behind billing and risk decisions.</p>
+      <div class="links">
+        <a class="action" href="#work">My work <svg class="arr" aria-hidden="true"><use href="#down"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" class="social" href="https://thejameskang.com/img/resume.pdf">Résumé <svg class="arr" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" class="social" href="https://www.linkedin.com/in/jameskang2357/">LinkedIn <svg class="arr" aria-hidden="true"><use href="#up-right"/></svg></a>
+      </div>
+    </div>
+    <figure class="visual" aria-label="Exploded view of a system, with compute, routing, and storage layers">
+      <svg viewBox="0 0 560 456" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r=".78" fill="#c0c1ba"/></pattern>
+          <radialGradient id="fade"><stop offset=".64" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+          <mask id="edge"><rect width="560" height="456" fill="url(#fade)"/></mask>
+          <pattern id="stripe" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M0 4.5 4.5 0M3.5 5.5 5.5 3.5" stroke="#888b84" stroke-width=".8"/></pattern>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#c5c7bf" stroke-width="1"/></pattern>
+          <g id="plane" stroke="#373b36" stroke-width="1.25">
+            <path fill="#ddded7" d="m-200 0 200 100 200-100v9L0 109-200 9Z"/>
+            <path fill="url(#stripe)" d="M0 100 200 0v9L0 109Z"/>
+            <path fill="#fbfbf7" d="M-200 0 0-100 200 0 0 100Z"/>
+            <path fill="url(#grid)" d="M-100-100H100V100H-100Z" transform="matrix(1 .5 -1 .5 0 0)" stroke="none"/>
+          </g>
+          <g id="pin" stroke="#363a34" stroke-width="1">
+            <ellipse cy="1" rx="6.2" ry="3.1" fill="#babcb4"/><ellipse rx="6.2" ry="3.1" fill="#fbfbf7"/><ellipse rx="2.2" ry="1.1" fill="#303330"/>
+          </g>
+          <g id="pins"><use href="#pin" x="-175"/><use href="#pin" x="175"/><use href="#pin" y="87.5"/><use href="#pin" y="-87.5"/></g>
+          <g id="server" stroke="#323630" stroke-width="1.2">
+            <path d="M-39-17 0 2.5 39-17V0L0 19.5-39 0Z" fill="#e9e9e2"/>
+            <path d="M0 2.5 39-17V0L0 19.5Z" fill="url(#stripe)"/>
+            <path d="M-39-17 0-36.5 39-17 0 2.5Z" fill="#fffefa"/>
+            <path d="M-33-6.6-13 3.4M-33-10-13 0" stroke-width="1"/>
+            <path d="M-8 5v4" stroke="#ef4e25" stroke-width="3"/>
+          </g>
+          <g id="vault" stroke="#2d302d" stroke-width="1.15">
+            <path d="M-28-29V0a28 14 0 0 0 56 0v-29" fill="#eeeee7"/>
+            <path d="M0 14A28 14 0 0 0 28 0v-29L0-15Z" fill="url(#stripe)" stroke="none"/>
+            <path d="M-28-10a28 14 0 0 0 56 0m-56-10a28 14 0 0 0 56 0"/>
+            <ellipse cy="-29" rx="28" ry="14" fill="#fcfcf9"/>
+          </g>
+          <g id="trace" stroke="#30352f" stroke-width="1.1">
+            <path d="M-26-26h-14v-34h-25M-26-18h-23v-26h-23M-26-10h-32v-18h-19M-26-2h-39M-26 6h-39v16h-10M-26 14h-27v26h-16M-26 22h-15v42h-21"/>
+            <g fill="#fff3dc">
+              <circle cx="-65" cy="-60" r="3"/><circle cx="-72" cy="-44" r="3"/><circle cx="-77" cy="-28" r="3"/><circle cx="-65" cy="-2" r="3"/><circle cx="-75" cy="22" r="3"/><circle cx="-69" cy="40" r="3"/><circle cx="-62" cy="64" r="3"/>
+            </g>
+          </g>
+          <g id="port" stroke="#2c302b" stroke-width=".9">
+            <path d="M-3-1.5v5l6 3v-5Z" fill="#363a34"/>
+          </g>
+        </defs>
+        <rect width="560" height="456" fill="url(#dots)" mask="url(#edge)"/>
+        <g stroke="#a1a39a" stroke-width="1" stroke-dasharray="4 4">
+          <path d="M80 120v217m400-217v217M280 15v423"/>
+          <path d="m49 138 462 231m0-231L49 369"/>
+        </g>
+        <g class="layer base">
+          <path d="M81 340 280 241 479 340 280 440Z" fill="#dfdfd7" opacity=".6"/>
+          <g transform="translate(280 319)">
+            <use href="#plane"/><use href="#pins"/>
+            <path d="M-145 0 0-72.5 145 0 0 72.5Z" stroke="#696d66" stroke-width=".85"/>
+            <path d="M-120 0H120M0-60V60M-86 20-40 43H40L86 20M-86-20-40-43H40L86-20" stroke="#4e554d" stroke-width="1"/>
+            <use href="#vault" x="-91" y="3"/><use href="#vault" x="91" y="3"/><use href="#vault" x="-45" y="26"/><use href="#vault" x="45" y="26"/><use href="#vault" y="49"/>
+            <g transform="translate(-165 18)"><use href="#port"/><use href="#port" x="11" y="5.5"/><use href="#port" x="22" y="11"/><use href="#port" x="33" y="16.5"/></g>
+          </g>
+        </g>
+        <g stroke="#464a43" stroke-dasharray="3 4" stroke-width="1.1"><path d="M105 116v203M455 116v203M280 206v199"/></g>
+        <g class="layer middle" transform="translate(280 219)">
+          <path d="M-200 0 0 100 200 0v10L0 110-200 10Z" fill="#f78660" stroke="#36372f" stroke-width="1.25"/>
+          <path d="M0 100 200 0v10L0 110Z" fill="#c63e1b" stroke="#36372f" stroke-width="1.25"/>
+          <path d="M-200 0 0-100 200 0 0 100Z" fill="#fa6035" stroke="#32352f" stroke-width="1.25"/>
+          <use href="#pins"/>
+          <g transform="matrix(1 .5 -1 .5 0 0)">
+            <path d="M-82-82H82V82H-82Z" stroke="#a4351e" stroke-width=".9"/>
+            <use href="#trace"/><use href="#trace" transform="rotate(180)"/>
+            <path d="M-22-26V-69M-14-26V-52H-27V-70M-6-26V-64M2-26V-57H14V-74M10-26V-48H23V-68M18-26V-40H31V-58M-22 26V69M-14 26V52H-27V70M-6 26V64M2 26V57H14V74M10 26V48H23V68M18 26V40H31V58" stroke="#2e332c" stroke-width="1.1"/>
+            <path d="M-29-29H29V29H-29Z" fill="#ffc5ac" stroke="#31352f"/>
+          </g>
+          <path d="M-45-9 0 13.5 45-9V0L0 22.5-45 0Z" fill="#393c35" stroke="#2e302a"/>
+          <path d="M-45-9 0-31.5 45-9 0 13.5Z" fill="#fff9ed" stroke="#2e302a"/>
+          <path d="M-24-9 0-21 24-9 0 3Z" fill="#f55b31" stroke="#2e302a"/>
+        </g>
+        <g class="layer top">
+          <g transform="translate(280 115)">
+            <use href="#plane"/><use href="#pins"/>
+            <path d="M-146 0 0-73 146 0 0 73Z" stroke="#60635d"/>
+            <use href="#server" y="-45"/>
+            <use href="#server" x="-48" y="-21"/><use href="#server" x="48" y="-21"/>
+            <use href="#server" x="-96" y="3"/><use href="#server" y="3"/><use href="#server" x="96" y="3"/>
+            <use href="#server" x="-48" y="27"/><use href="#server" x="48" y="27"/>
+            <use href="#server" y="51"/>
+            <g transform="translate(-165 18)"><use href="#port"/><use href="#port" x="11" y="5.5"/><use href="#port" x="22" y="11"/><use href="#port" x="33" y="16.5"/></g>
+          </g>
+        </g>
+        <path d="M280 204v86m0 20v95" stroke="#3d4039" stroke-width="1" stroke-dasharray="3 4"/>
+        <g stroke="#50534e" stroke-width="1.05">
+          <path d="M469 105 498 76h30m-59 133 29-29h30m-59 129 29-29h30"/>
+          <path d="M55 65h12m-6-6v12m-6 313h12m-6-6v12"/>
+        </g>
+        <g font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#4d534a" letter-spacing=".8">
+          <text x="499" y="69">01</text><text x="499" y="173">02</text><text x="499" y="273">03</text>
+        </g>
+      </svg>
+      <figcaption class="caption">Compute &nbsp; / &nbsp; Routing &nbsp; / &nbsp; Storage</figcaption>
+    </figure>
+  </section>
+  <section id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Areas of work</h2>
+      <span class="tag">Experience &nbsp; / &nbsp; 2020–present</span>
+    </div>
+    <details>
+      <summary>
+        <span class="id">01</span>
+        <span class="mainline"><span class="project-title">Data infrastructure</span><span class="desc">I design systems that keep each customer’s data separate.</span></span>
+        <span class="result"><strong>Valon</strong><small>2026 – present</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div><h3>Platform design</h3><p>I built a shared data architecture that isolates each customer’s records and standardized the way we create new environments.</p></div>
+        <div><h3>Reliability</h3><p>I connected workflow alerts to logs and dashboards so engineers can investigate failed jobs. I also led the team’s move from GitLab to GitHub without downtime.</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span class="id">02</span>
+        <span class="mainline"><span class="project-title">Streaming and cloud costs</span><span class="desc">I reduced AWS costs by over 20% across batch and streaming workloads.</span></span>
+        <span class="result"><strong>BILL</strong><small>2022 – 2025</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div><h3>Event processing</h3><p>Billing, risk and compliance teams needed fresh data. I built streaming pipelines that made events available in near real time and batch pipelines for larger processing jobs.</p></div>
+        <div><h3>Cost control</h3><p>I changed how we partitioned and stored data, then tuned the compute those jobs used. Together those changes cut AWS costs by over 20%.</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span class="id">03</span>
+        <span class="mainline"><span class="project-title">Software and machine learning</span><span class="desc">My pipelines cut data extraction and training time by over 40%.</span></span>
+        <span class="result"><strong>Avant</strong><small>2020 – 2022</small></span>
+        <span class="toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <div><h3>Application development</h3><p>I worked across the stack, from React interfaces to Kotlin services and the APIs connecting them.</p></div>
+        <div><h3>Machine learning</h3><p>I built production pipelines for preparing data and training models. Those changes also improved model accuracy.</p></div>
+      </div>
+    </details>
+  </section>
+  <section id="approach" class="approach" aria-labelledby="approach-title">
+    <h2 id="approach-title">Field notes</h2>
+    <div>
+      <p><a target="_blank" rel="noopener noreferrer" class="story" data-page="deployment" href="https://thejameskang.com/articles/vibe-coding-website-2026.html">The page took minutes. Deployment took an hour. →</a></p>
+      <p>I asked an AI editor for ten designs. The part that took the longest was getting one change from GitHub onto the live site.</p>
+      <hr class="divider">
+      <p><button class="story" type="button" data-page="checks">What does a successful deployment prove? →</button></p>
+      <p>A deployment can finish successfully while visitors still download the wrong file. Here’s how to catch it.</p>
+      <p><a target="_blank" rel="noopener noreferrer" class="small-link" data-page="projects" href="https://thejameskang.com/projects.html">Independent projects ↗</a></p>
+    </div>
+  </section>
+</main>
+<footer id="connect" class="footer">
+  <div class="shell">
+    <div class="foot-main">
+      <div><h2>Let’s talk<span>.</span></h2><p>For questions about data infrastructure or working together, reach me on LinkedIn.</p></div>
+      <div class="foot-links">
+        <a target="_blank" rel="noopener noreferrer" class="social" href="https://www.linkedin.com/in/jameskang2357/">LinkedIn <svg class="arr" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" class="social" href="https://github.com/jameskang2357">GitHub <svg class="arr" aria-hidden="true"><use href="#up-right"/></svg></a>
+      </div>
+    </div>
+    <div class="end"><span>James Kang</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<dialog id="reader" aria-labelledby="readerTitle">
+<div class="readerHead"><span>James Kang</span><form method="dialog"><button autofocus>Close ×</button></form></div>
+<div class="readerContent"><h2 id="readerTitle"></h2><div id="readerBody"></div></div>
+</dialog>
+<template id="text-deployment" data-title="The page took minutes. Deployment took an hour.">
+
+            <p>In 2020, fresh out of college, I followed a YouTube tutorial to get this website online. I uploaded some HTML and images to S3, pointed my domain at the bucket and called it a day.</p>
+            <p>Six years later, I was bored one afternoon and decided to see how much of that work I could hand to Cursor.</p>
+            <h4>One extra requirement</h4>
+            <p>This time I wanted to push changes to GitHub and have the site update automatically. That sounds like a small addition. It took about an hour.</p>
+            <p>Cursor could write the deployment workflow and suggest putting CloudFront in front of the site. I still had to connect GitHub to AWS, decide what the workflow could change and configure access in the console.</p>
+            <h4>Ten layouts in minutes</h4>
+            <p>Then I asked Cursor for ten different designs. I narrowed them down to six and, out of curiosity, let it pick the final one.</p>
+            <p>It chose a sidebar. I liked it.</p>
+            <p>That was the surprising part. I spent more time getting a change onto the site than I spent deciding what the entire site should look like.</p>
+            <h4>Where I still want help</h4>
+            <p>There are two separate questions here. Can I get something I like on the screen? Can I get the next change online reliably?</p>
+            <p>It’s the second question that interests me as an infrastructure engineer. I’d like to see these tools help more with keeping systems running, especially when a cloud service goes down.</p>
+
+</template>
+<template id="text-checks" data-title="What does a successful deployment prove?">
+<p>Imagine a static site with a downloadable résumé. The text on the website changes every time a commit lands. The PDF, on the other hand, keeps coming back with last year’s job title.</p>
+<p>The deployment log is green. The cache has been cleared. Where would you look next?</p>
+<p>Start with the files the deployment actually copies. A rule meant to skip a folder of images can quietly skip a PDF in the same folder. Clearing the cache just gives visitors a fresh copy of the old file.</p>
+<p>One fix is to publish the PDF explicitly. The check that closes the loop is to fetch it from its public URL and compare it with the file you meant to publish. That tests the part a visitor cares about.</p>
+</template>
+<template id="text-projects" data-title="Independent projects"><h3>Fraud prevention</h3>
+<p>I built a mobile prototype to help older adults recognize possible scams. A linked family dashboard gives them a way to involve someone they trust.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI · Prototype ↗</a></p>
+<h3>Restaurant website</h3>
+<p>I designed and launched a website for a restaurant in Oregon. It brings together the menu, directions and links for pickup and delivery.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya · Live site ↗</a></p></template>
+<script>
+(() => {
+ const reader=document.getElementById('reader');
+ document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   const note=document.getElementById('text-'+el.dataset.page);
+   if(!note||!reader.showModal)return;
+   e.preventDefault();
+   document.getElementById('readerTitle').textContent=note.dataset.title;
+   document.getElementById('readerBody').replaceChildren(note.content.cloneNode(true));
+   reader.showModal();
+   reader.scrollTop=0;
+ }));
+ reader.addEventListener('click',e=>{
+   if(e.target!==reader)return;
+   const r=reader.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reader.close();
+ });
+})();
+</script>
+</body>
+</html>

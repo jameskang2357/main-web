@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>James Kang | Data Infrastructure Engineer</title>
+<meta name="description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<link rel="canonical" href="https://thejameskang.com/">
+<meta property="og:title" content="James Kang | Data Infrastructure Engineer">
+<meta property="og:description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thejameskang.com/">
+
+
+<style>
+:root{font-synthesis:none}html{-webkit-text-size-adjust:100%}
+:root{
+  --ink:#161919;--paper:#193bcc;--line:#c8cac4;--blue:#f7f7ee;--muted:#535951;
+  --display:Georgia,"Times New Roman",serif;
+  --code:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,figure{margin:0}
+button,a,summary{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:none;font:inherit;border:0;padding:0}
+a{text-decoration:none}
+a,button,summary .plus{transition:color .2s,background-color .2s,border-color .2s,transform .22s}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+svg{display:block}
+::selection{background:#d4dbff;color:#15289e}
+.frame{width:86%;max-width:1344px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;min-height:92px;border-bottom:1px solid var(--line)}
+.brand,nav,.inline,.controls,.return{display:flex;align-items:center}
+.brand{gap:12px;font-size:21px;font-weight:600;letter-spacing:-.055em}
+.logo{color:var(--blue);width:37px;height:37px}
+nav{gap:clamp(24px,3.1vw,50px);font-size:15px;letter-spacing:-.02em;font-weight:500}
+nav a:hover,.brand:hover,.inline:hover{color:var(--blue)}
+nav a:last-child{display:flex;align-items:center;gap:8px}
+.arrow{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+.hero{display:grid;align-items:center;grid-template-columns:56% 44%;padding:clamp(48px,5vw,80px) 0 clamp(51px,5.1vw,82px)}
+.kicker,.meta,.caption{font:500 12px/1.45 var(--code);letter-spacing:.075em;text-transform:uppercase}
+.kicker{display:flex;gap:11px;align-items:center;color:var(--blue);margin-bottom:29px}
+.kicker:before{content:"";width:7px;height:7px;background:currentColor}
+h1,h2,.stat,.outro{font-weight:400;font-family:var(--display);letter-spacing:-.055em}
+h1{font-size:clamp(61px,6.67vw,104px);line-height:.99;margin-left:-.04em}
+h1 em{font-weight:400;color:var(--blue);letter-spacing:-.06em}
+.lede{max-width:26em;font-size:clamp(18px,1.5vw,22px);line-height:1.53;letter-spacing:-.022em;color:#414641;margin:28px 0 34px}
+.inline{width:max-content;gap:18px;border-bottom:1px solid currentColor;padding-bottom:5px;font-weight:500;font-size:16px;letter-spacing:-.02em}
+.inline .arrow{transform:rotate(90deg)}
+figure{position:relative;align-self:center;min-width:0}
+.stage{width:100%;aspect-ratio:1.18;position:relative}
+.stage:before,.stage:after{position:absolute;content:"";width:100%;height:9px;z-index:0;background:
+linear-gradient(var(--line),var(--line)) left center / 9px 1px,
+linear-gradient(var(--line),var(--line)) 4px center / 1px 9px,
+linear-gradient(var(--line),var(--line)) right center / 9px 1px,
+linear-gradient(var(--line),var(--line)) right 4px center / 1px 9px;
+background-repeat:no-repeat}
+.stage:after{bottom:0;left:0}
+canvas{position:relative;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+figcaption{display:flex;align-items:center;justify-content:space-between;margin-top:15px;padding:0 3px}
+.caption{font-size:11px;color:var(--muted);letter-spacing:.045em}
+.caption span:first-child{color:var(--blue)}
+.controls{gap:6px}
+.controls button{border:1px solid var(--line);border-radius:50%;width:33px;height:33px;display:grid;place-items:center}
+.controls button:hover,summary:hover .plus{border-color:var(--blue);background:var(--blue);color:white}
+.controls button:first-child svg{transform:rotate(180deg)}
+section{border-top:1px solid var(--ink)}
+h2{font-size:clamp(43px,4.3vw,68px);line-height:1.07}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:37px 0 32px}
+.meta{font-size:11px;color:var(--muted);letter-spacing:.06em}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:12% minmax(0,1fr) 23% 46px;align-items:center;padding:33px 0;gap:14px}
+summary::-webkit-details-marker{display:none}
+.diagram{width:min(84px,90%);height:auto;stroke:var(--blue);fill:none;stroke-width:1.35}
+.title{font-size:clamp(22px,2vw,32px);font-weight:500;letter-spacing:-.04em;line-height:1.18}
+.category,.result{display:block;font-size:15px;color:var(--muted);letter-spacing:-.01em;margin-top:6px}
+.stat{font-size:clamp(31px,3vw,48px);line-height:1;color:var(--blue)}
+.result{margin-top:4px}
+.plus{justify-self:end;width:41px;height:41px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative}
+.plus:before,.plus:after{display:block;position:absolute;content:"";width:15px;height:1.5px;background:currentColor}
+.plus:after{transform:rotate(90deg)}
+details[open] .plus{color:white;background-color:var(--blue);border-color:var(--blue)}
+.case{margin:0 8% 43px calc(12% + 14px);display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.case h3{margin-bottom:10px;color:var(--blue)}
+.case p,.about p{color:#353936;line-height:1.6;letter-spacing:-.012em}
+.about{margin-top:26px;padding:68px 0 89px;display:grid;grid-template-columns:39% minmax(0,1fr)}
+.about p{font-size:clamp(18px,1.55vw,23px);max-width:35em}
+.about p+p{margin-top:20px}
+footer{background:var(--blue);color:var(--paper)}
+.contact{padding:68px 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
+.outro{font-size:clamp(61px,6.8vw,104px);line-height:1}
+.contact p{margin-top:22px;font-size:18px;letter-spacing:-.02em;max-width:29em}
+.socials{min-width:232px}
+.socials a{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff88;padding:14px 0;font-size:22px;letter-spacing:-.035em}
+.socials a:hover,.return:hover{color:#c9d3ff}
+.socials .arrow{width:22px;height:22px}
+.end{display:flex;justify-content:space-between;border-top:1px solid #ffffff66;padding:24px 0 32px;font-size:14px}
+.return{gap:10px}
+.return .arrow{transform:rotate(-90deg)}
+@media(max-width:1000px){
+ .frame{width:89%}header{min-height:78px}
+ .hero{grid-template-columns:55% 45%}
+ h1{font-size:6.85vw}
+ .lede{max-width:95%;font-size:17px}
+ .kicker{margin-bottom:20px;font-size:11px}
+ .caption{font-size:10px}
+ .title{font-size:22px}
+ .result,.category{font-size:14px}
+}
+@media(max-width:740px){
+ header{min-height:70px}.brand{gap:7px;font-size:18px}.logo{width:29px;height:29px}
+ nav{font-size:14px;gap:19px}nav a:last-child{gap:3px}nav .arrow{width:15px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:49px 0 31px;gap:32px}
+ h1{font-size:clamp(43px,10.9vw,77px);line-height:1.01}
+ .lede{margin:21px 0 23px;max-width:27em}
+ .inline{font-size:15px}
+ figure{width:100%;max-width:440px}
+ .stage{aspect-ratio:1.36}figcaption{margin-top:11px}
+ .controls button{width:34px;height:34px}
+ .section-head{margin:27px 0 24px}
+ .section-head .meta{display:none}
+ summary{grid-template-columns:1fr 42px;gap:15px 9px;padding:24px 0}
+ .diagram{display:none}
+ .plus{grid-row:1;grid-column:2;width:35px;height:35px}
+ .stat{font-size:25px}
+ .result{display:inline;margin-left:8px}
+ .case{grid-template-columns:1fr;gap:18px;margin:0 0 27px}
+ .about,.contact{grid-template-columns:1fr;gap:23px;padding:41px 0 50px}
+ .contact p{margin-top:18px}.socials a{font-size:19px}
+ .end{font-size:13px}
+}
+@media(max-width:430px){nav a:first-child{display:none}.frame{width:88%}nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.pdf{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:420px){.brand{font-size:17px;gap:6px}.logo{width:25px}.frame{width:89%}nav{gap:12px;font-size:13px}nav a:last-child svg{display:none}.section-head h2{font-size:33px}}
+@media(max-width:350px){.logo{display:none}.section-head h2{font-size:29px}}
+details[open] .plus::after{transform:rotate(0)}
+@media(max-width:740px){summary>span:nth-last-child(2){grid-column:1 / -1}}
+body{--paper:#f7f7f2;--blue:#193bcc;--ink:#151a24;background:var(--paper)}
+.mast{color:#fff;background:var(--blue)}.mast header{border-color:#ffffff4f}
+.mast .brand,.mast .logo,.mast .inline,.mast .kicker,.mast .caption,.mast .caption span:first-child,.mast .controls button,.mast nav a{color:#fff}.mast .logo{width:32px}
+.mast .inline:hover,.mast nav a:hover{opacity:.8}.mast .controls button{border-color:#a3b4ff;width:40px;height:40px}
+.mast .controls button:hover{background:white;color:var(--blue)}
+.mast .kicker::before{background:#c6f58d}
+.mast .lede{color:#eeefff;max-width:24em}
+.mast h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:-.077em;line-height:.99}
+.mast h1 em{font-weight:400;font-family:Georgia,serif;color:#d5fdae;letter-spacing:-.068em}
+.mast .hero{padding-top:clamp(38px,4vw,63px);padding-bottom:clamp(41px,5vw,78px)}
+.stage{--line:#9caef5}
+#work{border:none}#work h2,.about h2{font-family:var(--body);font-size:clamp(31px,3.6vw,58px);letter-spacing:-.06em;font-weight:500}
+.section-head{margin:clamp(48px,5vw,80px) 0 35px}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:clamp(60px,7vw,105px)}
+.impact{padding:28px 9% 0;border-top:1px solid var(--ink);border-right:1px solid var(--line)}
+.impact:first-child{padding-left:0}.impact:last-child{border-right:0;padding-right:0}
+.topline{display:flex;gap:14px;align-items:center;color:var(--blue);font:500 14px/1.3 var(--code);letter-spacing:.04em;text-transform:uppercase}
+.impact .diagram{display:block;width:46px;height:41px}
+.impact h3{font-size:clamp(18px,1.56vw,24px);font-weight:500;letter-spacing:-.038em;line-height:1.32;margin:21px 0 15px}
+.impact h3 span{display:block;color:var(--blue);font-size:clamp(54px,5.9vw,92px);line-height:1.1;font-weight:400;letter-spacing:-.072em;margin-bottom:8px}
+.impact p{color:#434957;max-width:34em;font-size:clamp(16px,1.19vw,19px);letter-spacing:-.01em;line-height:1.55}
+footer{background:#141923;color:#fff}.outro{font:500 clamp(52px,6vw,80px)/1.1 var(--body);letter-spacing:-.07em}
+@media(max-width:740px){
+ .outcomes{grid-template-columns:1fr}.impact,.impact:first-child,.impact:last-child{border-right:none;padding:24px 0 30px}
+ .impact:last-child{padding-bottom:0}.impact h3{margin-top:16px}.impact .diagram{width:41px;height:34px}
+ .hero{gap:26px}.mast .lede{max-width:100%}.section-head{margin:36px 0 24px}
+ .mast h1{font-size:clamp(43px,12.2vw,78px)}.mast figure{max-width:365px}.mast .logo{width:27px}
+}
+#reader{margin:auto;padding:0;max-height:88svh;width:min(710px,92vw);background:#fffefa;color:#1e211e;border:none;border-radius:5px;overscroll-behavior:contain}
+#reader::backdrop{background:#0d1014b8;backdrop-filter:blur(4px)}
+body:has(#reader[open]){overflow:hidden}
+.readerHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d7d8d3;padding:14px 7%;background:#fffefa;position:sticky;top:0;font:500 14px/1.3 "Helvetica Neue",Arial,sans-serif}
+.readerHead button{color:#1b211f;padding:10px 0;background:transparent;border:0;cursor:pointer;font:inherit}
+.readerContent{padding:32px 7% 44px}.readerContent h2{font:400 clamp(32px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0 0 32px}
+.readerContent p{line-height:1.66;margin:15px 0;font-size:17px}.readerContent a{text-decoration:underline;text-underline-offset:4px}
+.readerContent h3,.readerContent h4{font:600 19px/1.3 "Helvetica Neue",Arial,sans-serif;margin:30px 0 15px}
+
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+ <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ </defs>
+</svg>
+<div class="mast">
+<div class="frame">
+<header>
+ <a class="brand" href="#top"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round"><path d="M2 6H15V26C15 36 3 36 3 26M21 5V35M37 5L21 20L37 35"/></svg>James Kang</a>
+ <nav aria-label="Main navigation"><a href="#work">Work</a><a target="_blank" rel="noopener noreferrer" href="https://thejameskang.com/img/resume.pdf">Résumé</a><a href="#contact">Contact<svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a></nav>
+</header>
+<div class="hero">
+ <div>
+ <p class="kicker">Valon &nbsp; / &nbsp; BILL &nbsp; / &nbsp; Avant</p>
+ <h1>Data systems <br>that <em>hold up.</em></h1>
+ <p class="lede">I’m James Kang, a data infrastructure engineer at Valon. I work on streaming, reliability and the cost of running data platforms.</p>
+ <a class="inline" href="#work">See the results<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+ </div>
+ <figure>
+ <div class="stage"><canvas id="sculpture" role="img" aria-label="A white wireframe trefoil knot. Drag to rotate, or use the buttons below to change the drawing."></canvas></div>
+ <figcaption>
+ <div class="caption" aria-live="polite"><span id="number">Fig. 01</span> &nbsp; / &nbsp; <span id="shape">Trefoil knot</span></div>
+ <div class="controls">
+ <button aria-label="Previous drawing" type="button"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+ <button aria-label="Next drawing" type="button"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+ </div>
+ </figcaption>
+ </figure>
+</div>
+</div>
+</div>
+<main class="frame">
+<section id="work" aria-labelledby="work-heading">
+ <div class="section-head"><h2 id="work-heading">Engineering outcomes</h2><span class="meta">2020 to present</span></div>
+ <div class="outcomes">
+<article class="impact">
+<div class="topline"><svg class="diagram" viewBox="0 0 100 78" aria-hidden="true"><path d="M6 39C35 39 28 10 50 10S65 39 94 39M6 39C35 39 28 17 50 17S65 39 94 39M6 39C35 39 28 24 50 24S65 39 94 39M6 39C35 39 28 31 50 31S65 39 94 39M6 39H94M6 39C35 39 28 68 50 68S65 39 94 39M6 39C35 39 28 61 50 61S65 39 94 39M6 39C35 39 28 54 50 54S65 39 94 39M6 39C35 39 28 47 50 47S65 39 94 39"/></svg><span>Valon</span></div>
+<h3><span>Zero</span>downtime during migration</h3>
+<p>I led a move from GitLab to GitHub. We automated the conversion of merge requests to pull requests and kept development running.</p>
+</article>
+<article class="impact">
+<div class="topline"><svg class="diagram" viewBox="0 0 100 78" aria-hidden="true"><g transform="translate(50 18)"><ellipse rx="35" ry="12"/><path d="M-35 0v42a35 12 0 0 0 70 0V0M-35 7a35 12 0 0 0 70 0M-35 14a35 12 0 0 0 70 0M-35 21a35 12 0 0 0 70 0M-35 28a35 12 0 0 0 70 0M-35 35a35 12 0 0 0 70 0"/><ellipse rx="23" ry="8"/><ellipse rx="11" ry="4"/></g></svg><span>BILL</span></div>
+<h3><span>20%+</span>lower AWS costs</h3>
+<p>I tuned compute usage and changed how we partitioned and stored data across batch jobs and streaming pipelines.</p>
+</article>
+<article class="impact">
+<div class="topline"><svg class="diagram" viewBox="0 0 100 78" aria-hidden="true"><path d="m50 4 40 20-40 20-40-20zM10 30l40 20 40-20M10 36l40 20 40-20M10 42l40 20 40-20M10 48l40 20 40-20M10 54l40 20 40-20M21 24l29 14 29-14-29-14zM34 24l16 8 16-8-16-8z"/></svg><span>Avant</span></div>
+<h3><span>40%+</span>less time on extraction and training</h3>
+<p>I built production pipelines that cut the time it took to extract training data and train machine learning models.</p>
+</article>
+</div>
+</section>
+<section id="about" class="about" aria-labelledby="about-heading">
+ <h2 id="about-heading">Beyond work</h2>
+ <div><p>I built a mobile prototype to help older adults flag possible scams and share alerts with family members. <a target="_blank" rel="noopener noreferrer" class="pdf" data-page="projects" href="https://thejameskang.com/projects.html">More projects ↗</a></p>
+ <p>I wrote about the gap between <a target="_blank" rel="noopener noreferrer" class="pdf" data-page="deployment" href="https://thejameskang.com/articles/vibe-coding-website-2026.html">generating a website and getting it online</a>.</p></div>
+</section>
+</main>
+<footer id="contact">
+ <div class="frame">
+ <div class="contact">
+ <div><h2 class="outro">Let’s talk.</h2><p>I’m interested in data platforms, streaming systems and tools for engineers. You can reach me on LinkedIn.</p></div>
+ <div class="socials">
+
+ <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jameskang2357">LinkedIn<svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+ <a target="_blank" rel="noopener noreferrer" href="https://github.com/jameskang2357">GitHub<svg class="arrow" aria-hidden="true"><use href="#external"/></svg></a>
+ </div>
+ </div>
+ <div class="end"><span>© 2026 James Kang</span><a class="return" href="#top">Back to top<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ </div>
+</footer>
+<script>
+(() => {
+  const canvas = document.getElementById('sculpture');
+  const ctx = canvas.getContext('2d');
+  const {cos,sin,PI,hypot,min,max}=Math;
+  const tau=2*PI;
+  const shapes=[
+    {name:'Trefoil knot',r:.66,tilt:.26,angle:-.32,n:192,
+      f:t=>[sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-1.14*sin(3*t)]},
+    {name:'Cinquefoil knot',r:.48,tilt:.42,angle:.43,n:240,
+      f:t=>[(2.38+.85*cos(5*t))*cos(2*t),(2.38+.85*cos(5*t))*sin(2*t),1.08*sin(5*t)]},
+    {name:'Twisted ring',r:.71,tilt:.87,angle:-.38,n:156,
+      f:t=>[2.54*cos(t),2.54*sin(t),1.38*sin(3*t)]}
+  ];
+  let idx=0, yaw=0, pitch=0, mesh=[], drag=null, scheduled=false;
+  const M=48;
+  const unit=v=>v.map(a=>a/hypot(...v));
+  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+  function init(){
+    const {name,r,n,f}=shapes[idx];
+    document.getElementById('number').textContent='Fig. 0'+(idx+1);
+    document.getElementById('shape').textContent=name;
+    canvas.setAttribute('aria-label','White wireframe '+name.toLowerCase()+'. Drag to rotate, or use the buttons below to change the drawing.');
+    yaw=pitch=0;
+    mesh=Array.from({length:n},(_,i)=>{
+      const t=i*tau/n, p=f(t), before=f(t-.0001);
+      const tangent=unit(f(t+.0001).map((x,k)=>x-before[k]));
+      const u=unit(cross(tangent,[0,0,1])),v=cross(tangent,u);
+      return Array.from({length:M},(_,j)=>p.map((x,k)=>x+r*(cos(j*tau/M)*u[k]+sin(j*tau/M)*v[k])));
+    });
+    draw();
+  }
+  function draw(){
+    scheduled=false;
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=min(3,max(2,window.devicePixelRatio||1));
+    if(!w||!h)return;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const {tilt,angle,n}=shapes[idx];
+    const a=cos(pitch+tilt),b=sin(pitch+tilt),c=cos(yaw),d=sin(yaw),e=cos(angle),g=sin(angle);
+    let left=1e3,right=-1e3,up=1e3,down=-1e3;
+    const points=mesh.map(row=>row.map(([x,y,z])=>{
+      const x1=x*c+z*d,z1=z*c-x*d,y1=y*a-z1*b;
+      const X=x1*e-y1*g,Y=x1*g+y1*e,Z=y*b+z1*a;
+      left=min(left,X);right=max(right,X);up=min(up,Y);down=max(down,Y);
+      return [X,Y,Z];
+    }));
+    const scale=min(.976*w/(right-left),.977*h/(down-up));
+    for(const row of points)for(const p of row){
+      p[0]=(p[0]-(left+right)/2)*scale+w/2;
+      p[1]=(p[1]-(up+down)/2)*scale+h/2;
+    }
+    // Render the front of the tube in depth order, hiding the far strands at crossings.
+    const layers=Array.from({length:96},()=>[]);
+    for(let i=0;i<n;i++)for(let j=0;j<M;j++){
+      const row=points[i],next=points[(i+1)%n],k=(j+1)%M;
+      const A=row[j],B=row[k],C=next[k],D=next[j];
+      const ar=(C[0]-A[0])*(D[1]-B[1])-(C[1]-A[1])*(D[0]-B[0]);
+      if(ar<0)continue;
+      layers[Math.floor(48+3*(A[2]+B[2]+C[2]+D[2]))].push([A,B,C,D,j]);
+    }
+    ctx.lineJoin='round';ctx.lineCap='round';
+    for(const layer of layers){
+      if(!layer.length)continue;
+      ctx.beginPath();
+      for(const [A,B,C,D] of layer){
+        ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.lineTo(D[0],D[1]);ctx.closePath();
+      }
+      ctx.fillStyle=ctx.strokeStyle='#193bcc';ctx.lineWidth=.62;ctx.fill();ctx.stroke();
+      ctx.beginPath();
+      for(const [A,B,C,D,j] of layer){
+        ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);
+        if(j%4===0){ctx.moveTo(A[0],A[1]);ctx.lineTo(D[0],D[1]);}
+      }
+      ctx.strokeStyle='#f7f7ee';ctx.lineWidth=max(.85,min(1.35,w/405));ctx.stroke();
+    }
+  }
+  function redraw(){if(!scheduled){scheduled=true;requestAnimationFrame(draw);}}
+  document.querySelectorAll('.controls button').forEach((button,i)=>button.onclick=()=>{
+    idx=(idx+shapes.length+(i?1:-1))%shapes.length;init();
+  });
+  canvas.onpointerdown=ev=>{
+    drag=[ev.clientX,ev.clientY,yaw,pitch];canvas.setPointerCapture(ev.pointerId);
+  };
+  canvas.onpointermove=ev=>{
+    if(!drag)return;
+    yaw=drag[2]+(ev.clientX-drag[0])*.011;pitch=drag[3]+(ev.clientY-drag[1])*.011;redraw();
+  };
+  canvas.onlostpointercapture=()=>{drag=null;};
+  window.addEventListener('resize',redraw);
+  init();
+})();
+</script>
+<dialog id="reader" aria-labelledby="readerTitle">
+<div class="readerHead"><span>James Kang</span><form method="dialog"><button autofocus>Close ×</button></form></div>
+<div class="readerContent"><h2 id="readerTitle"></h2><div id="readerBody"></div></div>
+</dialog>
+<template id="text-deployment" data-title="The page took minutes. Deployment took an hour.">
+
+            <p>In 2020, fresh out of college, I followed a YouTube tutorial to get this website online. I uploaded some HTML and images to S3, pointed my domain at the bucket and called it a day.</p>
+            <p>Six years later, I was bored one afternoon and decided to see how much of that work I could hand to Cursor.</p>
+            <h4>One extra requirement</h4>
+            <p>This time I wanted to push changes to GitHub and have the site update automatically. That sounds like a small addition. It took about an hour.</p>
+            <p>Cursor could write the deployment workflow and suggest putting CloudFront in front of the site. I still had to connect GitHub to AWS, decide what the workflow could change and configure access in the console.</p>
+            <h4>Ten layouts in minutes</h4>
+            <p>Then I asked Cursor for ten different designs. I narrowed them down to six and, out of curiosity, let it pick the final one.</p>
+            <p>It chose a sidebar. I liked it.</p>
+            <p>That was the surprising part. I spent more time getting a change onto the site than I spent deciding what the entire site should look like.</p>
+            <h4>Where I still want help</h4>
+            <p>There are two separate questions here. Can I get something I like on the screen? Can I get the next change online reliably?</p>
+            <p>It’s the second question that interests me as an infrastructure engineer. I’d like to see these tools help more with keeping systems running, especially when a cloud service goes down.</p>
+
+</template>
+<template id="text-checks" data-title="What does a successful deployment prove?">
+<p>Imagine a static site with a downloadable résumé. The text on the website changes every time a commit lands. The PDF, on the other hand, keeps coming back with last year’s job title.</p>
+<p>The deployment log is green. The cache has been cleared. Where would you look next?</p>
+<p>Start with the files the deployment actually copies. A rule meant to skip a folder of images can quietly skip a PDF in the same folder. Clearing the cache just gives visitors a fresh copy of the old file.</p>
+<p>One fix is to publish the PDF explicitly. The check that closes the loop is to fetch it from its public URL and compare it with the file you meant to publish. That tests the part a visitor cares about.</p>
+</template>
+<template id="text-projects" data-title="Independent projects"><h3>Fraud prevention</h3>
+<p>I built a mobile prototype to help older adults recognize possible scams. A linked family dashboard gives them a way to involve someone they trust.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI · Prototype ↗</a></p>
+<h3>Restaurant website</h3>
+<p>I designed and launched a website for a restaurant in Oregon. It brings together the menu, directions and links for pickup and delivery.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya · Live site ↗</a></p></template>
+<script>
+(() => {
+ const reader=document.getElementById('reader');
+ document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   const note=document.getElementById('text-'+el.dataset.page);
+   if(!note||!reader.showModal)return;
+   e.preventDefault();
+   document.getElementById('readerTitle').textContent=note.dataset.title;
+   document.getElementById('readerBody').replaceChildren(note.content.cloneNode(true));
+   reader.showModal();
+   reader.scrollTop=0;
+ }));
+ reader.addEventListener('click',e=>{
+   if(e.target!==reader)return;
+   const r=reader.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reader.close();
+ });
+})();
+</script>
+</body>
+</html>
