@@ -1,112 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rebuilding my site with AI | James Kang</title>
-    <meta name="description" content="A reflection on AI-assisted development and what vibe coding actually looks like in 2026.">
-    <meta property="og:title" content="Rebuilding my site with AI">
-    <meta property="og:description" content="A reflection on AI-assisted development and what vibe coding actually looks like in 2026.">
-    <meta property="og:type" content="article">
-    <meta property="og:image" content="https://thejameskang.com/og.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../main.css">
-    <style>
-        .article-header {
-            margin-bottom: 3rem;
-        }
-
-        .article-meta {
-            display: flex;
-            align-items: baseline;
-            gap: 1rem;
-            color: var(--fg-faint);
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-        }
-
-        .article-title {
-            font-size: clamp(1.6rem, 4.5vw, 2.3rem);
-            line-height: 1.25;
-        }
-
-        .article-content {
-            font-size: 0.98rem;
-        }
-
-        .article-content p {
-            margin-bottom: 1.5rem;
-            max-width: 70ch;
-        }
-
-        .article-content h2 {
-            color: var(--fg);
-            font-size: 1.2rem;
-            margin: 2.5rem 0 1rem;
-        }
-
-        .article-content h2::before {
-            content: '## ';
-            color: var(--green);
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 3rem;
-            color: var(--fg-soft);
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
-
-        .back-link:hover {
-            color: var(--green);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url=/">
+<title>James Kang | Data Infrastructure Engineer</title>
+<link rel="canonical" href="https://thejameskang.com/">
+<meta name="color-scheme" content="dark">
 </head>
-<body>
-    <div class="page">
-        <header class="site-header">
-            <a href="/" class="wordmark">james-kang</a>
-            <nav>
-                <a href="/">home</a>
-                <a href="../projects.html">projects</a>
-                <a href="../articles.html" class="active">writing</a>
-                <a href="../now.html">now</a>
-                <a href="../resume.html">resume</a>
-            </nav>
-        </header>
-
-        <div class="article-header">
-            <div class="prompt"><span class="dollar">$</span> <span class="cmd">cat</span> writing/vibe-coding-2026.md</div>
-            <h1 class="article-title">The page took minutes. Deployment took an hour.</h1>
-            <div class="article-meta">
-                <span>January 6, 2026 · edited December 2026</span>
-                <span id="reading-time" class="reading-time"></span>
-            </div>
-        </div>
-        <div class="article-content">
-            <p>In 2020, fresh out of college, I followed a YouTube tutorial to get this website online. I uploaded some HTML and images to S3, pointed my domain at the bucket and called it a day.</p>
-            <p>Six years later, I was bored one afternoon and decided to see how much of that work I could hand to Cursor.</p>
-            <h2>One extra requirement</h2>
-            <p>This time I wanted to push changes to GitHub and have the site update automatically. That sounds like a small addition. It took about an hour.</p>
-            <p>Cursor could write the deployment workflow and suggest putting CloudFront in front of the site. I still had to connect GitHub to AWS, decide what the workflow could change and configure access in the console.</p>
-            <h2>Ten layouts in minutes</h2>
-            <p>Then I asked Cursor for ten different designs. I narrowed them down to six and, out of curiosity, let it pick the final one.</p>
-            <p>It chose a sidebar. I liked it.</p>
-            <p>That was the surprising part. I spent more time getting a change onto the site than I spent deciding what the entire site should look like.</p>
-            <h2>Where I still want help</h2>
-            <p>There are two separate questions here. Can I get something I like on the screen? Can I get the next change online reliably?</p>
-            <p>It’s the second question that interests me as an infrastructure engineer. I’d like to see these tools help more with keeping systems running, especially when a cloud service goes down.</p>
-        </div>
-        <a href="../articles.html" class="back-link">← back to writing</a>
-
-        <footer class="site-footer">
-
-            <a href="https://github.com/jameskang2357" target="_blank" rel="noopener noreferrer">github</a>
-            <a href="https://www.linkedin.com/in/jameskang2357" target="_blank" rel="noopener noreferrer">linkedin</a>
-        </footer>
-    </div>
-    <script src="../main.js"></script>
-</body>
+<body><a href="/">James Kang</a></body>
 </html>

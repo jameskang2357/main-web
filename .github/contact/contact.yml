@@ -1,0 +1,169 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Contact form for thejameskang.com. Add the private recipient in SNS, never in Git.
+Resources:
+  Mailbox:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: James Kang
+      TopicName: thejameskang-contact
+      KmsMasterKeyId: alias/aws/sns
+  Counters:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: counter
+          AttributeType: S
+      KeySchema:
+        - AttributeName: counter
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+  HandlerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ContactOnly
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [sns:Publish, sns:GetTopicAttributes]
+                Resource: !Ref Mailbox
+              - Effect: Allow
+                Action: dynamodb:UpdateItem
+                Resource: !GetAtt Counters.Arn
+  Handler:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt HandlerRole.Arn
+      Handler: index.handler
+      Runtime: python3.13
+      Timeout: 10
+      MemorySize: 128
+      Environment:
+        Variables:
+          TOPIC: !Ref Mailbox
+          TABLE: !Ref Counters
+      Code:
+        ZipFile: |
+          import hashlib, json, os, re, time
+          import boto3
+          from botocore.config import Config
+          from botocore.exceptions import ClientError
+
+          config = Config(connect_timeout=1, read_timeout=2, retries={'total_max_attempts':1})
+          sns = boto3.client('sns', config=config)
+          db = boto3.client('dynamodb', config=config)
+          topic = os.environ['TOPIC']
+          origins = {'https://thejameskang.com','https://www.thejameskang.com'}
+
+          def respond(status):
+              return {'statusCode':status, 'headers':{'content-type':'application/json','cache-control':'no-store'},
+                      'body':json.dumps({'ok':status in (200,202)})}
+
+          def limit(key,period,cap):
+              now=int(time.time())
+              window=now//period
+              digest=hashlib.sha256(f'{window}|{key}'.encode()).hexdigest()
+              db.update_item(TableName=os.environ['TABLE'], Key={'counter':{'S':digest}},
+                  UpdateExpression='SET expires = :ttl ADD hits :one',
+                  ConditionExpression='attribute_not_exists(hits) OR hits < :cap',
+                  ExpressionAttributeValues={':one':{'N':'1'}, ':cap':{'N':str(cap)},
+                                             ':ttl':{'N':str((window+2)*period)}})
+
+          def handler(event, context):
+              # Never log a form submission, store its contents, or accept a destination.
+              headers=event.get('headers',{})
+              request=event.get('requestContext',{}).get('http',{})
+              if headers.get('origin') not in origins: return respond(403)
+              method=request.get('method')
+              if method=='POST':
+                  if headers.get('content-type','').split(';')[0].strip()!='application/json': return respond(415)
+                  raw=event.get('body','')
+                  if event.get('isBase64Encoded') or len(raw)>12000: return respond(413)
+                  try: obj=json.loads(raw)
+                  except (TypeError,ValueError,RecursionError): return respond(400)
+                  if not isinstance(obj,dict) or set(obj)!={'name','email','message','website'}: return respond(400)
+                  if not all(isinstance(v,str) for v in obj.values()) or obj['website']: return respond(400)
+                  name,email,msg=(obj[k].strip() for k in ('name','email','message'))
+                  if not 1<=len(name)<=80 or not 8<=len(msg)<=2000 or len(email)>254: return respond(400)
+                  if re.search(r'[\x00-\x1f\x7f\u2028\u2029]',name+email) or '\x00' in msg: return respond(400)
+                  if not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+",email): return respond(400)
+              elif method!='GET': return respond(405)
+              try:
+                  attrs=sns.get_topic_attributes(TopicArn=topic)['Attributes']
+                  if attrs.get('SubscriptionsConfirmed')!='1': return respond(503)
+                  if method=='GET': return respond(200)
+                  limit(request['sourceIp'],600,3)
+                  limit('global',3600,30)
+                  sns.publish(TopicArn=topic, Subject='New message from thejameskang.com',
+                      Message=f'Name: {name}\nReply to: {email}\n\n{msg}\n\nSent via thejameskang.com. Sender details are self-reported.')
+                  return respond(202)
+              except ClientError as err:
+                  return respond(429 if err.response['Error']['Code']=='ConditionalCheckFailedException' else 503)
+              except Exception:
+                  return respond(503)
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: thejameskang-contact
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: ['https://thejameskang.com','https://www.thejameskang.com']
+        AllowHeaders: ['content-type']
+        AllowMethods: [GET, POST, OPTIONS]
+        MaxAge: 3600
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Handler.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 11000
+  Check:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: GET /contact
+      Target: !Sub integrations/${Integration}
+  Submit:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /contact
+      Target: !Sub integrations/${Integration}
+  Invoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Handler
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/contact
+  Live:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [Check, Submit, Invoke]
+    Properties:
+      ApiId: !Ref Api
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 12
+        ThrottlingRateLimit: 2
+      RouteSettings:
+        'POST /contact':
+          ThrottlingBurstLimit: 4
+          ThrottlingRateLimit: 0.2
+Outputs:
+  Endpoint:
+    Value: !Sub ${Api.ApiEndpoint}/contact
+  Mailbox:
+    Value: !Ref Mailbox

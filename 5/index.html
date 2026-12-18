@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171816">
 <title>James Kang | Data Infrastructure Engineer</title>
-<meta name="description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<meta name="description" content="James Kang, data infrastructure engineer at Valon. Previously at BILL and Avant. Experience, projects and résumé.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://thejameskang.com/">
 <meta property="og:title" content="James Kang | Data Infrastructure Engineer">
-<meta property="og:description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<meta property="og:description" content="James Kang, data infrastructure engineer at Valon. Previously at BILL and Avant. Experience, projects and résumé.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thejameskang.com/">
 <meta property="og:image" content="https://thejameskang.com/og.png">
@@ -56,24 +56,7 @@ h3,.title{font-size:clamp(28px,2.55vw,39px);letter-spacing:-.04em;line-height:1.
 .job{color:var(--ink);font-size:15px;margin:7px 0 13px;letter-spacing:.004em}
 article p,.prose p{font-size:clamp(16px,1.24vw,18px);color:var(--body);letter-spacing:-.008em;line-height:1.63}
 em{font-family:var(--serif);font-size:1.08em;color:var(--ink)}
-#writing .label{color:var(--muted);text-transform:none;letter-spacing:.02em}
-#writing article{padding-bottom:32px;border-bottom:1px solid var(--line)}
-#writing article+article{margin-top:32px}
-#writing h3{margin:10px 0 13px}
-.read{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:var(--accent);font-size:15px}
-.read:hover{color:var(--ink)}
-.read svg{width:16px;transition:transform .25s}
-.read:hover svg{transform:translateX(4px)}
-.prose p+p{margin-top:1em}
-#about{margin-bottom:60px}
 footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:26px 0 46px}
-dialog{background:#1e201c;color:var(--ink);border:1px solid #46483f;width:min(690px,92vw);max-height:88svh;padding:0;overscroll-behavior:contain}
-dialog::backdrop{background:#070805cc;backdrop-filter:blur(4px)}
-dialog .bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#1e201c;padding:21px 8%;border-bottom:1px solid var(--line)}
-dialog form button{font-size:14px;padding:4px}
-dialog .prose{padding:6% 8% 8%}
-dialog .title{margin-bottom:26px;font-size:clamp(32px,3.3vw,44px)}
-body:has(dialog[open]){overflow:hidden}
 @media(min-width:1500px){.layout{padding:0 105px}}
 @media(max-height:720px) and (min-width:851px){aside{padding-top:45px;padding-bottom:30px}main{padding-top:50px}h1{font-size:64px}nav{margin-top:30px}}
 @media(max-height:615px) and (min-width:851px){aside{position:static;height:auto}}
@@ -98,12 +81,38 @@ h2{margin-bottom:30px}.position{row-gap:5px}article+article{margin-top:36px}
 .project-line h3 span{color:var(--accent);font:400 .64em/1 Arial,sans-serif;margin-left:3px;vertical-align:12%}
 #projects article+article{margin-top:35px}
 #projects h3{font-size:clamp(25px,2.15vw,33px)}
-nav a,.links a,.read{min-height:34px}
+nav a,.links a{min-height:34px}
 @media(max-width:850px){nav{justify-content:space-between;gap:10px;max-width:100%;flex-wrap:wrap;padding:10px 0}}
 @media(max-width:380px){nav{gap:4px}nav a{font-size:13px}.links{gap:12px}}
 @media(max-width:490px){#projects .project-line{flex-direction:column;gap:7px;margin-bottom:10px}#projects .period{order:-1}}
 @media(min-width:851px){aside{height:auto;min-height:100svh;position:sticky;top:0}nav{margin-top:clamp(24px,4.8vh,58px)}}
 @media(min-width:851px) and (max-height:730px){aside{position:static}}
+article p,.intro,.prose p{text-wrap:pretty}
+#contact{margin-bottom:52px}
+#contact h2{margin-bottom:25px}
+.reach{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:15px}
+.reach a{display:inline-flex;align-items:center;min-height:44px}
+.reach a:first-child{padding:0 18px;border-radius:4px;background:var(--accent);color:var(--paper);font-weight:500;text-decoration:none}
+.reach a:first-child:hover{background:#f4c7a7}
+.reach a:last-child:hover{color:var(--ink)}
+#contact-dialog{color-scheme:dark;--accent:#e6a779;position:fixed;box-sizing:border-box;margin:auto;background:#1e201c;color:#f4eee2;border:1px solid #46483f;max-height:92vh;max-height:92svh;width:min(92vw,510px);padding:clamp(20px,4vw,34px);border-radius:6px;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;text-align:left;overscroll-behavior:contain}
+#contact-dialog::backdrop{background:#0b0c0bc9;backdrop-filter:blur(5px)}
+body:has(#contact-dialog[open]){overflow:hidden}
+#contact-dialog .form-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#contact-dialog h2{display:block;color:inherit;letter-spacing:-.035em;text-transform:none;font:400 clamp(27px,4vw,34px)/1.2 Georgia,serif;margin:0}
+#contact-dialog h2::after{display:none}
+#contact-dialog button{border:0;cursor:pointer;color:inherit;text-align:center}
+#close-contact{padding:0;background:none;min-width:40px;height:40px;font:28px/1 Arial,sans-serif}
+#contact-dialog .helper{font-size:15px;margin:16px 0 0;color:#cccac3;line-height:1.5}
+#contact-dialog .guard{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#contact-dialog :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#contact-dialog a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#contact-dialog label{display:block;margin-top:18px;font-size:14px}
+#contact-dialog :is(input,textarea){display:block;background:#171816;border:1px solid #77786f;border-radius:3px;color:inherit;padding:10px 12px;margin:7px 0 0;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;width:100%;box-sizing:border-box}
+#contact-dialog textarea{resize:vertical;min-height:92px}
+#contact-dialog :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:1px}
+#contact-dialog [type=submit]{background:var(--accent);color:#1e201c;font:600 15px/1.4 "Helvetica Neue",Arial,sans-serif;border-radius:3px;padding:13px 20px;margin-top:19px;width:100%}
+#contact-dialog button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body id="top">
@@ -111,12 +120,11 @@ nav a,.links a,.read{min-height:34px}
 <aside>
 <h1>James <br>Kang<span>.</span></h1>
 <p class="role">Data Infrastructure Engineer</p>
-<p class="intro">I build data platforms for financial software, from real-time event streams to the tools engineers use when a pipeline breaks.</p>
+<p class="intro">I work on Valon’s data platform, where customers share infrastructure but their records stay separate.</p>
 <nav aria-label="On this page">
 <a href="#experience" aria-current="location">Experience</a>
-<a href="#writing">Writing</a>
 <a href="#projects">Projects</a>
-<a href="#about">About</a>
+<a href="#contact">Contact</a>
 </nav>
 <div class="links">
 <a target="_blank" rel="noopener noreferrer" href="/img/resume.pdf">Résumé ↗</a>
@@ -130,98 +138,43 @@ nav a,.links a,.read{min-height:34px}
 <article>
 <div class="position"><h3>Valon</h3><span class="period">2026 — Present</span></div>
 <div class="job">Data Infrastructure Engineer</div>
-<p>I design data systems that keep each customer’s records separate and help engineers trace pipeline failures. I also led our move from GitLab to GitHub without downtime.</p>
+<p>When an Airflow job fails, engineers can now go straight from the alert to the logs. I also led Valon’s move from GitLab to GitHub without downtime.</p>
 </article>
 <article>
 <div class="position"><h3>BILL</h3><span class="period">2022 — 2025</span></div>
 <div class="job">Data Engineer</div>
-<p>I built batch and streaming pipelines for billing, risk and compliance. I changed how we partitioned data and tuned the compute each job used, cutting AWS costs by over 20%.</p>
+<p>Billing, risk and compliance teams relied on the batch jobs and event streams I ran. Changing how we partitioned data and allocated computing resources cut AWS costs by over 20%.</p>
 </article>
 <article>
 <div class="position"><h3>Avant</h3><span class="period">2020 — 2022</span></div>
 <div class="job">Software Developer</div>
-<p>I built Kotlin services and React interfaces. My work on machine learning pipelines cut data extraction and training time by over 40%.</p>
-</article>
-</section>
-<section id="writing">
-<h2>Writing</h2>
-<article>
-<div class="label">01 / AI and infrastructure</div>
-<h3>The page took minutes. Deployment took an hour.</h3>
-<p>I asked an AI editor for ten designs. What took the longest was getting one change from GitHub onto the live site.</p>
-<button class="read" aria-haspopup="dialog" data-note="deployment">Read note <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 10h17m-7-7 7 7-7 7"/></svg></button>
-</article>
-<article>
-<div class="label">02 / Operations</div>
-<h3>What does a successful deployment prove?</h3>
-<p>A build can pass while the file a visitor downloads is still the old one. A single configuration rule can explain the difference.</p>
-<button class="read" aria-haspopup="dialog" data-note="checks">Read note <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 10h17m-7-7 7 7-7 7"/></svg></button>
+<p>My work at Avant spanned Kotlin services, React interfaces and machine learning. New pipelines cut the time to extract data and train models by over 40%.</p>
 </article>
 </section>
 <section id="projects">
 <h2>Independent projects</h2>
 <article>
 <div class="project-line"><h3><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI <span aria-hidden="true">↗</span></a></h3><span class="period">Prototype</span></div>
-<p>I built a mobile app and a family dashboard so older adults can ask someone they trust to review a suspicious call or letter.</p>
+<p>The app checks phone calls and photos of mail for signs of a scam. Older adults can share alerts with family members for a second opinion.</p>
 </article>
 <article>
 <div class="project-line"><h3><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya <span aria-hidden="true">↗</span></a></h3><span class="period">Live site</span></div>
-<p>I designed and launched a restaurant website that puts the menu, hours and ordering links in one place.</p>
+<p>Diners at this sushi restaurant in Eugene, Oregon can browse the menu, check hours and choose pickup or delivery.</p>
 </article>
 <article>
 <div class="project-line"><h3>Trading simulations</h3><span class="period">In development</span></div>
-<p>I’m comparing how trading strategies perform on historical data and in simulated live markets.</p>
+<p>I’m testing how closely a strategy’s historical results match its paper trades as new market data comes in.</p>
 </article>
 </section>
-<section id="about" class="prose">
-<h2>About</h2>
-<p>I started out building web applications and kept finding my way back to the systems that move data between them. I work with Python and SQL, use Kafka and Spark to process data, and run pipelines with Airflow on AWS.</p>
-<p>I earned a B.S. in Computer Science with a minor in Business Administration at the University of Oregon.</p>
+<section id="contact" class="prose">
+<h2>Contact</h2>
+<p>If you’re hiring, I’d love to hear about the team and the role. You can also reach out about any of these projects.</p>
+<div class="reach"><a target="_blank" rel="noopener noreferrer" data-contact aria-haspopup="dialog" href="https://www.linkedin.com/in/jameskang2357">Contact me ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jameskang2357">LinkedIn ↗</a></div>
 </section>
 <footer><span>© James Kang</span><a href="#top">Back to top ↑</a></footer>
 </main>
 </div>
-<dialog aria-labelledby="essay-title">
-<div class="bar"><span class="label">Writing</span><form method="dialog"><button autofocus>Close ×</button></form></div>
-<div class="prose"><h3 id="essay-title" class="title"></h3><div id="contents"></div></div>
-</dialog>
-<template id="deployment">
-
-            <p>In 2020, fresh out of college, I followed a YouTube tutorial to get this website online. I uploaded some HTML and images to S3, pointed my domain at the bucket and called it a day.</p>
-            <p>Six years later, I was bored one afternoon and decided to see how much of that work I could hand to Cursor.</p>
-            <h4>One extra requirement</h4>
-            <p>This time I wanted to push changes to GitHub and have the site update automatically. That sounds like a small addition. It took about an hour.</p>
-            <p>Cursor could write the deployment workflow and suggest putting CloudFront in front of the site. I still had to connect GitHub to AWS, decide what the workflow could change and configure access in the console.</p>
-            <h4>Ten layouts in minutes</h4>
-            <p>Then I asked Cursor for ten different designs. I narrowed them down to six and, out of curiosity, let it pick the final one.</p>
-            <p>It chose a sidebar. I liked it.</p>
-            <p>That was the surprising part. I spent more time getting a change onto the site than I spent deciding what the entire site should look like.</p>
-            <h4>Where I still want help</h4>
-            <p>There are two separate questions here. Can I get something I like on the screen? Can I get the next change online reliably?</p>
-            <p>It’s the second question that interests me as an infrastructure engineer. I’d like to see these tools help more with keeping systems running, especially when a cloud service goes down.</p>
-
-</template>
-<template id="checks">
-<p>Imagine a static site with a downloadable résumé. The text on the website changes every time a commit lands. The PDF, on the other hand, keeps coming back with last year’s job title.</p>
-<p>The deployment log is green. The cache has been cleared. Where would you look next?</p>
-<p>Start with the files the deployment actually copies. A rule meant to skip a folder of images can quietly skip a PDF in the same folder. Clearing the cache just gives visitors a fresh copy of the old file.</p>
-<p>One fix is to publish the PDF explicitly. The check that closes the loop is to fetch it from its public URL and compare it with the file you meant to publish. That tests the part a visitor cares about.</p>
-</template>
 <script>
-const dialog=document.querySelector('dialog');
-document.querySelectorAll('[data-note]').forEach(button=>{
- button.addEventListener('click',()=>{
-  document.querySelector('#essay-title').textContent=button.closest('article').querySelector('h3').textContent;
-  document.querySelector('#contents').replaceChildren(document.getElementById(button.dataset.note).content.cloneNode(true));
-  dialog.showModal();
-  dialog.scrollTop=0;
- });
-});
-dialog.addEventListener('click',event=>{
- if(event.target!==dialog)return;
- const r=dialog.getBoundingClientRect();
- if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
-});
 const nav=[...document.querySelectorAll('nav a')];
 function activeSection(){
  let active=nav[0];
@@ -232,6 +185,78 @@ function activeSection(){
 window.addEventListener('scroll',activeSection,{passive:true});
 window.addEventListener('resize',activeSection);
 activeSection();
+</script>
+<dialog id="contact-dialog" aria-labelledby="contact-title">
+  <div class="form-head">
+    <h2 id="contact-title">Contact James</h2>
+    <button type="button" id="close-contact" aria-label="Close">×</button>
+  </div>
+  <p class="helper" id="form-status" role="status" aria-live="polite"></p>
+  <form id="contact-form" method="post" hidden>
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Message<textarea name="message" rows="5" minlength="8" maxlength="2000" required placeholder="What would you like to talk about?"></textarea></label>
+    <div class="guard" aria-hidden="true"><label>Leave this blank<input tabindex="-1" autocomplete="off" name="website"></label></div>
+    <button type="submit">Send message</button>
+  </form>
+  <p class="helper"><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jameskang2357">Message me on LinkedIn ↗</a></p>
+</dialog>
+<script>
+(() => {
+  const endpoint='https://70ejpy7ada.execute-api.us-west-2.amazonaws.com/contact';
+  const dialog=document.getElementById('contact-dialog');
+  const status=document.getElementById('form-status');
+  const form=document.getElementById('contact-form');
+  const send=form.querySelector('[type=submit]');
+  const sent='Thank you. Your message is on its way to James.';
+  let busy=false;
+  async function request(options={}){
+    const abort=new AbortController();
+    const timer=setTimeout(()=>abort.abort(),13000);
+    try{return await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal,...options});}
+    finally{clearTimeout(timer)}
+  }
+  document.querySelectorAll('[data-contact]').forEach(link=>link.addEventListener('click',async event=>{
+    if(!dialog.showModal || !location.protocol.startsWith('http') || event.metaKey || event.ctrlKey)return;
+    event.preventDefault();
+    dialog.showModal();
+    if(busy||!form.hidden)return;
+    status.textContent='Opening contact form…';
+    try{
+      const res=await request();
+      if(!res.ok||!(await res.json()).ok)throw Error();
+      status.textContent='Your message and reply address go directly to James.';
+      form.hidden=false;
+      if(dialog.open)form.elements.namedItem('name').focus();
+    }catch{status.textContent='For now, LinkedIn is the quickest way to reach me.';}
+  }));
+  document.getElementById('close-contact').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+  });
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(busy||form.hidden)return;
+    const data=Object.fromEntries(new FormData(form));
+    if(!data.name.trim()||data.message.trim().length<8){
+      status.textContent='Please include your name and a message of at least 8 characters.';
+      return;
+    }
+    busy=true; send.disabled=true;status.textContent='Sending…';
+    try{
+      const res=await request({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(res.status===429)status.textContent='Too many messages. Please try again in a few minutes.';
+      else if(res.status===400)status.textContent='Please check your name, email address and message.';
+      else if(res.status===202&&(await res.json()).ok){
+        status.textContent=sent;form.reset();form.hidden=true;
+        if(dialog.open)document.getElementById('close-contact').focus();
+      }else throw Error();
+    }catch{status.textContent='Delivery could not be confirmed. Please try LinkedIn.';}
+    finally{busy=false;send.disabled=false}
+  });
+})();
 </script>
 </body>
 </html>

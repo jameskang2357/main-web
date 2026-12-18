@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>James Kang · Three homepage designs</title>
+<meta name="robots" content="noindex,nofollow"><title>James Kang · Four homepage designs</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:14px/1.4 system-ui,sans-serif;background:#e7e8ea}
 nav,div{display:flex;align-items:center;gap:5px}nav{background:#fff;border-bottom:1px solid #d2d4d9;justify-content:space-between;padding:10px 20px;color:#222b34;flex-wrap:wrap}
@@ -11,17 +11,19 @@ button{font:inherit;font-weight:500;border:0;border-radius:5px;background:transp
 button:hover{background:#f3f5f6}button[aria-pressed=true]{color:#fff;background:#1c2731}button:focus-visible{outline:3px solid #0d70bb;outline-offset:2px}
 iframe{display:block;flex:1;width:100%;min-height:0;border:none;background:white;margin:0 auto}
 body.phone iframe{max-width:390px}
-@media(max-width:880px){nav b,nav span{display:none}nav{padding:9px 12px}button{padding:8px 9px}}
-@media(max-width:620px){#sizes{display:none}#open{display:none}#views{margin:auto;gap:0}nav{padding:9px 0}button{padding:9px 8px;font-size:13px}}
+@media(max-width:998px){nav b,nav span{display:none}nav{padding:9px 12px}button{padding:8px 9px}}
+@media(max-width:800px){#sizes{display:none}#open{display:none}#views{margin:auto;gap:0}nav{padding:9px 0}button{padding:9px 8px;font-size:13px}}
+@media(max-width:465px){#views{display:grid;grid-template-columns:auto auto;gap:3px 8px}button{padding:6px 8px}nav{padding:5px}}
 @media(max-width:360px){button{padding:9px 6px;font-size:12px}}
 </style></head>
 <body>
 <nav aria-label="Preview controls">
-<a href="c.html" id="open" target="_blank" rel="noopener">Open site ↗</a>
+<a href="d.html" id="open" target="_blank" rel="noopener">Open site ↗</a>
 <div id="views" role="group" aria-label="Design">
 <button data-design="a">A · Infrastructure</button>
 <button data-design="b">B · Results</button>
 <button data-design="c">C · Experience</button>
+<button data-design="d">D · Hybrid</button>
 </div>
 <div id="sizes" role="group" aria-label="Viewport">
 <button id="auto" aria-pressed="true">Full width</button>
@@ -44,6 +46,7 @@ sizes.forEach(b=>b.onclick=()=>{
    document.body.classList.toggle('phone',b.id==='phone');
    for(const t of sizes)t.setAttribute('aria-pressed',String(t===b));
 });
-loadDesign('c');
+const selected=location.hash.slice(1);
+loadDesign(views.some(b=>b.dataset.design===selected)?selected:'d');
 </script>
 </body></html>

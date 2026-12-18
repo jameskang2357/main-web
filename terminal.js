@@ -17,9 +17,7 @@
 
     const PAGES = {
         home: '/',
-        projects: '/projects.html',
-        writing: '/articles.html',
-        now: '/now.html',
+        projects: '/#projects',
         resume: '/resume.html'
     };
 
@@ -52,7 +50,7 @@
                     '  whoami            who is this guy',
                     '  ls [dir]          list files',
                     '  cat <file>        read a file',
-                    '  open <page>       go to a page (projects, writing, now, resume)',
+                    '  open <page>       go to a page (projects, resume)',
                     '  cowsay <msg>      wisdom from a cow',
                     '  matrix            follow the white rabbit',
                     '  clear             clear the terminal',
@@ -60,13 +58,12 @@
                 ].join('\n');
 
             case 'whoami':
-                return 'james kang. data infrastructure engineer at valon.\ndirects ai agents for a living. apparently also at home.';
+                return 'james kang. data infrastructure engineer at valon.';
 
             case 'ls': {
                 const dir = (arg || '').replace(/\/$/, '');
-                if (!dir) return 'projects/   writing/   now.md   resume.md';
-                if (dir === 'projects') return 'eugene-sushi/   haechi-ai/   trading-bot-arena/';
-                if (dir === 'writing') return 'vibe-coding-2026.md';
+                if (!dir) return 'projects/   resume.md';
+                if (dir === 'projects') return 'eugene-sushi/   haechi-ai/   trading-simulations/';
 
                 return 'ls: cannot access \'' + dir + '\': no such file or directory';
             }
@@ -74,9 +71,7 @@
             case 'cat': {
                 if (!arg) return 'usage: cat <file>';
                 const f = arg.replace(/\/$/, '');
-                if (f === 'now.md') return 'data infrastructure engineer at valon since feb 2026.\nagent driven since early 2026.\nfull file at ' + PAGES.now + ' (or: open now)';
                 if (f === 'resume.md') return 'too long for one screen. try: open resume';
-                if (f === 'vibe-coding-2026.md' || f === 'writing/vibe-coding-2026.md') return 'a post about rebuilding this site with ai tools.\ntry: open writing';
                 if (f === 'this-page') return 'you found the 404 joke. respect.';
                 return 'cat: ' + f + ': no such file or directory';
             }
@@ -91,7 +86,7 @@
                 if (target === '~' || target === '') {
                     return 'already home.';
                 }
-                return cmd + ': no such page: ' + (arg || '') + ' (try: projects, writing, now, resume)';
+                return cmd + ': no such page: ' + (arg || '') + ' (try: projects, resume)';
             }
 
             case 'pwd':
