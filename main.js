@@ -27,22 +27,6 @@ function setReadingTime() {
     el.textContent = minutes + ' min read';
 }
 
-// Copy email to clipboard
-function copyEmail(event) {
-    event.preventDefault();
-    const email = 'jameskang2357@gmail.com';
-    const link = document.getElementById('email-link');
-    navigator.clipboard.writeText(email).then(function () {
-        const originalText = link.textContent;
-        link.textContent = 'copied!';
-        setTimeout(function () {
-            link.textContent = originalText;
-        }, 2000);
-    }).catch(function () {
-        window.location.href = 'mailto:' + email;
-    });
-}
-
 document.addEventListener('DOMContentLoaded', function () {
     setActiveNav();
     setReadingTime();

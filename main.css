@@ -16,7 +16,7 @@
     --bg-raised: #131513;
     --fg: #d7e0d9;
     --fg-soft: #8fa094;
-    --fg-faint: #5c6b60;
+    --fg-faint: #829589;
     --green: #7bc98a;
     --line: #222722;
 }
@@ -380,4 +380,12 @@ a.entry:hover {
 
     .writing-link { display: block; }
     .writing-link .dest { margin-top: 0.45rem; }
+}
+
+
+.writing-link .dest { display: inline-block; color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+@media (max-width: 400px) {
+    .site-header nav { width: 100%; justify-content: space-between; gap: .25rem; font-size: .8rem; }
+    .site-header nav a { display: inline-flex; min-height: 40px; align-items: center; }
 }

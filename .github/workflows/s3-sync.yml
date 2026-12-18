@@ -32,6 +32,12 @@ jobs:
             --exclude "img/*" \
             --delete  # Remove files in S3 that don't exist locally
 
+      - name: Publish public resume
+        run: |
+          aws s3 cp img/resume.pdf "s3://${{ secrets.S3_BUCKET_NAME }}/img/resume.pdf" \
+            --content-type "application/pdf" \
+            --cache-control "no-cache, max-age=0, must-revalidate"
+
       - name: Publish slashless design routes
         run: |
           for route in 5; do

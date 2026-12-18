@@ -201,9 +201,8 @@
             <a href="img/resume.pdf" download="James_Kang_Resume.pdf" class="download-button">↓ download pdf</a>
         </div>
         <p style="color: var(--green); margin-bottom: 1.5rem;">Data Infrastructure Engineer</p>
+        <p>I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and the tools engineers use to monitor production systems.</p>
         <div class="resume-contact">
-            <span>(541) 221-6780</span>
-            <a href="mailto:jameskang2357@gmail.com">jameskang2357@gmail.com</a>
             <a href="https://github.com/jameskang2357" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/jameskang2357" target="_blank" rel="noopener noreferrer">linkedin</a>
         </div>
@@ -220,11 +219,11 @@
                 </div>
                 <div class="item-description">
                     <ul>
-                        <li>Led migration from GitLab to GitHub across 10+ repositories, including automated conversion of 10,000+ merge requests to pull requests using custom scripts, achieving zero downtime despite API rate limits</li>
-                        <li>Established observability for ~100 Airflow DAGs by implementing Datadog log ingestion, creating monitoring dashboards, and integrating Slack-based failure alerts</li>
-                        <li>Designed and implemented multi-tenant data architecture supporting 25 to 50 TB across 300+ tables, enabling secure onboarding of new tenants while maintaining strict data isolation</li>
-                        <li>Introduced infrastructure-as-code using Terraform (OpenTofu) across 8+ environments (prod, staging, tenant-specific), standardizing deployments and enabling scalable environment provisioning</li>
-                        <li>Developed infrastructure for an LLM-powered internal cloud agent (4,000+ daily Slack invocations), improving issue triage speed and enforcing data security via deterministic credential filtering and compliance-aligned SLAs</li>
+                        <li>Designed a multi-tenant data platform that keeps each customer’s data isolated as new customers join.</li>
+                        <li>Led the move from GitLab to GitHub without downtime. Automated the conversion of merge requests into pull requests while working within API rate limits.</li>
+                        <li>Built monitoring for Airflow workflows so engineers can trace failures from an alert to the relevant logs.</li>
+                        <li>Standardized how engineers provision environments using infrastructure as code.</li>
+                        <li>Built infrastructure for an AI assistant that helps engineers investigate cloud issues.</li>
                     </ul>
                 </div>
             </div>
@@ -238,11 +237,9 @@
                 </div>
                 <div class="item-description">
                     <ul>
-                        <li>Owned and scaled batch and real-time data pipelines processing multiple terabytes of data daily and high-throughput event streams using AWS Kinesis, Kafka, Flink, Glue, and EMR</li>
-                        <li>Designed low-latency streaming architectures enabling near real-time data availability for AI, billing, risk, and compliance systems</li>
-                        <li>Reduced AWS costs by 20%+ through compute optimization, partitioning strategies, and storage tuning across large-scale data workloads</li>
-                        <li>Implemented data quality frameworks (e.g., Great Expectations) and monitoring systems, strengthening SLAs and improving data reliability across critical pipelines</li>
-                        <li>Built secure cross-account data access patterns using IAM roles, enabling compliant data sharing across internal teams and external partners</li>
+                        <li>Owned batch and streaming pipelines that supplied billing, risk and compliance teams with data. Designed streaming systems to make new events available in near real time.</li>
+                        <li>Cut AWS costs by over 20% through changes to compute usage, data partitioning and storage.</li>
+                        <li>Introduced data quality checks and monitoring to flag problems in critical pipelines.</li>
                     </ul>
                 </div>
             </div>
@@ -256,8 +253,8 @@
                 </div>
                 <div class="item-description">
                     <ul>
-                        <li>Built and deployed full-stack features using Kotlin, REST APIs, Kubernetes, and React, improving system performance and user experience</li>
-                        <li>Developed and productionized ML data pipelines, reducing hiring costs by 30%, improving model accuracy by 10%, and cutting training and data extraction time by 40%+</li>
+                        <li>Built and deployed full-stack features across React interfaces, Kotlin services and REST APIs.</li>
+                        <li>Built production machine learning pipelines that cut the time required for data extraction and model training by over 40%.</li>
                     </ul>
                 </div>
             </div>
@@ -269,9 +266,8 @@
                 <div class="item-header">
                     <div>
                         <div class="item-title">B.S. in Computer Science</div>
-                        <div class="item-company">University of Oregon · Eugene, OR</div>
+                        <div class="item-company">University of Oregon</div>
                     </div>
-                    <div class="item-date">2020</div>
                 </div>
                 <div class="item-description">Minor in Business Administration</div>
             </div>
@@ -302,7 +298,7 @@
         </div>
 
         <footer class="site-footer">
-            <a href="#" id="email-link" onclick="copyEmail(event)">email</a>
+
             <a href="https://github.com/jameskang2357" target="_blank" rel="noopener noreferrer">github</a>
             <a href="https://www.linkedin.com/in/jameskang2357" target="_blank" rel="noopener noreferrer">linkedin</a>
         </footer>
