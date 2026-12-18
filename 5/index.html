@@ -1,77 +1,237 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>James Kang | Data Infrastructure Engineer</title>
-    <meta name="description" content="James Kang builds data platforms for financial software. His work spans real-time pipelines, cloud infrastructure and developer tools.">
-    <meta property="og:title" content="James Kang | Data Infrastructure Engineer">
-    <meta property="og:description" content="James Kang builds data platforms for financial software. His work spans real-time pipelines, cloud infrastructure and developer tools.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://thejameskang.com/og.png">
-    <meta property="og:url" content="https://thejameskang.com/">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="https://thejameskang.com/">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/main.css">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171816">
+<title>James Kang | Data Infrastructure Engineer</title>
+<meta name="description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://thejameskang.com/">
+<meta property="og:title" content="James Kang | Data Infrastructure Engineer">
+<meta property="og:description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thejameskang.com/">
+<meta property="og:image" content="https://thejameskang.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="James Kang, Data Infrastructure Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{font-synthesis:none}html{-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--paper:#171816;--ink:#f4eee2;--body:#c8c7be;--muted:#a6a89f;--accent:#e6a779;--line:#383a35;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--accent)}
+button{border:none;font:inherit;background:none;text-align:left;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+h1,h2,h3,p{margin:0}
+h1,h3,.title{font-family:var(--serif);font-weight:400}
+.layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:40% 60%;padding:0 7%}
+aside{position:sticky;top:0;align-self:start;height:100vh;height:100svh;display:flex;flex-direction:column;padding:clamp(56px,7vw,108px) 5vw 52px 0}
+h1{font-size:clamp(56px,6.5vw,98px);letter-spacing:-.064em;line-height:.98;margin:0 0 23px -.04em}
+h1 span{color:var(--accent)}
+.role{color:var(--accent);font-size:clamp(19px,1.6vw,23px);letter-spacing:-.025em}
+.intro{font-size:clamp(16px,1.25vw,18px);letter-spacing:-.012em;color:var(--body);margin-top:18px;max-width:19em;line-height:1.55}
+nav{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:clamp(30px,6vh,70px)}
+nav a{display:flex;align-items:center;gap:13px;font-size:15px;color:var(--muted);padding:3px 0;transition:color .2s}
+nav a::before{content:"";width:22px;height:1px;background:#62655d;transition:width .25s}
+nav a[aria-current],nav a:hover{color:var(--ink)}
+nav a[aria-current]::before,nav a:hover::before{width:44px;background:var(--accent)}
+.links{margin-top:auto;display:flex;gap:28px;font-size:15px;padding-top:32px}
+.links a{display:flex;align-items:center;gap:7px}
+.links svg{width:14px;color:var(--accent)}
+main{padding:clamp(60px,7.3vw,112px) 0 0 clamp(44px,6vw,92px);border-left:1px solid var(--line)}
+section{scroll-margin-top:54px;margin-bottom:clamp(70px,7vw,110px)}
+h2,.label,.period{font:400 12px/1.5 var(--mono);letter-spacing:.105em;color:var(--accent);text-transform:uppercase}
+h2{display:flex;align-items:center;gap:20px;margin-bottom:42px}
+h2:after{content:"";height:1px;flex:1;background:#48493f}
+article+article{margin-top:46px}
+.position{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+h3,.title{font-size:clamp(28px,2.55vw,39px);letter-spacing:-.04em;line-height:1.18}
+.period{flex-shrink:0;color:var(--muted);font-size:12px;letter-spacing:.02em;text-transform:none}
+.job{color:var(--ink);font-size:15px;margin:7px 0 13px;letter-spacing:.004em}
+article p,.prose p{font-size:clamp(16px,1.24vw,18px);color:var(--body);letter-spacing:-.008em;line-height:1.63}
+em{font-family:var(--serif);font-size:1.08em;color:var(--ink)}
+#writing .label{color:var(--muted);text-transform:none;letter-spacing:.02em}
+#writing article{padding-bottom:32px;border-bottom:1px solid var(--line)}
+#writing article+article{margin-top:32px}
+#writing h3{margin:10px 0 13px}
+.read{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:var(--accent);font-size:15px}
+.read:hover{color:var(--ink)}
+.read svg{width:16px;transition:transform .25s}
+.read:hover svg{transform:translateX(4px)}
+.prose p+p{margin-top:1em}
+#about{margin-bottom:60px}
+footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:26px 0 46px}
+dialog{background:#1e201c;color:var(--ink);border:1px solid #46483f;width:min(690px,92vw);max-height:88svh;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#070805cc;backdrop-filter:blur(4px)}
+dialog .bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#1e201c;padding:21px 8%;border-bottom:1px solid var(--line)}
+dialog form button{font-size:14px;padding:4px}
+dialog .prose{padding:6% 8% 8%}
+dialog .title{margin-bottom:26px;font-size:clamp(32px,3.3vw,44px)}
+body:has(dialog[open]){overflow:hidden}
+@media(min-width:1500px){.layout{padding:0 105px}}
+@media(max-height:720px) and (min-width:851px){aside{padding-top:45px;padding-bottom:30px}main{padding-top:50px}h1{font-size:64px}nav{margin-top:30px}}
+@media(max-height:615px) and (min-width:851px){aside{position:static;height:auto}}
+@media(max-width:1050px){.layout{padding:0 5%}.position{flex-wrap:wrap;row-gap:7px}}
+@media(max-width:850px){
+.layout{display:block;width:min(100%,710px);padding:0 7%}
+aside{height:auto;position:static;padding:60px 0 0}
+h1{font-size:clamp(46px,11vw,80px);margin-bottom:14px}h1 br{display:none}
+.intro{max-width:28em;font-size:18px}
+.links{margin:0;padding:23px 0 0}
+nav{order:3;flex-direction:row;gap:28px;margin-top:40px;padding:16px 0;border-block:1px solid var(--line)}
+nav a::before{display:none}
+main{padding:54px 0 0;border:0}section{scroll-margin-top:30px}
+h2{margin-bottom:30px}.position{row-gap:5px}article+article{margin-top:36px}
+}
+@media(max-width:490px){aside{padding-top:44px}.position{align-items:flex-start;flex-direction:column}.position .period{order:-1}.intro{font-size:17px}nav{gap:21px}nav a{font-size:14px}.job{margin:5px 0 12px}h1{font-size:12vw}main{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.links{flex-wrap:wrap;gap:12px 22px}.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-height:780px) and (min-width:851px){aside{height:auto;min-height:100svh;position:static}}
+@media(max-width:410px){.links{font-size:14px;gap:16px}nav{gap:25px}}
+#projects .project-line{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-bottom:13px}
+.project-line h3 span{color:var(--accent);font:400 .64em/1 Arial,sans-serif;margin-left:3px;vertical-align:12%}
+#projects article+article{margin-top:35px}
+#projects h3{font-size:clamp(25px,2.15vw,33px)}
+nav a,.links a,.read{min-height:34px}
+@media(max-width:850px){nav{justify-content:space-between;gap:10px;max-width:100%;flex-wrap:wrap;padding:10px 0}}
+@media(max-width:380px){nav{gap:4px}nav a{font-size:13px}.links{gap:12px}}
+@media(max-width:490px){#projects .project-line{flex-direction:column;gap:7px;margin-bottom:10px}#projects .period{order:-1}}
+@media(min-width:851px){aside{height:auto;min-height:100svh;position:sticky;top:0}nav{margin-top:clamp(24px,4.8vh,58px)}}
+@media(min-width:851px) and (max-height:730px){aside{position:static}}
+</style>
 </head>
-<body>
-    <div class="page">
-        <header class="site-header">
-            <a href="/" class="wordmark">james-kang</a>
-            <nav aria-label="Main navigation">
-                <a href="/" class="active" aria-current="page">home</a>
-                <a href="/projects.html">projects</a>
-                <a href="/articles.html">writing</a>
-                <a href="/now.html">now</a>
-                <a href="/resume.html">resume</a>
-            </nav>
-        </header>
+<body id="top">
+<div class="layout">
+<aside>
+<h1>James <br>Kang<span>.</span></h1>
+<p class="role">Data Infrastructure Engineer</p>
+<p class="intro">I build data platforms for financial software, from real-time event streams to the tools engineers use when a pipeline breaks.</p>
+<nav aria-label="On this page">
+<a href="#experience" aria-current="location">Experience</a>
+<a href="#writing">Writing</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+</nav>
+<div class="links">
+<a target="_blank" rel="noopener noreferrer" href="/img/resume.pdf">Résumé ↗</a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jameskang2357">LinkedIn <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/jameskang2357">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+</div>
+</aside>
+<main>
+<section id="experience">
+<h2>Experience</h2>
+<article>
+<div class="position"><h3>Valon</h3><span class="period">2026 — Present</span></div>
+<div class="job">Data Infrastructure Engineer</div>
+<p>I design data systems that keep each customer’s records separate and help engineers trace pipeline failures. I also led our move from GitLab to GitHub without downtime.</p>
+</article>
+<article>
+<div class="position"><h3>BILL</h3><span class="period">2022 — 2025</span></div>
+<div class="job">Data Engineer</div>
+<p>I built batch and streaming pipelines for billing, risk and compliance. I changed how we partitioned data and tuned the compute each job used, cutting AWS costs by over 20%.</p>
+</article>
+<article>
+<div class="position"><h3>Avant</h3><span class="period">2020 — 2022</span></div>
+<div class="job">Software Developer</div>
+<p>I built Kotlin services and React interfaces. My work on machine learning pipelines cut data extraction and training time by over 40%.</p>
+</article>
+</section>
+<section id="writing">
+<h2>Writing</h2>
+<article>
+<div class="label">01 / AI and infrastructure</div>
+<h3>The page took minutes. Deployment took an hour.</h3>
+<p>I asked an AI editor for ten designs. What took the longest was getting one change from GitHub onto the live site.</p>
+<button class="read" aria-haspopup="dialog" data-note="deployment">Read note <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 10h17m-7-7 7 7-7 7"/></svg></button>
+</article>
+<article>
+<div class="label">02 / Operations</div>
+<h3>What does a successful deployment prove?</h3>
+<p>A build can pass while the file a visitor downloads is still the old one. A single configuration rule can explain the difference.</p>
+<button class="read" aria-haspopup="dialog" data-note="checks">Read note <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 10h17m-7-7 7 7-7 7"/></svg></button>
+</article>
+</section>
+<section id="projects">
+<h2>Independent projects</h2>
+<article>
+<div class="project-line"><h3><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI <span aria-hidden="true">↗</span></a></h3><span class="period">Prototype</span></div>
+<p>I built a mobile app and a family dashboard so older adults can ask someone they trust to review a suspicious call or letter.</p>
+</article>
+<article>
+<div class="project-line"><h3><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya <span aria-hidden="true">↗</span></a></h3><span class="period">Live site</span></div>
+<p>I designed and launched a restaurant website that puts the menu, hours and ordering links in one place.</p>
+</article>
+<article>
+<div class="project-line"><h3>Trading simulations</h3><span class="period">In development</span></div>
+<p>I’m comparing how trading strategies perform on historical data and in simulated live markets.</p>
+</article>
+</section>
+<section id="about" class="prose">
+<h2>About</h2>
+<p>I started out building web applications and kept finding my way back to the systems that move data between them. I work with Python and SQL, use Kafka and Spark to process data, and run pipelines with Airflow on AWS.</p>
+<p>I earned a B.S. in Computer Science with a minor in Business Administration at the University of Oregon.</p>
+</section>
+<footer><span>© James Kang</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</div>
+<dialog aria-labelledby="essay-title">
+<div class="bar"><span class="label">Writing</span><form method="dialog"><button autofocus>Close ×</button></form></div>
+<div class="prose"><h3 id="essay-title" class="title"></h3><div id="contents"></div></div>
+</dialog>
+<template id="deployment">
 
-        <main id="main">
-            <div class="prompt"><span class="dollar">$</span> whoami</div>
-            <h1>James Kang<span class="cursor"></span></h1>
-            <p class="role">Data Infrastructure Engineer at Valon</p>
+            <p>In 2020, fresh out of college, I followed a YouTube tutorial to get this website online. I uploaded some HTML and images to S3, pointed my domain at the bucket and called it a day.</p>
+            <p>Six years later, I was bored one afternoon and decided to see how much of that work I could hand to Cursor.</p>
+            <h4>One extra requirement</h4>
+            <p>This time I wanted to push changes to GitHub and have the site update automatically. That sounds like a small addition. It took about an hour.</p>
+            <p>Cursor could write the deployment workflow and suggest putting CloudFront in front of the site. I still had to connect GitHub to AWS, decide what the workflow could change and configure access in the console.</p>
+            <h4>Ten layouts in minutes</h4>
+            <p>Then I asked Cursor for ten different designs. I narrowed them down to six and, out of curiosity, let it pick the final one.</p>
+            <p>It chose a sidebar. I liked it.</p>
+            <p>That was the surprising part. I spent more time getting a change onto the site than I spent deciding what the entire site should look like.</p>
+            <h4>Where I still want help</h4>
+            <p>There are two separate questions here. Can I get something I like on the screen? Can I get the next change online reliably?</p>
+            <p>It’s the second question that interests me as an infrastructure engineer. I’d like to see these tools help more with keeping systems running, especially when a cloud service goes down.</p>
 
-            <p>
-                I build data platforms for financial software. At Valon I led a migration from GitLab to GitHub without downtime. At BILL I reduced AWS costs by over 20%.
-            </p>
-
-            <section>
-                <h2 class="section-title"><span class="dollar">$</span> <span class="cmd">ls</span> work/</h2>
-                <div class="entries">
-                    <a class="entry" href="/resume.html">
-                        <div class="entry-head"><h3>Data platforms</h3></div>
-                        <p>I design systems that keep customer data separate and build monitoring that helps engineers find out why a pipeline failed.</p>
-                        <span class="dest">experience →</span>
-                    </a>
-                    <a class="entry" href="/projects.html">
-                        <div class="entry-head"><h3>Independent projects</h3></div>
-                        <p>Outside work I’ve been exploring how families can help older adults recognize scams.</p>
-                        <span class="dest">projects →</span>
-                    </a>
-                </div>
-            </section>
-
-            <div class="actions" aria-label="More links">
-                <a href="/resume.html"><span class="dollar">$</span> view resume</a>
-                <a href="/projects.html"><span class="dollar">$</span> ls projects/</a>
-            </div>
-            <section class="writing-note" aria-labelledby="writing-heading">
-                <h2 id="writing-heading" class="section-title"><span class="dollar">$</span> <span class="cmd">ls</span> writing/</h2>
-                <a class="writing-link" href="/articles/vibe-coding-website-2026.html">
-                    <span class="writing-title">The page took minutes. Deployment took an hour.</span>
-                    <span class="dest">read →</span>
-                </a>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-
-            <a href="https://github.com/jameskang2357" target="_blank" rel="noopener noreferrer">github</a>
-            <a href="https://www.linkedin.com/in/jameskang2357" target="_blank" rel="noopener noreferrer">linkedin</a>
-        </footer>
-    </div>
-    <script src="/main.js"></script>
+</template>
+<template id="checks">
+<p>Imagine a static site with a downloadable résumé. The text on the website changes every time a commit lands. The PDF, on the other hand, keeps coming back with last year’s job title.</p>
+<p>The deployment log is green. The cache has been cleared. Where would you look next?</p>
+<p>Start with the files the deployment actually copies. A rule meant to skip a folder of images can quietly skip a PDF in the same folder. Clearing the cache just gives visitors a fresh copy of the old file.</p>
+<p>One fix is to publish the PDF explicitly. The check that closes the loop is to fetch it from its public URL and compare it with the file you meant to publish. That tests the part a visitor cares about.</p>
+</template>
+<script>
+const dialog=document.querySelector('dialog');
+document.querySelectorAll('[data-note]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelector('#essay-title').textContent=button.closest('article').querySelector('h3').textContent;
+  document.querySelector('#contents').replaceChildren(document.getElementById(button.dataset.note).content.cloneNode(true));
+  dialog.showModal();
+  dialog.scrollTop=0;
+ });
+});
+dialog.addEventListener('click',event=>{
+ if(event.target!==dialog)return;
+ const r=dialog.getBoundingClientRect();
+ if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+});
+const nav=[...document.querySelectorAll('nav a')];
+function activeSection(){
+ let active=nav[0];
+ for(const a of nav)if(document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.32)active=a;
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=nav[nav.length-1];
+ for(const a of nav)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+}
+window.addEventListener('scroll',activeSection,{passive:true});
+window.addEventListener('resize',activeSection);
+activeSection();
+</script>
 </body>
 </html>

@@ -17,7 +17,7 @@ body.phone iframe{max-width:390px}
 </style></head>
 <body>
 <nav aria-label="Preview controls">
-<a href="a.html" id="open" target="_blank" rel="noopener">Open site ↗</a>
+<a href="c.html" id="open" target="_blank" rel="noopener">Open site ↗</a>
 <div id="views" role="group" aria-label="Design">
 <button data-design="a">A · Infrastructure</button>
 <button data-design="b">B · Results</button>
@@ -44,6 +44,6 @@ sizes.forEach(b=>b.onclick=()=>{
    document.body.classList.toggle('phone',b.id==='phone');
    for(const t of sizes)t.setAttribute('aria-pressed',String(t===b));
 });
-loadDesign('a');
+loadDesign('c');
 </script>
 </body></html>

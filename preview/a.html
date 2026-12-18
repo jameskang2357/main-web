@@ -6,13 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>James Kang | Data Infrastructure Engineer</title>
 <meta name="description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
+<link rel="icon" href="https://thejameskang.com/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://thejameskang.com/">
 <meta property="og:title" content="James Kang | Data Infrastructure Engineer">
 <meta property="og:description" content="I build data platforms for financial software. My work spans real-time pipelines, cloud infrastructure and developer tools.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thejameskang.com/">
-
-
 <style>
 :root{font-synthesis:none}html{-webkit-text-size-adjust:100%}
 :root{
@@ -137,6 +136,11 @@ body:has(#reader[open]){overflow:hidden}
 .readerContent p{line-height:1.66;margin:15px 0;font-size:17px}.readerContent a{text-decoration:underline;text-underline-offset:4px}
 .readerContent h3,.readerContent h4{font:600 19px/1.3 "Helvetica Neue",Arial,sans-serif;margin:30px 0 15px}
 
+.more{row-gap:18px}.more .role-line{grid-column:1/-1;margin:0;color:#565951;font:13px/1.5 var(--mono)}
+.approach{padding-block:clamp(52px,6vw,84px)}.background{border-top:1px solid var(--line)}.background p{font-size:clamp(18px,1.4vw,21px)}
+@media(max-width:800px){.approach{gap:26px}}
+#reader .project-row h3{margin:0 0 5px}#reader .project-row+.project-row{margin-top:28px;border-top:1px solid #d8dbd9;padding-top:25px}
+#reader .status{color:#535e63;font:13px/1.5 ui-monospace,monospace}#reader .project-row p{margin-top:9px}
 </style>
 </head>
 <body id="top">
@@ -275,6 +279,7 @@ body:has(#reader[open]){overflow:hidden}
         <span class="toggle" aria-hidden="true"></span>
       </summary>
       <div class="more">
+        <p class="role-line">Data Infrastructure Engineer · Feb 2026 – Present</p>
         <div><h3>Platform design</h3><p>I built a shared data architecture that isolates each customer’s records and standardized the way we create new environments.</p></div>
         <div><h3>Reliability</h3><p>I connected workflow alerts to logs and dashboards so engineers can investigate failed jobs. I also led the team’s move from GitLab to GitHub without downtime.</p></div>
       </div>
@@ -287,6 +292,7 @@ body:has(#reader[open]){overflow:hidden}
         <span class="toggle" aria-hidden="true"></span>
       </summary>
       <div class="more">
+        <p class="role-line">Data Engineer · Feb 2022 – Dec 2025</p>
         <div><h3>Event processing</h3><p>Billing, risk and compliance teams needed fresh data. I built streaming pipelines that made events available in near real time and batch pipelines for larger processing jobs.</p></div>
         <div><h3>Cost control</h3><p>I changed how we partitioned and stored data, then tuned the compute those jobs used. Together those changes cut AWS costs by over 20%.</p></div>
       </div>
@@ -299,6 +305,7 @@ body:has(#reader[open]){overflow:hidden}
         <span class="toggle" aria-hidden="true"></span>
       </summary>
       <div class="more">
+        <p class="role-line">Software Developer · Nov 2020 – Feb 2022</p>
         <div><h3>Application development</h3><p>I worked across the stack, from React interfaces to Kotlin services and the APIs connecting them.</p></div>
         <div><h3>Machine learning</h3><p>I built production pipelines for preparing data and training models. Those changes also improved model accuracy.</p></div>
       </div>
@@ -312,7 +319,15 @@ body:has(#reader[open]){overflow:hidden}
       <hr class="divider">
       <p><button class="story" type="button" data-page="checks">What does a successful deployment prove? →</button></p>
       <p>A deployment can finish successfully while visitors still download the wrong file. Here’s how to catch it.</p>
-      <p><a target="_blank" rel="noopener noreferrer" class="small-link" data-page="projects" href="https://thejameskang.com/projects.html">Independent projects ↗</a></p>
+
+    </div>
+  </section>
+  <section class="approach background" aria-labelledby="background">
+    <h2 id="background">Background</h2>
+    <div>
+      <p>I work with Python and SQL, use Kafka and Spark to process data, and run pipelines with Airflow on AWS.</p>
+      <p>I earned a B.S. in Computer Science with a minor in Business Administration at the University of Oregon.</p>
+      <p><a target="_blank" rel="noopener noreferrer" class="small-link" data-page="projects" href="https://thejameskang.com/projects.html">Explore three independent projects →</a></p>
     </div>
   </section>
 </main>
@@ -354,12 +369,11 @@ body:has(#reader[open]){overflow:hidden}
 <p>Start with the files the deployment actually copies. A rule meant to skip a folder of images can quietly skip a PDF in the same folder. Clearing the cache just gives visitors a fresh copy of the old file.</p>
 <p>One fix is to publish the PDF explicitly. The check that closes the loop is to fetch it from its public URL and compare it with the file you meant to publish. That tests the part a visitor cares about.</p>
 </template>
-<template id="text-projects" data-title="Independent projects"><h3>Fraud prevention</h3>
-<p>I built a mobile prototype to help older adults recognize possible scams. A linked family dashboard gives them a way to involve someone they trust.</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI · Prototype ↗</a></p>
-<h3>Restaurant website</h3>
-<p>I designed and launched a website for a restaurant in Oregon. It brings together the menu, directions and links for pickup and delivery.</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya · Live site ↗</a></p></template>
+<template id="text-projects" data-title="Independent projects">
+<div class="project-row"><h3><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI <span aria-hidden="true">↗</span></a></h3><span class="status">Prototype</span><p>I built a mobile app and a family dashboard so older adults can ask someone they trust to review a suspicious call or letter.</p></div>
+<div class="project-row"><h3><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya <span aria-hidden="true">↗</span></a></h3><span class="status">Live site</span><p>I designed and launched a restaurant website that puts the menu, hours and ordering links in one place.</p></div>
+<div class="project-row"><h3>Trading simulations</h3><span class="status">In development</span><p>I’m comparing how trading strategies perform on historical data and in simulated live markets.</p></div>
+</template>
 <script>
 (() => {
  const reader=document.getElementById('reader');
