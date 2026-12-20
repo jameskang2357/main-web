@@ -94,6 +94,8 @@ article p,.intro,.prose p{text-wrap:pretty}
 .reach a:first-child{padding:0 18px;border-radius:4px;background:var(--accent);color:var(--paper);font-weight:500;text-decoration:none}
 .reach a:first-child:hover{background:#f4c7a7}
 .reach a:last-child:hover{color:var(--ink)}
+.project-link{white-space:nowrap;text-decoration:underline;text-decoration-color:var(--accent,var(--signal));text-underline-offset:.2em;text-decoration-thickness:1px}
+.project-link:hover{text-decoration-thickness:2px}
 #contact-dialog{color-scheme:dark;--accent:#e6a779;position:fixed;box-sizing:border-box;margin:auto;background:#1e201c;color:#f4eee2;border:1px solid #46483f;max-height:92vh;max-height:92svh;width:min(92vw,510px);padding:clamp(20px,4vw,34px);border-radius:6px;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;text-align:left;overscroll-behavior:contain}
 #contact-dialog::backdrop{background:#0b0c0bc9;backdrop-filter:blur(5px)}
 body:has(#contact-dialog[open]){overflow:hidden}
@@ -119,7 +121,7 @@ body:has(#contact-dialog[open]){overflow:hidden}
 <aside>
 <h1>James <br>Kang<span>.</span></h1>
 <p class="role">Data Infrastructure Engineer</p>
-<p class="intro">I work on Valon’s data platform, where customers share infrastructure but their records stay separate.</p>
+<p class="intro">I work on Valon’s data platform. On the side, I’m building <a class="project-link" href="#projects">Haechi AI</a> to help older adults spot scams.</p>
 <nav aria-label="On this page">
 <a href="#experience" aria-current="location">Experience</a>
 <a href="#projects">Projects</a>
