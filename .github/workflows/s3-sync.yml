@@ -47,12 +47,12 @@ jobs:
       - name: Publish alternate homepages with and without a trailing slash
         run: |
           for route in 2 3 5; do
-            aws s3 cp "$route/index.html" "s3://${{ secrets.S3_BUCKET_NAME }}/$route" \
-              --content-type "text/html; charset=utf-8"
-            # A trailing slash in s3 cp would append index.html to the destination.
-            aws s3api put-object --bucket "${{ secrets.S3_BUCKET_NAME }}" \
-              --key "$route/" --body "$route/index.html" \
-              --content-type "text/html; charset=utf-8"
+            for key in "$route" "$route/" "$route/index.html"; do
+              aws s3api put-object --bucket "${{ secrets.S3_BUCKET_NAME }}" \
+                --key "$key" --body "$route/index.html" \
+                --content-type "text/html; charset=utf-8" \
+                --cache-control "no-cache, max-age=0, must-revalidate"
+            done
           done
 
       - name: Invalidate design route cache
