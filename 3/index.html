@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f9f8f2">
+<title>James Kang — Data Infrastructure Engineer</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f9f8f2;color:#21211f;font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1152px,88%);margin:auto}
+.wrap :is(h1,h2,h3,p){margin:0}
+.wrap a{color:inherit;text-decoration:none;transition:color .16s,background .16s}
+.wrap a:hover{color:#bc350a}
+.wrap a:focus-visible{outline:3px solid #f95628;outline-offset:6px}
+.top,.links,.social,.actions,.job-head,.bottom,.mark,.eyebrow,.actions a,.project a{display:flex;align-items:center}
+.top,.bottom,.job-head{justify-content:space-between}
+.top{height:88px;border-bottom:1px solid #cfcec6}
+.mark svg{width:60px;height:32px}
+.links,.actions{gap:32px;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.social{gap:21px}
+.links .social{border-left:1px solid #cfcec6;padding-left:30px}
+.social svg{display:block;width:21px;height:21px}
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center;padding:clamp(46px,5vw,78px) 0}
+.eyebrow,.dates,.status{font:500 13px/1.5 "SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.eyebrow{letter-spacing:.06em;font-weight:600;text-transform:uppercase;gap:11px}
+.eyebrow:before{content:"";width:22px;height:3px;background:#f95628}
+.wrap h1{font-size:min(8.15vw,107px);line-height:1.07;letter-spacing:-.079em;margin:18px 0 22px -.05em;font-weight:700}
+.intro{font-size:clamp(18px,1.57vw,21px);line-height:1.48;letter-spacing:-.024em;max-width:25em;color:#53534e}
+.intro strong{color:#22221f}
+.actions{margin-top:34px}
+.actions a,.project a{gap:10px}
+.actions .contact{background:#21211f;color:#fff;border-radius:6px;padding:14px 22px;gap:24px}
+.actions .contact:hover{background:#ff5626;color:#171715}
+.arrow{width:17px;height:17px;flex:none}
+.terminal{width:100%;margin-left:0;display:block;height:auto}
+.blink{animation:pulse 1.4s steps(1,end) infinite}
+@keyframes pulse{70%{opacity:0}}
+.block{display:grid;grid-template-columns:28% auto;padding:52px 0 62px;border-top:1.5px solid #262622;scroll-margin-top:18px}
+.wrap h2{font-size:clamp(23px,2.25vw,31px);line-height:1.2;letter-spacing:-.05em;display:flex;gap:14px;align-items:center;align-self:start}
+.wrap h2:before{content:"";display:block;background:linear-gradient(90deg,#ff5626 35%,transparent 35% 65%,#ff5626 65%);width:.48em;height:.73em;transform:skew(-24deg);margin-left:4px}
+.wrap h3{font-size:26px;font-weight:650;letter-spacing:-.045em;line-height:1.35}
+.dates,.status{color:#5c5c54}
+.wrap .role{font-size:17px;letter-spacing:-.02em;font-weight:550;margin:3px 0 12px}
+.details{color:#50504b;max-width:68ch;letter-spacing:-.008em;line-height:1.62}
+.entry+.entry{margin-top:31px;padding-top:31px;border-top:1px solid #cfcec6}
+.stack{display:flex;gap:10px 24px;flex-wrap:wrap;margin:0;padding:0;list-style:none;font:500 16px/1.8 "SFMono-Regular",Consolas,monospace}
+.project .details{margin-top:10px}
+.bottom{border-top:1.5px solid;padding:28px 0 40px;font-size:15px;font-weight:600}
+@media(max-width:880px){
+.wrap{width:90%}.hero{grid-template-columns:55% 45%}.eyebrow{font-size:11px}.intro{font-size:17px}.block{grid-template-columns:30% auto}.dates,.status{font-size:12px}.wrap h3{font-size:23px}
+}
+@media(max-width:740px){
+.wrap{width:88%}.top{height:70px}.mark svg{width:46px}.links,.actions{gap:20px;font-size:14px}.links .social{padding-left:18px;gap:14px}.social svg{width:18px;height:18px}
+.hero,.block{display:block}.hero{padding:56px 0 32px}.wrap h1{font-size:min(15.4vw,92px);margin:14px 0 18px -.05em}.intro{font-size:18px}.actions{margin-top:26px;gap:26px}.actions .contact{padding:13px 19px;gap:20px}
+.terminal{max-width:415px;width:100%;margin:28px auto 0}.block{padding:34px 0 42px}.wrap h2{font-size:26px;margin-bottom:28px}.entry+.entry{margin-top:25px;padding-top:25px}.wrap h3{font-size:22px}.wrap .role{font-size:16px;margin-top:4px}
+}
+@media(max-width:460px){.links{gap:16px;font-size:13px}.links .social{padding-left:14px;gap:12px}.job-head{flex-wrap:wrap;gap:6px 16px}.dates,.status{font-size:11px}.eyebrow{font-size:10px}.actions{gap:22px}.project .job-head{display:block}.status{display:block;margin-top:4px}.wrap .details{font-size:15px}.intro{font-size:17px}}
+@media(max-width:360px){.links .social{display:none}.eyebrow{letter-spacing:.01em}.actions .contact{gap:9px;padding-inline:14px}.stack{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blink{animation:none}}
+</style>
+<style>
+#contact-dialog{color-scheme:dark;--accent:#e6a779;position:fixed;box-sizing:border-box;margin:auto;background:#1e201c;color:#f4eee2;border:1px solid #46483f;max-height:92vh;max-height:92svh;width:min(92vw,510px);padding:clamp(20px,4vw,34px);border-radius:6px;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;text-align:left;overscroll-behavior:contain}
+#contact-dialog::backdrop{background:#0b0c0bc9;backdrop-filter:blur(5px)}
+body:has(#contact-dialog[open]){overflow:hidden}
+#contact-dialog .form-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#contact-dialog h2{display:block;color:inherit;letter-spacing:-.035em;text-transform:none;font:400 clamp(27px,4vw,34px)/1.2 Georgia,serif;margin:0}
+#contact-dialog h2::after{display:none}
+#contact-dialog button{border:0;cursor:pointer;color:inherit;text-align:center}
+#close-contact{padding:0;background:none;min-width:40px;height:40px;font:28px/1 Arial,sans-serif}
+#contact-dialog .helper{font-size:15px;margin:16px 0 0;color:#cccac3;line-height:1.5}
+#contact-dialog .guard{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#contact-dialog :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#contact-dialog a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#contact-dialog label{display:block;margin-top:18px;font-size:14px}
+#contact-dialog :is(input,textarea){display:block;background:#171816;border:1px solid #77786f;border-radius:3px;color:inherit;padding:10px 12px;margin:7px 0 0;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;width:100%;box-sizing:border-box}
+#contact-dialog textarea{resize:vertical;min-height:92px}
+#contact-dialog :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:1px}
+#contact-dialog [type=submit]{background:var(--accent);color:#1e201c;font:600 15px/1.4 "Helvetica Neue",Arial,sans-serif;border-radius:3px;padding:13px 20px;margin-top:19px;width:100%}
+#contact-dialog button:disabled{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="li" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8v11H8V9Zm1.75-5.3a1.95 1.95 0 1 0 .01 3.9 1.95 1.95 0 1 0-.01-3.9ZM10 9v11h3.5v-6q0-2.2 1.95-2.2t1.8 2.4V20h3.4v-6.6q0-4.7-3.9-4.7a3.8 3.8 0 0 0-3.4 1.8V9Z"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.6V20c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.2 4.7 18.2 5 18.2 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+</svg>
+<div class="wrap">
+<header class="top">
+<a class="mark" href="#home" aria-label="James Kang home"><svg viewBox="0 0 63 32" fill="currentColor" aria-hidden="true"><path d="M14 1h8v19q0 11-11 11T0 19h8q0 5 3 5t3-5ZM26 1h8v12L44 1h10L42 15l12 16H44L34 17v14h-8Z"/><path fill="#ff5626" d="M56 24h7v7h-7Z"/></svg></a>
+<nav class="links" aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><div class="social">
+<a href="https://github.com/jameskang2357" aria-label="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a>
+<a href="https://www.linkedin.com/in/jameskang2357" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#li"/></svg></a>
+</div></nav>
+</header>
+<main>
+<section class="hero" id="home">
+<div>
+<p class="eyebrow">Data Infrastructure Engineer</p>
+<h1>James Kang</h1>
+<p class="intro">I build data platforms and the tools engineers use to keep them running. Currently at <strong>Valon</strong>.</p>
+<div class="actions"><a class="contact" data-contact aria-haspopup="dialog" href="https://www.linkedin.com/in/jameskang2357">Contact me <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<a href="/img/resume.pdf">Résumé <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" class="terminal" aria-hidden="true" fill="none" stroke="#22221f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<style>
+.terminal .cream{fill:#fffbed}.terminal .grey{fill:#cac7ba}.terminal .orange{fill:#ff5626}.terminal .ink{fill:#22221f}.terminal .mid{fill:#e5e1d4}.terminal .fine{stroke-width:1.1}
+</style>
+<defs>
+<pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".78" fill="#302e26" stroke="none"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#fff" opacity=".12" stroke-width="1.2"/></pattern>
+<pattern id="vent" width="5.5" height="12" patternUnits="userSpaceOnUse"><rect width="3" height="11" rx="1.5" fill="#22221f" stroke="none"/></pattern>
+<rect id="key" width="12" height="10" rx="1.7"/>
+<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="grid-mask"><ellipse cx="282" cy="290" rx="282" ry="164" stroke="none" fill="url(#fade)"/></mask>
+<linearGradient id="bkg" x1="0" y1="0" x2=".55" y2=".95"><stop stop-color="#444840"/><stop offset=".4" stop-color="#232520"/><stop offset="1" stop-color="#151615"/></linearGradient>
+</defs>
+<g mask="url(#grid-mask)"><path d="M0 -320l560 201.6M0 -100l560 -296.8M0 -288l560 201.6M0 -68l560 -296.8M0 -256l560 201.6M0 -36l560 -296.8M0 -224l560 201.6M0 -4l560 -296.8M0 -192l560 201.6M0 28l560 -296.8M0 -160l560 201.6M0 60l560 -296.8M0 -128l560 201.6M0 92l560 -296.8M0 -96l560 201.6M0 124l560 -296.8M0 -64l560 201.6M0 156l560 -296.8M0 -32l560 201.6M0 188l560 -296.8M0 0l560 201.6M0 220l560 -296.8M0 32l560 201.6M0 252l560 -296.8M0 64l560 201.6M0 284l560 -296.8M0 96l560 201.6M0 316l560 -296.8M0 128l560 201.6M0 348l560 -296.8M0 160l560 201.6M0 380l560 -296.8M0 192l560 201.6M0 412l560 -296.8M0 224l560 201.6M0 444l560 -296.8M0 256l560 201.6M0 476l560 -296.8M0 288l560 201.6M0 508l560 -296.8M0 320l560 201.6M0 540l560 -296.8M0 352l560 201.6M0 572l560 -296.8" stroke="#aba69a" opacity=".7" stroke-width=".9"/></g>
+<circle cx="162" cy="146" r="112" class="orange" stroke="none"/>
+<path d="M42 239h240m-240-6h240m-240-7h240m-240-8h240m-240-9h240m-240-10h240m-240-11h240m-240-12h240m-240-13h240" stroke="#f9f8f2" stroke-width="1.6"/>
+<path d="M61 51h12m-6-6v12m395 129h12m-6-6v12M369 48h12m-6-6v12M21 287h12m-6-6v12m405 101h12m-6-6v12" stroke-width="1.6"/>
+<path d="M135 293l192 71 174-77-221-66ZM45 341l201 73 88-47-196-76ZM313 401l45 15 65-32-53-18Z" stroke="none" fill="url(#shade)"/>
+<path d="M371 372C399 349 529 355 509 302S431 318 478 320Q514 321 507 280T423 249M175 259Q66 242 99 301" stroke-width="4"/>
+<g transform="translate(0 -9)">
+<!-- base -->
+<path d="M156 281v20l174 63 104-55v-21Z" class="ink"/>
+<path d="M330 361l107-56v-12l-107 54Z" class="grey" stroke-width="1.4"/>
+<!-- case -->
+<path d="M150 81l105-56q6-4 15-1l169 61q6 2 6 10v194q0 9-7 12l-111 58Z" class="grey"/>
+<path d="M330 147l114-60v204q0 7-6 10l-111 58Z" fill="url(#shade)" stroke="none"/>
+<path d="M151 81l104-56q6-4 15-1l169 61q3 1 4 3l-115 60Z" class="cream"/>
+<path d="M174 69l179 65q4 2 4 7v202M434 94v206" class="fine"/>
+<g transform="matrix(1 .36 1 -.53 221 76)">
+<rect width="98" height="26" rx="5" class="grey"/>
+<rect x="6" y="5" width="85" height="15" rx="3" class="ink"/>
+</g>
+<g transform="matrix(1 -.53 0 1 330 147)">
+<rect x="37" y="12" width="61" height="45" rx="3" class="ink" stroke="none"/>
+<path d="M41 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M46 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M51 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M56 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M61 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M66 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M71 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M76 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M81 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M86 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M91 12v45" stroke="#bdbbac" stroke-width="2.8"/><path d="M96 12v45" stroke="#bdbbac" stroke-width="2.8"/>
+<rect x="37" y="175" width="61" height="21" rx="2" class="ink" stroke="none"/>
+<path d="M41 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M46 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M51 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M56 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M61 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M66 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M71 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M76 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M81 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M86 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M91 175v21" stroke="#bdbbac" stroke-width="2.8"/><path d="M96 175v21" stroke="#bdbbac" stroke-width="2.8"/>
+<path d="M10 11v185" stroke-width="1.2"/>
+<circle cx="19" cy="15" r="2" class="ink" stroke="none"/><circle cx="19" cy="191" r="2" class="ink" stroke="none"/>
+</g>
+<!-- CRT -->
+<g transform="matrix(1 .36 0 1 146 80)">
+<rect width="184" height="213" rx="8" class="mid"/>
+<path d="M2 202V9Q2 2 9 2h164" stroke="white" stroke-width="2.2"/>
+<rect x="13" y="14" width="158" height="134" rx="12" class="grey" stroke-width="1.8"/>
+<rect x="14" y="15" width="156" height="132" rx="11" fill="url(#shade)" stroke="none"/>
+<path d="M18 143l13-13h123l13 13q-3 4-8 4H25q-5 0-7-4" class="cream" stroke="none"/>
+<path id="glass" d="M36 27Q94 22 148 27Q158 28 159 39Q163 81 159 122Q158 134 146 135Q92 140 38 135Q26 134 25 122Q21 80 25 39Q26 28 36 27Z" fill="url(#bkg)" stroke-width="3.5"/>
+<path d="M30 63l2-21q1-8 9-9l27-2" stroke="white" opacity=".26" stroke-width="3"/>
+<g stroke="#ff7546" stroke-width="9" stroke-linejoin="miter" stroke-linecap="square">
+<path d="M66 65l18 16-18 16"/><path class="blink" d="M96 99h24"/>
+</g>
+<rect x="26" y="29" width="131" height="104" rx="10" fill="url(#scan)" stroke="none"/>
+<rect x="89" y="165" width="76" height="7" rx="3" class="ink" stroke-width="1"/>
+<path d="M91 174h72" stroke="#fffcef" stroke-width="1.5"/>
+<circle cx="160" cy="182" r="1.6" class="ink" stroke="none"/>
+<rect x="17" y="166" width="20" height="20" rx="3" class="cream" stroke-width="1.4"/>
+<path d="M20 182l7-13h3l-7 13zm6 0 7-13h2l-6 13Z" class="orange" stroke="none"/>
+<rect x="15" y="198" width="40" height="9" fill="url(#vent)" stroke="none"/>
+<rect x="128" y="198" width="39" height="9" fill="url(#vent)" stroke="none"/>
+</g>
+</g>
+<!-- keyboard -->
+<path d="M45 326v12l201 72 65-34v-13Z" class="mid"/><path d="M246 398v12l65-34v-13Z" class="grey"/>
+<g transform="matrix(1 .36 1 -.53 45 326)">
+<rect width="201" height="65" rx="3" class="cream"/>
+<rect x="6" y="3" width="189" height="60" rx="3" class="ink"/>
+<g transform="translate(9 5)" stroke-width="1.3"><rect x="0" y="0" width="17" height="10" rx="1.7" class="grey"/><use href="#key" x="19" y="0" class="cream"/><use href="#key" x="33" y="0" class="cream"/><rect x="47" y="0" width="60" height="10" rx="1.7" class="cream"/><use href="#key" x="109" y="0" class="cream"/><use href="#key" x="123" y="0" class="cream"/><use href="#key" x="137" y="0" class="cream"/><use href="#key" x="151" y="0" class="cream"/><use href="#key" x="165" y="0" class="cream"/><use href="#key" x="179" y="0" class="cream"/><rect x="0" y="12" width="23" height="10" rx="1.7" class="grey"/><use href="#key" x="25" y="12" class="cream"/><use href="#key" x="39" y="12" class="cream"/><use href="#key" x="53" y="12" class="cream"/><use href="#key" x="67" y="12" class="cream"/><use href="#key" x="81" y="12" class="cream"/><use href="#key" x="95" y="12" class="cream"/><use href="#key" x="109" y="12" class="cream"/><use href="#key" x="123" y="12" class="cream"/><use href="#key" x="137" y="12" class="cream"/><use href="#key" x="151" y="12" class="cream"/><rect x="165" y="12" width="18" height="10" rx="1.7" class="grey"/><rect x="0" y="24" width="17" height="10" rx="1.7" class="grey"/><use href="#key" x="19" y="24" class="cream"/><use href="#key" x="33" y="24" class="cream"/><use href="#key" x="47" y="24" class="cream"/><use href="#key" x="61" y="24" class="cream"/><use href="#key" x="75" y="24" class="cream"/><use href="#key" x="89" y="24" class="cream"/><use href="#key" x="103" y="24" class="cream"/><use href="#key" x="117" y="24" class="cream"/><use href="#key" x="131" y="24" class="cream"/><use href="#key" x="145" y="24" class="cream"/><rect x="159" y="24" width="24" height="10" rx="1.7" class="grey"/><rect x="0" y="36" width="14" height="10" rx="1.7" class="grey"/><use href="#key" x="16" y="36" class="cream"/><use href="#key" x="30" y="36" class="cream"/><use href="#key" x="44" y="36" class="cream"/><use href="#key" x="58" y="36" class="cream"/><use href="#key" x="72" y="36" class="cream"/><use href="#key" x="86" y="36" class="cream"/><use href="#key" x="100" y="36" class="cream"/><use href="#key" x="114" y="36" class="cream"/><use href="#key" x="128" y="36" class="cream"/><use href="#key" x="142" y="36" class="cream"/><use href="#key" x="156" y="36" class="cream"/><use href="#key" x="170" y="36" class="cream"/><use href="#key" x="0" y="48" class="orange"/><use href="#key" x="14" y="48" class="cream"/><use href="#key" x="28" y="48" class="cream"/><use href="#key" x="42" y="48" class="cream"/><use href="#key" x="56" y="48" class="cream"/><use href="#key" x="70" y="48" class="cream"/><use href="#key" x="84" y="48" class="cream"/><use href="#key" x="98" y="48" class="cream"/><use href="#key" x="112" y="48" class="cream"/><use href="#key" x="126" y="48" class="cream"/><use href="#key" x="140" y="48" class="cream"/><use href="#key" x="154" y="48" class="cream"/><rect x="168" y="48" width="17" height="10" rx="1.7" class="grey"/></g>
+</g>
+<!-- mouse -->
+<path d="M311 387l41-21q8-4 19 0l17 7q8 3 8 10v6q0 4-7 8l-32 17q-6 4-14 1l-29-10q-6-2-6-9Z" class="grey"/>
+<path d="M312 386l38-20q8-5 20-1l20 8q11 5-2 12l-32 18q-6 3-13 1l-30-11q-9-3-1-7Z" class="cream"/>
+<path d="M334 375l43 16m-22-8 22-15" stroke-width="1.8"/>
+<path d="M351 406v8" class="fine"/>
+</svg></section>
+<section class="block" id="experience">
+<h2>Experience</h2>
+<div>
+<article class="entry"><div class="job-head"><h3>Valon</h3><span class="dates">Feb 2026 – Present</span></div>
+<p class="role">Data Infrastructure Engineer</p>
+<p class="details">I designed a multi-tenant data platform and built Airflow monitoring that takes engineers straight from an alert to the relevant logs. I also led a migration from GitLab to GitHub with zero downtime.</p></article>
+<article class="entry"><div class="job-head"><h3>BILL</h3><span class="dates">Feb 2022 – Dec 2025</span></div>
+<p class="role">Data Engineer</p>
+<p class="details">I owned the batch and streaming pipelines used by billing, risk, and compliance teams. I cut AWS costs by over 20% by adjusting compute allocation, data partitioning, and storage.</p></article>
+<article class="entry"><div class="job-head"><h3>Avant</h3><span class="dates">Nov 2020 – Feb 2022</span></div>
+<p class="role">Software Developer</p>
+<p class="details">I developed software in React and Kotlin and built machine learning pipelines that cut data extraction and training time by over 40%.</p></article>
+</div>
+</section>
+<section class="block"><h2>Toolkit</h2><ul class="stack"><li>Python</li><li>SQL</li><li>Kafka</li><li>Spark</li><li>Airflow</li><li>Terraform</li><li>AWS</li></ul></section>
+<section class="block project" id="projects">
+<h2>Projects</h2>
+<div>
+<article class="entry"><div class="job-head"><h3><a href="https://haechi.ai/">Haechi AI <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3><span class="status">Prototype</span></div>
+<p class="details">A tool that helps older adults check suspicious mail and phone calls and alert family members.</p></article>
+<article class="entry"><div class="job-head"><h3><a href="https://eugenesushi.com/">Sushi Ya <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3><span class="status">Live</span></div>
+<p class="details">An online menu and ordering site for a sushi restaurant in Eugene, Oregon.</p></article>
+<article class="entry"><div class="job-head"><h3>Trading simulations</h3><span class="status">In development</span></div>
+<p class="details">I’m comparing how trading strategies perform in historical backtests and in paper trading.</p></article>
+</div>
+</section>
+</main>
+<footer class="bottom"><a href="#home">Back to top ↑</a><div class="social"><a href="https://github.com/jameskang2357">GitHub</a><a href="https://www.linkedin.com/in/jameskang2357">LinkedIn</a></div></footer>
+</div>
+<dialog id="contact-dialog" aria-labelledby="contact-title">
+  <div class="form-head">
+    <h2 id="contact-title">Contact James</h2>
+    <button type="button" id="close-contact" aria-label="Close">×</button>
+  </div>
+  <p class="helper" id="form-status" role="status" aria-live="polite"></p>
+  <form id="contact-form" method="post" hidden>
+    <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Message<textarea name="message" rows="5" minlength="8" maxlength="2000" required placeholder="What would you like to talk about?"></textarea></label>
+    <div class="guard" aria-hidden="true"><label>Leave this blank<input tabindex="-1" autocomplete="off" name="website"></label></div>
+    <button type="submit">Send message</button>
+  </form>
+  <p class="helper"><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jameskang2357">Message me on LinkedIn ↗</a></p>
+</dialog>
+<script>
+(() => {
+  const endpoint='https://70ejpy7ada.execute-api.us-west-2.amazonaws.com/contact';
+  const dialog=document.getElementById('contact-dialog');
+  const status=document.getElementById('form-status');
+  const form=document.getElementById('contact-form');
+  const send=form.querySelector('[type=submit]');
+  const sent='Thank you. Your message is on its way to James.';
+  let busy=false;
+  async function request(options={}){
+    const abort=new AbortController();
+    const timer=setTimeout(()=>abort.abort(),13000);
+    try{return await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal,...options});}
+    finally{clearTimeout(timer)}
+  }
+  document.querySelectorAll('[data-contact]').forEach(link=>link.addEventListener('click',async event=>{
+    if(!dialog.showModal || !location.protocol.startsWith('http') || event.metaKey || event.ctrlKey)return;
+    event.preventDefault();
+    dialog.showModal();
+    if(busy||!form.hidden)return;
+    status.textContent='Opening contact form…';
+    try{
+      const res=await request();
+      if(!res.ok||!(await res.json()).ok)throw Error();
+      status.textContent='Your message and reply address go directly to James.';
+      form.hidden=false;
+      if(dialog.open)form.elements.namedItem('name').focus();
+    }catch{status.textContent='For now, LinkedIn is the quickest way to reach me.';}
+  }));
+  document.getElementById('close-contact').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+  });
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(busy||form.hidden)return;
+    const data=Object.fromEntries(new FormData(form));
+    if(!data.name.trim()||data.message.trim().length<8){
+      status.textContent='Please include your name and a message of at least 8 characters.';
+      return;
+    }
+    busy=true; send.disabled=true;status.textContent='Sending…';
+    try{
+      const res=await request({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(res.status===429)status.textContent='Too many messages. Please try again in a few minutes.';
+      else if(res.status===400)status.textContent='Please check your name, email address and message.';
+      else if(res.status===202&&(await res.json()).ok){
+        status.textContent=sent;form.reset();form.hidden=true;
+        if(dialog.open)document.getElementById('close-contact').focus();
+      }else throw Error();
+    }catch{status.textContent='Delivery could not be confirmed. Please try LinkedIn.';}
+    finally{busy=false;send.disabled=false}
+  });
+})();
+</script>
+</body>
+</html>

@@ -29,6 +29,12 @@ jobs:
             --exclude ".gitignore" \
             --exclude "README.md" \
             --exclude "setup/*" \
+            --exclude "2" \
+            --exclude "2/" \
+            --exclude "3" \
+            --exclude "3/" \
+            --exclude "5" \
+            --exclude "5/" \
             --exclude "img/*" \
             --delete  # Remove files in S3 that don't exist locally
 
@@ -38,9 +44,9 @@ jobs:
             --content-type "application/pdf" \
             --cache-control "no-cache, max-age=0, must-revalidate"
 
-      - name: Publish both forms of the legacy homepage URL
+      - name: Publish alternate homepages with and without a trailing slash
         run: |
-          for route in 5; do
+          for route in 2 3 5; do
             aws s3 cp "$route/index.html" "s3://${{ secrets.S3_BUCKET_NAME }}/$route" \
               --content-type "text/html; charset=utf-8"
             # A trailing slash in s3 cp would append index.html to the destination.
