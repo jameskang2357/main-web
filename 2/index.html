@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5ee">
+<meta name="theme-color" content="#fbf8f1">
 <title>James Kang — Data Infrastructure at Valon</title>
 <meta name="description" content="James Kang is a data infrastructure engineer at Valon. Work at BILL and Avant, projects, résumé and contact.">
-<meta property="og:title" content="James Kang — Engineering &amp; Projects">
+<meta property="og:title" content="James Kang">
 <meta property="og:url" content="https://thejameskang.com/2">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -31,102 +31,101 @@
  --forest:#182b46;--lake:#eab092;--shore:#344967;--shine:#fff3d9ae;--sail:#ffdfb6;--birds:#b6c4d3;
  --foothill:#35475e;--deep:#20354b;--pine:#0a1924;color-scheme:dark;
 }
+:root{
+ --main:#fbf8f1;--ink:#282721;--text:#4d4a43;--tag:#934525;--line:#ded9ce;
+ --subtle:#726c61;--stamp:#fffefa;--mark:#9a7157;
+}
+:root[data-scene="night"]{
+ --main:#1e201e;--ink:#f7efe1;--text:#d1cbc0;--tag:#f2ab7b;--line:#43443d;
+ --subtle:#aaa79d;--stamp:#e9e0d0;--mark:#c69470;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--main);font:17px/1.6 DM,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-svg{display:block}
-h1,h2,h3,p{margin:0}
-a,button{color:inherit;text-decoration:none;cursor:pointer}
-a:hover,button:hover{color:var(--tag)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:5px}
-.frame{width:min(84%,1230px);margin:auto}
-.banner{position:relative;isolation:isolate;background:var(--sky);overflow:hidden;min-height:max(648px,47.8vw)}
-.vista{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.sky{mask-image:linear-gradient(to bottom,transparent,#000 13%);position:absolute;right:0;bottom:-1px;width:100%;height:auto}
-.moon,.stars,.morning{display:none}
-[data-scene="night"] .moon,[data-scene="night"] .stars,[data-scene="night"] .morning{display:block}
-[data-scene="night"] .night{display:none}
-.top,.nav,.buttons,.identity,.top a,.buttons a,.foot,.foot div,.label,.contacts,.tech,.title-row,.job,.link,.proj-title{display:flex;align-items:center}
-.top,.foot,.title-row,.job,.proj-title{justify-content:space-between}
-.top{height:96px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);position:relative}
-.identity{gap:11px;font:560 26px/1 var(--serif);letter-spacing:-.04em}
-.identity span{margin-top:6px}
-.identity svg{width:41px;height:36px}
-.nav{gap:clamp(22px,3vw,50px);font-size:16px;font-weight:550}
-.top a{min-height:44px}
-.scene-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent)}
-.scene-toggle:hover{background:var(--main);border-color:currentColor}
-.scene-toggle svg{width:21px;height:21px}
-.icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
-.intro{padding-top:clamp(65px,5.2vw,105px);max-width:53%}
-.label,.period{font:500 13px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.075em}
-.label{color:var(--tag);text-transform:uppercase;gap:12px}
-.label:before{content:"";width:29px;height:1.5px;background:var(--tag)}
-h1,h2,h3{font-weight:460;font-family:var(--serif);letter-spacing:-.05em}
-h1{letter-spacing:-.04em;font-size:clamp(82px,8.6vw,139px);line-height:1;margin:23px 0 9px -.045em}
-.intro>p{font-size:clamp(18px,1.47vw,22px);letter-spacing:-.017em;color:var(--text);max-width:22em;line-height:1.5;text-wrap:pretty}
-.intro p a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--tag)}
-.intro p a:hover{color:var(--tag)}
-.buttons{margin-top:30px;gap:28px;font-weight:620;font-size:16px}
-.buttons a,.link{gap:10px;min-height:49px}
-.buttons a:first-child{background:var(--ink);color:var(--main);border-radius:7px;padding:0 21px}
-.buttons a:first-child:hover{background:var(--tag)}
-.group{display:grid;grid-template-columns:29% minmax(0,1fr);padding:clamp(55px,5vw,78px) 0 0}
-h2{font-size:clamp(39px,3.65vw,57px);line-height:1.1}
-.job{align-items:flex-start;gap:18px}
-h3{font-size:clamp(30px,2.35vw,39px);line-height:1.1;letter-spacing:-.029em}
-.job h3{margin-top:4px}
-.role{font-size:16px;margin-top:6px;letter-spacing:-.005em;font-weight:580}
-.period{color:var(--text);font-size:13px;letter-spacing:0;margin-top:8px;white-space:nowrap}
-.entries>article+article{border-top:1px solid var(--line);padding-top:35px;margin-top:35px}
-.entries p,.projects p{color:var(--text);max-width:64ch;margin-top:12px;line-height:1.62;letter-spacing:-.009em;text-wrap:pretty}
-.tech{margin-top:35px;flex-wrap:wrap;gap:9px 22px;font:500 14px/1.55 ui-monospace,Menlo,monospace;padding:21px 0;border-block:1px solid var(--line)}
-.projects{padding:clamp(65px,7vw,103px) 0}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,4vw,64px);margin-top:34px}
-.project-grid article{border-top:1px solid var(--line);padding-top:26px}
-.project-grid h3{font-size:clamp(27px,2.2vw,36px)}
-.project-grid h3 a{display:inline-flex;align-items:baseline;gap:8px}
-.project-grid .icon{color:var(--tag);width:20px;height:20px}
-.projects p{font-size:16px}
-.proj-title{margin-bottom:28px}
-.proj-title svg{width:45px;height:44px;stroke-width:1.45;fill:none;stroke:currentColor;color:var(--ink);stroke-linejoin:round;stroke-linecap:round}
-.proj-title .period{color:var(--tag);margin:0}
-.foot{border-top:1px solid var(--line);padding:27px 0 50px;gap:12px;font-size:15px}
-.foot div{gap:24px}
-.foot a{padding-block:10px}
-.foot div a:first-child{color:var(--tag);font-weight:600}
-@media(min-width:1600px){.intro{padding-top:8vw}}
-@media(max-width:1160px){
- .frame{width:87%}.banner{min-height:590px}.sky{width:110%;right:-6%}
- .intro{padding-top:67px}.top{height:86px}.group{grid-template-columns:27% minmax(0,1fr)}
+body{margin:0;background:var(--main);font:17px/1.62 DM,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--tag);outline-offset:5px;border-radius:2px}
+::selection{background:#eac1a2;color:#322219}
+.sheet{width:min(636px,100% - 64px);margin:auto;padding:clamp(62px,10vh,112px) 0 80px}
+h1,h2,p{margin:0}
+h1,h2{font:500 48px/1.1 var(--serif);color:var(--ink);letter-spacing:-.048em}
+h1{padding-top:4px}
+h1 span{color:var(--tag)}
+h2{font-size:31px;letter-spacing:-.033em}
+.sheet a{color:var(--tag);text-decoration-line:underline;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.sheet a:hover{text-decoration-color:currentColor}
+.letter{position:relative}
+.letter p{max-width:25em;margin-top:12px;text-wrap:pretty}
+.letter p strong{font-weight:600;color:var(--ink)}
+.links{display:flex;align-items:center;gap:clamp(13px,4vw,25px);margin-top:16px;font-size:15.5px;font-weight:550}
+.links a{padding:3px 0}
+.scene-toggle{appearance:none;cursor:pointer;position:absolute;right:10px;top:-5px;width:144px;aspect-ratio:1;padding:0;border:none;background:none;color:var(--mark);transform:rotate(7deg);filter:drop-shadow(0 1px 1px #251f1838) drop-shadow(0 3px 5px #27110010)}
+.vista{display:block;width:100%;height:100%;padding:8.4%;background:var(--stamp);
+ mask:radial-gradient(circle at 0 50%,transparent 2.15px,black 2.65px) 0 0 / 51% 6.25% repeat-y,
+ radial-gradient(circle at 100% 50%,transparent 2.15px,black 2.65px) 100% 0 / 51% 6.25% repeat-y;
+ mask-composite:add}
+.vista::after{content:"";position:absolute;inset:8%;border:1px solid #644e3126}
+.sky{display:block;width:100%;height:100%}
+.scene-toggle .frame{display:block;width:100%;height:100%;
+ mask:radial-gradient(circle at 50% 0,transparent 2.15px,black 2.65px) 0 0 / 6.25% 51% repeat-x,
+ radial-gradient(circle at 50% 100%,transparent 2.15px,black 2.65px) 0 100% / 6.25% 51% repeat-x;
+ mask-composite:add}
+.cancel{position:absolute;top:70%;left:-21%;width:69%;pointer-events:none;opacity:.72;transform:rotate(-13deg)}
+.moon,.stars{display:none}
+[data-scene=night] :is(.moon,.stars){display:block}
+@media(hover:hover){
+ .scene-toggle:hover{transform:rotate(0) translateY(-3px)}
 }
-@media(max-width:930px){
- .intro{max-width:58%;padding-top:53px}.intro>p{max-width:19.3em}.sky{width:122%;right:-11%}
- .group{grid-template-columns:1fr;gap:28px}.banner{min-height:575px}
- h1{font-size:9.5vw}.project-grid{grid-template-columns:1fr;gap:29px}.proj-title{margin-bottom:15px}.project-grid article{padding-top:18px}
+@media(prefers-reduced-motion:no-preference){
+ .scene-toggle{transition:transform .3s ease}
+ body{transition:background-color .3s,color .3s}
 }
-@media(max-width:730px){
- .frame{width:87%}.top{height:78px}.identity span{display:none}.identity svg{width:36px}
- .nav{gap:22px;font-size:15px}.intro{max-width:100%;padding-top:52px}
- h1{font-size:clamp(65px,14vw,86px);margin:17px 0 13px -.035em}
- .intro>p{max-width:24em}.label{font-size:12px;letter-spacing:.06em}
- .buttons{margin-top:23px}.buttons a{min-height:46px}.buttons a:first-child{padding-inline:16px}
- .banner{min-height:0}.vista{position:relative;height:clamp(285px,51vw,365px);margin-top:17px}
- .sky{width:149%;right:-3%}.group{padding-top:45px}.foot{font-size:14px}.foot div{gap:18px}
- .entries p{font-size:16px}.entries>article+article{margin-top:27px;padding-top:27px}
- .job{flex-direction:column-reverse;gap:4px}.period{margin:0}.job h3{margin-top:5px}.role{margin-top:3px}
+.sheet section{margin-top:51px}
+.projects{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:22px}
+.projects li{display:grid;grid-template-columns:54px 1fr;gap:19px;align-items:start}
+.spot{display:block;width:100%;height:auto;margin-top:5px}
+.projects p{font-size:16px;line-height:1.56;text-wrap:pretty}
+.project{color:var(--ink);font-weight:620;font-size:17px;letter-spacing:-.015em}
+.sheet a.project{color:var(--ink);text-decoration:none}
+.sheet a.project:hover{color:var(--tag);text-decoration:underline}
+.arrow{width:13px;height:13px;color:var(--tag);vertical-align:baseline;margin-left:3px}
+.work h2{margin-bottom:10px}
+.work details{border-bottom:1px solid var(--line)}
+.work summary{display:grid;grid-template-columns:92px auto max-content 14px;align-items:baseline;cursor:pointer;list-style:none;padding:14px 0;gap:10px;font-size:15.5px}
+.work summary::-webkit-details-marker{display:none}
+.work strong{font-size:16.5px;color:var(--ink);font-weight:620}
+.work summary:hover strong,.work details[open] strong{color:var(--tag)}
+.years{color:var(--subtle);font-size:14px;font-variant-numeric:tabular-nums}
+.work summary::after{content:'+';font:400 18px/1 DM,sans-serif;text-align:right;color:var(--tag)}
+.work details[open] summary::after{content:'−'}
+.work details p{font-size:15.5px;padding:0 20px 19px 102px;line-height:1.6;text-wrap:pretty}
+@media(max-width:700px){
+ .letter p{width:calc(100% - 167px)}
+ .scene-toggle{width:119px;top:7px}
+ h1{font-size:42px}
+ .sheet{width:calc(100% - 52px)}
 }
-@media(max-width:520px){
- .nav{font-size:14px;gap:18px}.nav .social-link{display:none}.scene-toggle{width:39px;height:39px}
- .label{font-size:11px}.label:before{width:20px}.top{height:71px}.intro{padding-top:44px}
- .intro>p{font-size:17px}.buttons{font-size:15px;gap:22px}.sky{width:168%;right:-9%}
- .vista{height:55vw;margin-top:32px}.foot{flex-wrap:wrap}.foot div{gap:12px 22px;flex-wrap:wrap}
- .tech{font-size:13px;gap:10px 19px}.foot{padding-bottom:28px}
+@media(max-width:560px){
+ .sheet{padding:49px 0 55px;width:calc(100% - 46px)}
+ h1{font-size:clamp(33px,9.5vw,42px);max-width:calc(100% - 99px);text-wrap:balance}
+ .letter p{font-size:16px;width:auto;margin-top:22px}
+ .scene-toggle{width:clamp(80px,23vw,104px);right:6px;top:-3px}
+ .links{margin-top:13px;font-size:15px;gap:clamp(14px,4.8vw,25px)}
+ .sheet section{margin-top:39px}
+ h2{font-size:28px}
+ .projects{margin-top:19px;gap:21px}
+ .projects li{grid-template-columns:42px 1fr;gap:14px}
+ .projects p{font-size:15.5px;line-height:1.55}
+ .work summary{grid-template-columns:auto max-content 14px;gap:1px 8px;padding:11px 0}
+ .work .job{grid-row:2;grid-column:1 / -1;font-size:15px}
+ .work details p{padding-left:0;padding-right:0}
+ .work h2{margin-bottom:3px}
 }
-@media(max-width:370px){
- .label{letter-spacing:.035em}.intro h1{font-size:17vw}.nav{gap:13px}.vista{margin-top:29px}
- .foot{font-size:13px}.foot div{gap:13px}.buttons{gap:14px}.buttons .icon{width:16px;height:16px}
+@media(min-width:441px) and (max-width:560px){
+ h1{min-height:2.1em;max-width:260px}
 }
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@media(max-width:360px){
+ .sheet{width:calc(100% - 38px)}
+ .links{font-size:14px;justify-content:space-between;gap:6px}
+ .years{font-size:13px}
+}
 #contact-dialog{color-scheme:dark;--accent:#e6a779;position:fixed;box-sizing:border-box;margin:auto;background:#1e201c;color:#f4eee2;border:1px solid #46483f;max-height:92vh;max-height:92svh;width:min(92vw,510px);padding:clamp(20px,4vw,34px);border-radius:6px;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;text-align:left;overscroll-behavior:contain}
 #contact-dialog::backdrop{background:#0b0c0bc9;backdrop-filter:blur(5px)}
 body:has(#contact-dialog[open]){overflow:hidden}
@@ -147,32 +146,12 @@ body:has(#contact-dialog[open]){overflow:hidden}
 #contact-dialog button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
-<body id="top">
-<svg aria-hidden="true" style="position:absolute" width="0" height="0">
-<defs>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-</defs></svg>
-<div class="banner">
-<header class="frame top">
-<a href="#top" aria-label="James Kang home" class="identity"><svg aria-hidden="true" viewBox="0 0 48 42"><circle cx="30" cy="12" r="10" fill="var(--sun)"/><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2 32 14-20 13 19M22 21l5-6 17 17M5 37h37"/></g></svg><span>James Kang</span></a>
-<nav class="nav" aria-label="Main">
-<a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://github.com/jameskang2357" target="_blank" rel="noopener noreferrer" class="social-link">GitHub ↗</a>
-<button class="scene-toggle" type="button" aria-label="Switch to night" title="Switch to night">
-<svg class="night icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13.5A9 9 0 0 1 10.5 3a9 9 0 1 0 10 10.5Z"/></svg>
-<svg class="morning icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
-</button>
-</nav>
-</header>
-<div class="frame">
-<div class="intro">
-<div class="label">Data Infrastructure Engineer</div>
-<h1>James Kang</h1>
-<p>I work on Valon’s data platform. On the side, I’m building <a href="#haechi">Haechi AI</a> to help older adults spot scams.</p>
-<div class="buttons"><a data-contact aria-haspopup="dialog" href="https://www.linkedin.com/in/jameskang2357">Contact me <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/img/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-</div>
-</div>
-<div class="vista" aria-hidden="true">
-<svg class="sky" viewBox="0 0 1440 650" preserveAspectRatio="none">
+<body>
+<main class="sheet">
+<header class="letter">
+<button type="button" class="scene-toggle" aria-label="Switch to night" title="Switch to night">
+<span class="frame"><span class="vista" aria-hidden="true">
+<svg class="sky" viewBox="767 75 630 575" preserveAspectRatio="xMidYMid slice">
 <defs>
  <linearGradient id="light" x2="0" y2="1">
    <stop stop-color="var(--sky)"/><stop offset=".56" stop-color="var(--mist)"/><stop offset="1" stop-color="var(--sand)"/>
@@ -250,54 +229,80 @@ body:has(#contact-dialog[open]){overflow:hidden}
 </g>
 <path d="M0 0H1440V650H0Z" fill="url(#grain)" opacity=".18" style="mix-blend-mode:multiply"/>
 </svg>
-</div>
-</div>
-<main class="frame">
-<section id="experience" class="group">
-<h2>Experience</h2>
-<div class="entries">
-<article>
-<div class="job"><div><h3>Valon</h3><div class="role">Data Infrastructure Engineer</div></div><span class="period">Feb 2026 – Present</span></div>
-<p>When an Airflow job fails, engineers can now go straight from the alert to the logs. I also led Valon’s move from GitLab to GitHub without downtime.</p>
-</article>
-<article>
-<div class="job"><div><h3>BILL</h3><div class="role">Data Engineer</div></div><span class="period">Feb 2022 – Dec 2025</span></div>
-<p>Billing, risk and compliance teams relied on the batch jobs and event streams I ran. Changes to how we partitioned data and allocated compute cut AWS costs by over 20%.</p>
-</article>
-<article>
-<div class="job"><div><h3>Avant</h3><div class="role">Software Developer</div></div><span class="period">Nov 2020 – Feb 2022</span></div>
-<p>My work ranged from Kotlin services and React interfaces to machine learning pipelines that cut data extraction and model training time by over 40%.</p>
-</article>
-<div class="tech" aria-label="Technologies"><span>Python</span><span>SQL</span><span>Airflow</span><span>Kafka</span><span>Spark</span><span>AWS</span><span>Terraform</span></div>
-</div>
+</span></span>
+<svg class="cancel" viewBox="0 0 124 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+<path d="M3 13C22 -3 40 23 59 10S100 21 120 7M3 21C23 5 41 31 60 18S100 29 120 15M3 29C23 13 41 39 60 26S100 37 120 23M3 37C22 21 40 47 59 34S100 45 120 31"/>
+</svg>
+</button>
+<h1>Hi, I’m James Kang<span>.</span></h1>
+<p>I’m a data infrastructure engineer at <strong>Valon</strong>. I got my start building web apps at Avant, then moved into data engineering at BILL.</p>
+<nav class="links" aria-label="Contact and links">
+<a data-contact aria-haspopup="dialog" href="https://www.linkedin.com/in/jameskang2357">Contact</a>
+<a href="/img/resume.pdf">Résumé</a>
+<a href="https://github.com/jameskang2357">GitHub</a>
+<a href="https://www.linkedin.com/in/jameskang2357">LinkedIn</a>
+</nav>
+</header>
+<section>
+<h2>Side projects</h2>
+<ul class="projects">
+<li>
+<svg class="spot" aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="#543e31" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-10 28 26)">
+<rect x="5" y="12" width="43" height="30" rx="3" fill="#f1d1a0"/>
+<path d="M6 40 25 24l21 16" fill="#fbe3b7"/><path d="M6 13 24 29q2.5 2 5 0l18-16Z" fill="#fff2d5"/>
+</g>
+<path d="M44 41 55 52Q56 55 52 56L41 44" fill="#bd7954"/>
+<circle cx="37" cy="36" r="11" fill="#e49e52"/><circle cx="37" cy="36" r="8" fill="#bcdad8"/>
+<path d="M32 36q1-5 6-5" stroke="#fff" stroke-width="2.5"/>
+</svg>
+<div><a class="project" href="https://haechi.ai/">Haechi AI<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path id="out" d="M3 13 13 3M4 3h9v9"/></svg></a>
+<p>A prototype for when a parent asks, “Is this a scam?” It checks phone calls and photos of mail for warning signs.</p></div>
+</li>
+<li>
+<svg class="spot" aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="#50382d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-10 30 30)">
+<path fill="#fff9e9" d="M10 29Q6 37 11 41q-1 4 6 4l16 3q3 1 6-2l10-6q6-3 2-14Z"/>
+<path d="M16 38q1-2 3 0m2 5 2-1m4-3q1-2 3 0m9 2 1-2m6-3 1-2" stroke-width="1.2" stroke="#b08e64"/>
+<path fill="#ec865c" d="M4 31Q5 20 20 15q4-2 9-1l19 4q10 3 8 11L37 36Q20 31 4 31Z"/>
+<path d="M12 30Q14 19 30 15M22 31Q24 22 39 17M32 34q5-10 15-14M42 32q4-6 11-8" stroke="#ffe4bd" stroke-width="3.5"/>
+<path d="M4 31Q5 20 20 15q4-2 9-1l19 4q10 3 8 11L37 36Q20 31 4 31Z"/>
+</g>
+</svg>
+<div><a class="project" href="https://eugenesushi.com/">Sushi Ya<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#out"/></svg></a>
+<p>The menu and ordering site for a sushi spot in Eugene, Oregon.</p></div>
+</li>
+<li>
+<svg class="spot" aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="#50382d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(8 30 30)">
+<rect x="10" y="8" width="40" height="46" rx="3" fill="#c6805b"/>
+<rect x="8" y="6" width="39" height="45" rx="3" fill="#ffefd0"/>
+<path d="M9 16h37" stroke="#ab714c"/><path d="M16 4v6m8-6v6m8-6v6m8-6v6" stroke-width="3"/>
+<path d="M15 24h25M15 33h25M15 42h25M20 20v24m9-24v24m8-24v24" stroke="#dacaa9" stroke-width="1"/>
+<path d="m14 39 9-9 6 5 11-13m-6 0h6v6" stroke="#296b68" stroke-width="2.75"/>
+</g>
+</svg>
+<div><span class="project">Trading simulations</span>
+<p>I’m comparing backtests with paper trades to see how the same strategy holds up as new prices come in.</p></div>
+</li>
+</ul>
 </section>
-<section id="projects" class="projects">
-<h2>Independent projects</h2>
-<div class="project-grid">
-<article id="haechi">
-<div class="proj-title"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 3C18 8 8 8 6 9v12q0 15 18 24 18-9 18-24V9Q32 8 24 3Z" fill="var(--sand)"/><path d="M24 12v23m0-11q-11-1-11-10 11 1 11 10Zm0 0q11-1 11-10-11 1-11 10Zm0 8q-11-1-11-9 11 1 11 9Zm0 0q11-1 11-9-11 1-11 9Z"/></svg><span class="period">Prototype</span></div>
-<h3><a target="_blank" rel="noopener noreferrer" href="https://haechi.ai/">Haechi AI <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-<p>An app for older adults to check suspicious calls and letters and ask a family member for a second opinion.</p>
-</article>
-<article>
-<div class="proj-title"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M8 22h32q7 14-4 18H12Q1 37 8 22Z"/><path d="M3 23Q5 11 17 10h14q12 0 14 13l-6 3H8Z" fill="var(--sun)"/><path d="m11 24 6-13m-1 13 6-14m5 14 6-13m-1 13 5-11"/></svg><span class="period">Live site</span></div>
-<h3><a target="_blank" rel="noopener noreferrer" href="https://eugenesushi.com/">Sushi Ya <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
-<p>A menu, opening hours and online ordering for a sushi restaurant in Eugene, Oregon.</p>
-</article>
-<article>
-<div class="proj-title"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M10 17v26m14-36v27m14-31v32"/><path d="M5 22h10v16H5zM33 7h10v22H33z" fill="var(--sun)"/><path d="M19 13h10v16H19Z" fill="var(--main)"/></svg><span class="period">In development</span></div>
-<h3>Trading simulations</h3>
-<p>I’m comparing a strategy’s historical results with paper trades as new market data comes in.</p>
-</article>
-</div>
+<section class="work">
+<h2>Work</h2>
+<details>
+<summary><strong>Valon</strong><span class="job">Data Infrastructure Engineer</span><span class="years">2026 – Present</span></summary>
+<p>When an Airflow job fails, the alert now takes engineers straight to the logs. I also led the move from GitLab to GitHub without downtime.</p>
+</details>
+<details>
+<summary><strong>BILL</strong><span class="job">Data Engineer</span><span class="years">2022 – 2025</span></summary>
+<p>I ran the data pipelines for billing, risk and compliance. Changes to how we stored data and allocated compute cut AWS costs by over 20%.</p>
+</details>
+<details>
+<summary><strong>Avant</strong><span class="job">Software Developer</span><span class="years">2020 – 2022</span></summary>
+<p>My work ranged from React and Kotlin to machine learning pipelines. The new pipelines cut data extraction and model training time by over 40%.</p>
+</details>
 </section>
 </main>
-<footer id="contact" class="foot frame"><div>
-<a data-contact aria-haspopup="dialog" href="https://www.linkedin.com/in/jameskang2357">Contact me ↗</a>
-<a href="https://www.linkedin.com/in/jameskang2357" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-<a href="https://github.com/jameskang2357" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-<a href="#top">Back to top ↑</a>
-</footer>
 <script>
 const toggle = document.querySelector('.scene-toggle');
 toggle.addEventListener('click', () => {
@@ -305,7 +310,7 @@ toggle.addEventListener('click', () => {
   document.documentElement.dataset.scene = night ? 'night' : 'day';
   toggle.title = night ? 'Switch to day' : 'Switch to night';
   toggle.setAttribute('aria-label', toggle.title);
-  document.querySelector('meta[name="theme-color"]').content = night ? '#16283f' : '#f6f5ee';
+  document.querySelector('meta[name="theme-color"]').content = night ? '#1e201e' : '#fbf8f1';
 });
 </script>
 <dialog id="contact-dialog" aria-labelledby="contact-title">
