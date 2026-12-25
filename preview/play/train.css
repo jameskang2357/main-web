@@ -1,0 +1,126 @@
+/* The illustration remains visible if the visitor has scripting off. */
+#cover{position:relative;isolation:isolate}
+#cover #rail{cursor:default}
+#cover #rail.available{cursor:pointer}
+#cover #rail:disabled{opacity:1}
+#cover .drive-label,#cover>.key{position:absolute;top:11px;display:flex;align-items:center;justify-content:center;background:#151723e8;border:1px solid #f3d9c967;color:#fff2d8;box-shadow:0 1px 4px #0f0d223d}
+#cover .drive-label{left:11px;min-height:34px;padding:1px 11px 1px 6px;border-radius:7px;font:550 14px/1.2 DM,system-ui,sans-serif;gap:6px}
+#cover .drive-label[hidden],#cover .key[hidden]{display:none}
+#cover .key{right:11px;cursor:pointer;border-radius:50%;width:35px;height:35px;padding:0}
+.mode svg,#leave svg,.controller svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cover .key svg{width:17px;height:17px}
+#cover #rail:hover .drive-label,#cover .key:hover{background:#111421;color:#ffda99;border-color:#fccea1}
+.conductor{width:26px;height:auto;display:block;flex:none}
+.grin{display:none}
+.pet-chief[aria-pressed=true] .grin,#rail:hover .grin{display:block}
+.pet-chief[aria-pressed=true] .cat-eyes,#rail:hover .cat-eyes{display:none}
+body:has(#journey[open]){overflow:hidden}
+#journey{
+ --night:#1c1d22;--paper:#fff1d6;--low:#c4bfc0;--pop:#ffbf84;--edge:#44434a;
+ background:var(--night);color:var(--paper);color-scheme:dark;padding:0;border:1px solid var(--edge);border-radius:16px;box-shadow:0 30px 100px #05031373;
+ width:min(904px,94vw);max-width:100vw;max-height:94vh;max-height:94dvh;overscroll-behavior:contain;
+ margin:auto;font:16px/1.5 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+}
+#journey::backdrop{background:#090917c4;backdrop-filter:blur(6px)}
+#journey :focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+#journey :is(h2,h3,p){margin:0}
+#journey button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.train-head,.train-head button,.controller,.controller button,.station-meta{display:flex;align-items:center}
+.train-head{gap:8px;padding:11px 19px}
+#journey .train-head button{width:40px;height:40px;border-radius:9px;justify-content:center;position:relative}
+#journey .train-head button:hover{background:#ffffff10}
+.train-head .conductor{width:36px}
+.affection{display:none;position:absolute;font-size:14px;top:-6px;right:-2px;line-height:1;color:#ff8a88;text-shadow:0 1px 2px #16121c}
+[aria-pressed=true] .affection{display:block}
+#journey h2{font:480 27px/1.1 News,Georgia,serif;letter-spacing:-.03em;padding-top:5px}
+.speed{margin-left:auto;font:13px/1.2 ui-monospace,Menlo,monospace;color:#cec9cd;white-space:nowrap;padding-right:10px}
+#speed{color:var(--pop);font-size:17px}
+#journey canvas{display:block;width:100%;height:auto;aspect-ratio:400/116;image-rendering:pixelated;background:#282836}
+.tracks{position:relative}
+.tracks .error{position:absolute;inset:40% 12%;text-align:center;font-size:14px}
+.cab{padding:0 clamp(16px,4vw,43px) 22px}
+.stops{display:grid;grid-template-columns:repeat(6,1fr);margin:18px -1.5% 16px;position:relative;isolation:isolate}
+#journey .stops button{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:7px;font-size:14px;font-weight:530;color:var(--low);min-height:49px;position:relative;white-space:nowrap}
+.stops button:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--night);border:2px solid #84818a;box-shadow:0 0 0 3px var(--night)}
+.stops button.visited:before{background:#efbb88;border-color:#efbb88}
+#journey .stops button:is(:hover,[aria-current]){color:var(--pop)}
+.stops button:is(:hover,[aria-current]):before{border-color:var(--pop)}
+.line{position:absolute;top:13px;left:8.3333%;right:8.3333%;height:2px;background:#62626b;pointer-events:none}
+#progress{height:100%;background:var(--pop);width:var(--pct,0%)}
+#pin{position:absolute;left:var(--pct,0%);top:1px;transform:translate(-50%,-50%);width:17px;height:17px;border-radius:50%;background:var(--pop);border:3px solid var(--night);box-shadow:0 0 0 1.7px var(--pop);z-index:1}
+.controller{justify-content:center;gap:12px}
+#journey .controller button{border:1px solid #62636c;box-shadow:0 3px 0 #0c0d12;border-radius:10px;justify-content:center;gap:9px;padding:0 18px;height:44px;min-width:118px;font-size:15px;font-weight:570;background:#33343b;touch-action:none}
+#journey #brake{background:#2a2a30;min-width:106px;color:#f4c38f}
+#journey .controller button:hover{border-color:#f2ccad}
+#journey .controller button:is(:active,.held){background:#edb783;color:#1c1c21;transform:translateY(2px);box-shadow:none}
+#journey .controller button[aria-disabled=true]:not(.held){color:#a29fa4;background:#24252a;border-color:#44434a;cursor:default}
+#journey #drive-help{font-size:13.5px;text-align:center;color:var(--low);margin:15px auto 18px;line-height:1.5;text-wrap:balance}
+.board{padding-top:17px;border-top:1px solid var(--edge);min-height:131px}
+.station-meta{gap:4px 14px;justify-content:space-between;flex-wrap:wrap}
+#journey h3{color:var(--paper);font:500 26px/1.12 News,Georgia,serif;letter-spacing:-.025em}
+#time{color:var(--pop);font-size:14px;font-weight:500}
+#journey .board p{font-size:16px;line-height:1.48;margin:5px 0;color:#d8d5d5;text-wrap:pretty}
+#station-link{display:inline-block;color:var(--pop);text-underline-offset:4px;font-size:15px}
+#station-link[hidden]{display:none}
+@media(max-width:620px){
+ #journey{width:96vw;max-height:96dvh;border-radius:13px}
+ .train-head{gap:3px;padding:8px}
+ #journey h2{font-size:23px}
+ #journey canvas{aspect-ratio:2.12}
+ #journey .speed{font-size:12px;padding-right:2px}
+ #speed{font-size:15px}
+ .cab{padding:0 15px 16px}
+ .stops{margin:13px -10px 12px}
+ #journey .stops button{font-size:12px;gap:9px}
+ .controller{gap:7px}
+ #journey .controller button,#journey #brake{flex:1;min-width:0;padding:0 4px;gap:5px;font-size:14px}
+ .controller svg{width:17px;height:17px}
+ #journey #drive-help{font-size:13px;margin:13px auto}
+ .station-meta{align-items:baseline}
+ #time{font-size:13px}
+ #journey h3{font-size:23px}
+ #journey .board p{font-size:15px}
+ .board{min-height:174px}
+ #cover .drive-label{top:8px;left:8px;font-size:13px;min-height:31px;gap:5px}
+ #cover .key{width:31px;height:31px;top:8px;right:8px}
+ #cover .conductor{width:23px}
+}
+@media(max-width:360px){
+ #journey .stops button{font-size:11px;letter-spacing:-.03em}
+ #journey .train-head button{width:33px}
+ #journey h2{font-size:20px}
+ .train-head .conductor{width:30px}
+ #time{font-size:12px}
+ #journey .board{min-height:200px}
+ .cab{padding-inline:11px}
+}
+@media(max-height:700px) and (min-width:621px){
+ #journey{max-height:98dvh;width:min(850px,94vw)}
+ #journey canvas{aspect-ratio:4.35}
+ .train-head{padding:5px 14px}
+ #journey .stops{margin:7px 0}
+ #journey #drive-help{margin:11px 0}
+ .board{min-height:126px;padding-top:12px}
+ .cab{padding-bottom:10px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #journey{border-radius:6px;width:100vw;max-height:100dvh}
+ #journey canvas{height:34dvh}
+ .train-head{padding-block:1px}
+ #journey .stops{margin:3px auto}
+ #journey .controller button{height:36px}
+ #journey #drive-help{margin:8px 0}
+}
+@media(prefers-reduced-motion:no-preference){.pet-chief[aria-pressed=true] .conductor{transform:rotate(-8deg)}}
+@media print{#journey,#cover .drive-label,#cover .key{display:none!important}}
+.ticket-row,#stamps{display:flex;align-items:center}
+.ticket-row{gap:8px;flex-wrap:wrap}
+#stamps{margin-left:auto;color:var(--low);gap:6px;font-size:13px;min-height:31px}
+#stamps:has(a:not([hidden])){color:var(--pop)}
+#ticket{color:var(--pop);text-underline-offset:4px;font-size:15px;font-weight:560}
+#ticket[hidden]{display:none}
+.board{min-height:146px}
+@media(max-width:620px){.board{min-height:204px}}
+@media(max-width:360px){.board{min-height:236px}#ticket,#station-link{font-size:14px}}
+@media(min-width:621px) and (max-width:780px){.board{min-height:170px}}
+@media(max-height:480px) and (orientation:landscape){.board{min-height:auto}}

@@ -1,0 +1,37 @@
+:root{--fur-line:#9b8270}
+:root[data-light]{--fur-line:#291e1f}
+.book-scene{position:relative;margin:-14px 0 21px -26px;width:clamp(232px,21.5vw,280px);isolation:isolate}
+.book-scene .books{display:block;width:100%;pointer-events:none}
+.book-scene button{position:absolute;top:0;height:100%;width:54%;margin:0;background:none;border:none;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;touch-action:manipulation}
+.book-scene .switch{left:3%;width:53%}
+.book-scene .books-cat{left:56%;width:43%}
+.book-scene .switch:hover{transform:none}
+.book-scene button:focus-visible{border-radius:12px;outline-offset:2px}
+.book-scene .sleepy-head{transform-origin:221px 92px}
+.book-scene :is(.sleep,.zzz),.book-scene.napping .awake{opacity:0}
+.book-scene.napping :is(.zzz,.sleep){opacity:1}
+.book-scene.napping .sleepy-head{transform:rotate(-9deg) translateY(9px)}
+.book-scene:has(.switch:hover) .steam{stroke:var(--accent)}
+.book-scene:has(.books-cat:hover):not(.napping) .sleepy-head{transform:rotate(4deg) translateY(-3px)}
+.person .links a{min-height:37px}
+main .project-list .item{display:grid;grid-template-columns:47px auto;gap:15px;align-items:start}
+.project-list .spot{display:block;width:46px;margin-top:5px}
+main .project-list .item+.item{margin-top:17px}
+main .now summary{min-height:37px}
+@media(prefers-reduced-motion:no-preference){
+ .book-scene .sleepy-head,.book-scene .zzz,.book-scene :is(.sleep,.awake){transition:transform .32s ease,opacity .2s}
+ .book-scene .steam path{animation-iteration-count:1}
+ .book-scene.napping .zzz{animation:doze 2s ease-in-out 2}
+ .book-scene:has(.switch:hover) .steam path{animation-iteration-count:infinite}
+ @keyframes doze{50%{transform:translateY(-4px);opacity:.5}}
+}
+@media(max-width:810px){
+ .book-scene{position:absolute;right:-10px;top:9px;margin:0;width:199px}
+}
+@media(max-width:580px){
+ .book-scene{width:39%;right:-9px;top:19px}
+ .person p{max-width:60%;text-wrap:balance}
+ main .project-list .item{grid-template-columns:39px auto;gap:12px}
+ .project-list .spot{width:39px}
+}
+@media(max-width:370px){.book-scene{top:22px}.book-scene button{min-height:44px}}

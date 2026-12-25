@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e2022">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>James Kang · Interactive editions</title>
+<style>
+:root{color-scheme:dark;--toolbar:#202123;--ink:#fbf8ef;--quiet:#d4d3cf;--edge:#47494d;--accent:#fac498}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#111214;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+h1{font-size:15px;letter-spacing:-.015em;font-weight:650;margin:0 16px 0 0}
+header,nav,.pair,.sizes,.selection,.tools,button,a,.picker{display:flex;align-items:center}
+header{background:var(--toolbar);box-shadow:inset 0 -1px var(--edge);padding:10px 22px;gap:12px;min-height:60px;flex:none;justify-content:space-between}
+nav{justify-content:center;gap:12px}
+.pair{gap:8px}
+.selection{border:1px solid var(--edge);background:#2a2c2f;border-radius:7px;position:relative}
+.sizes{gap:2px;margin-left:6px}
+.tools{gap:12px}
+button,a,select{font:inherit;text-decoration:none;color:var(--quiet);cursor:pointer;border:0;background:transparent;min-height:36px;justify-content:center;gap:6px;padding:0 11px;min-width:35px;border-radius:6px;font-weight:500}
+button:hover,a:hover,select:hover{color:var(--ink);background:#404246}
+button:disabled{opacity:.4}
+svg{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none;flex:none;display:block}
+button[aria-pressed=true]{background:#454344;color:var(--accent);box-shadow:0 0 0 1px #66584c inset}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picker{position:relative}
+.picker svg{position:absolute;right:9px;pointer-events:none;width:13px;height:13px}
+select{appearance:none;padding:0 27px 0 11px;font-weight:560;color:var(--ink);min-width:165px}
+.selection button{padding:0 7px}
+option,optgroup{background:#27292b;color:white}
+option{font-weight:400}
+.pair a{padding:0 7px}
+.pair+.pair{margin-left:9px}
+#compare{border:1px solid var(--edge)}
+#panes{flex:1;min-height:0;display:flex;gap:1px;background:#55575d}
+.viewport{background-color:#101112;min-width:0;flex:1;position:relative;overflow:hidden}
+iframe{position:absolute;display:block;inset:0 auto auto 0;width:100%;border:0;height:100%;transform-origin:top left;background:#1b1c1b}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+noscript{padding:40px}
+noscript a{color:var(--accent);display:inline-flex}
+body[data-pair] h1{display:none}
+body[data-pair] nav{justify-content:space-evenly;flex:1;gap:6px}
+body[data-pair] .label{display:none}
+@media(max-width:1090px){
+ .label{display:none}
+ .sizes{margin:0}
+ .tools{gap:8px}
+ header{padding:9px 13px;gap:8px}
+ body[data-pair] .pair{gap:2px}
+ body[data-pair] nav{justify-content:space-around}
+ body[data-pair] .pair+.pair{margin:0}
+ body[data-pair] .tools button{padding-inline:8px}
+}
+@media(max-width:895px){
+ #compare{display:none}
+ .tools{gap:0}
+}
+@media(max-width:690px){
+ h1{display:none}
+ header{justify-content:center;gap:15px}
+}
+@media(max-width:510px){
+ header{padding:8px;min-height:54px}
+ nav{flex:1}
+ .pair{gap:5px;width:min(360px,100%)}
+ .selection,.picker{flex:1}
+ .selection button{width:42px}
+ select{width:100%;min-width:0;font-size:16px}
+ .tools{display:none}
+}
+@media(max-width:355px){
+ select{padding-left:4px;font-size:14px}
+ .selection button{width:35px}
+ .pair{gap:0}
+}
+</style>
+<noscript><style>#panes,header{display:none}body{overflow:auto}</style></noscript>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+ <defs>
+  <path id="left" d="m15 5-7 7 7 7"/><path id="right" d="m9 5 7 7-7 7"/>
+  <path id="out" d="M6 18 18 6M6 6h12v12"/><path id="down" d="m5 8 7 7 7-7"/>
+ </defs>
+</svg>
+<header>
+<h1>Interactive editions</h1>
+<nav aria-label="Designs">
+<div class="pair" id="primary">
+<div class="selection">
+<button type="button" data-dir="-1" title="Previous design" aria-label="Previous design"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></button>
+<div class="picker">
+<select aria-label="Choose a design">
+<option value="train" selected>Night Train</option>
+<option value="cat">Cat at Work</option>
+<option value="coffee">Coffee Break</option>
+</select>
+<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg>
+</div>
+<button type="button" data-dir="1" title="Next design" aria-label="Next design"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button>
+</div>
+<a href="train.html" target="_blank" rel="noopener" title="Open full page" aria-label="Open full page"><span class="label">Open</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#out"/></svg></a>
+</div>
+</nav>
+<div class="tools">
+<div class="sizes" role="group" aria-label="Screen size">
+<button type="button" data-size="fit" aria-pressed="true" aria-label="Fit desktop" title="Fit desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><span class="label">Desktop</span></button>
+<button type="button" data-size="phone" aria-pressed="false" aria-label="Phone" title="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg><span class="label">Phone</span></button>
+</div>
+<button type="button" id="compare" aria-pressed="false" title="Compare two designs" aria-label="Compare two designs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg><span>Compare</span></button>
+</div>
+</header>
+<main id="panes">
+<div class="viewport"><iframe title="First design"></iframe></div>
+<div class="viewport" hidden><iframe title="Second design"></iframe></div>
+</main>
+<noscript><p>Open a design directly with JavaScript off.</p><p><a href="train.html">Night Train</a><a href="coffee.html">Coffee Break</a><a href="cat.html">Cat at Work</a></p></noscript>
+<script>
+const first=document.getElementById('primary');
+const second=first.cloneNode(true);
+second.id='secondary';
+second.hidden=true;
+second.querySelector('select').setAttribute('aria-label','Choose the second design');
+second.querySelectorAll('button,a').forEach(el=>el.setAttribute('aria-label',el.getAttribute('aria-label')+' in second pane'));
+first.after(second);
+const options=Array.from(first.querySelectorAll('option')).map(o=>o.value);
+const panes=Array.from(document.querySelectorAll('.viewport'));
+const groups=[first,second];
+const selectors=groups.map(group=>group.querySelector('select'));
+const controls=document.querySelectorAll('[data-size]');
+const compare=document.getElementById('compare');
+const wide=matchMedia('(min-width:896px)');
+let pair=false;
+let size='fit';
+let keys=['train','cat'];
+function measure(){
+ const paired=pair&&wide.matches;
+ document.body.toggleAttribute('data-pair',paired);
+ compare.setAttribute('aria-pressed',String(paired));
+ compare.querySelector('span').textContent=paired?'Single':'Compare';
+ compare.title=paired?'Show one design':'Compare two designs';
+ compare.setAttribute('aria-label',compare.title);
+ panes[1].hidden=second.hidden=!paired;
+ for(let i=0;i<(paired?2:1);i++){
+   const pane=panes[i],frame=pane.firstElementChild;
+   const phone=size==='phone'&&innerWidth>510;
+   const w=pane.clientWidth,h=pane.clientHeight;
+   const fw=phone?Math.min(390,w):paired?Math.max(w,1060):w;
+   const z=phone?1:Math.min(1,w/fw);
+   frame.style.cssText='width:'+fw+'px;height:'+Math.ceil(h/z)+'px;left:'+Math.max(0,(w-fw*z)/2)+'px;transform:scale('+z+')';
+   const key=keys[i];selectors[i].value=key;
+   const url=key+'.html';
+   const label=selectors[i].selectedOptions[0].textContent;
+   const link=groups[i].querySelector('a');link.href=url;
+   link.setAttribute('aria-label','Open '+label+' in a new tab');
+   if(frame.dataset.current!==key){
+    frame.title=label;frame.dataset.current=key;
+    const newFrame=frame.cloneNode(false);
+    newFrame.src=url;
+    frame.replaceWith(newFrame);
+   }
+ }
+ controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===size)));
+}
+function write(){
+ const h=keys[0]+(pair?'+'+keys[1]:'')+(size==='phone'?'/phone':'');
+ history.replaceState(null,'','#'+h);
+ measure();
+}
+function read(){
+ const [items,format]=location.hash.slice(1).split('/');
+ const [a,b]=items.split('+');
+ keys=[options.includes(a)?a:'train',options.includes(b)?b:'cat'];
+ if(keys[0]===keys[1])keys[1]=keys[0]==='train'?'cat':'train';
+ pair=options.includes(b);size=format==='phone'?'phone':'fit';measure();
+}
+function set(i,key){
+ if(pair&&key===keys[1-i])keys[1-i]=keys[i];
+ keys[i]=key;write();
+}
+groups.forEach((group,i)=>{
+ selectors[i].onchange=()=>set(i,selectors[i].value);
+ group.querySelectorAll('button').forEach(btn=>btn.onclick=()=>set(i,options[(options.indexOf(keys[i])+Number(btn.dataset.dir)+options.length)%options.length]));
+});
+compare.onclick=()=>{pair=!pair;if(pair&&keys[0]===keys[1])keys[1]=keys[0]==='train'?'cat':'train';write()};
+controls.forEach(b=>b.onclick=()=>{size=b.dataset.size;write()});
+window.addEventListener('hashchange',read);
+window.addEventListener('resize',measure);
+read();
+</script>
+</body>
+</html>

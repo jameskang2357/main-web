@@ -1,0 +1,279 @@
+<!doctype html>
+<html class="ink" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1c1b">
+<title>James Kang — Data Infrastructure at Valon</title>
+<meta name="description" content="James Kang, data infrastructure engineer at Valon. Previously at BILL and Avant. Projects include Haechi AI and Sushi Ya.">
+<meta property="og:title" content="James Kang">
+
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/2/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/2/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:DM;src:url('/2/dm-sans.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:News;src:url('/2/newsreader.woff2') format('woff2');font-weight:200 800;font-display:swap}
+
+:root{color-scheme:dark;--base:#1b1c1b;--title:#f8f1df;--body:#cbc9c1;--accent:#f1ab78;--line:#424139;--sub:#aca89e;--key:#2b201a;--book:News,Georgia,serif}
+:root[data-light]{color-scheme:light;--base:#f9f4e9;--title:#292520;--body:#4a443e;--accent:#964426;--line:#d9cfc0;--sub:#716456}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--body);margin:0;font:16px/1.65 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+::selection{background:#efb792;color:#1e1814}
+:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.layout{width:min(1020px,88%);margin:auto;display:grid;grid-template-columns:36% 55%;justify-content:space-between;padding:clamp(72px,10.8vh,140px) 0 92px}
+.person{position:sticky;top:clamp(52px,9vh,125px);align-self:start}
+.switch{display:block;margin:-16px 0 20px -21px;width:213px;cursor:pointer;border:0;padding:0;background:none;color:var(--title)}
+.books{display:block;width:100%;height:auto}
+h1{font:460 clamp(48px,5.55vw,69px)/1.05 var(--book);letter-spacing:-.063em;color:var(--title);margin-left:-.04em}
+h1 span{color:var(--accent)}
+.person p{font-size:clamp(16px,1.46vw,18px);max-width:17em;margin:10px 0 26px;text-wrap:pretty}
+.layout a{color:var(--title);text-decoration:none}
+.layout a:hover{color:var(--accent)}
+.links{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 28px;font-size:15px}
+.links a{padding:4px 0;display:flex;align-items:center;gap:9px}
+.links svg{height:17px;width:17px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+main{min-width:0}
+main section+section{margin-top:43px}
+main h2{display:flex;align-items:center;gap:24px;color:var(--title);font:460 32px/1.12 var(--book);letter-spacing:-.035em;margin-bottom:19px}
+main h2:after{content:"";height:1px;background:var(--line);flex:1}
+main p{letter-spacing:-.006em;text-wrap:pretty}
+main p+p{margin-top:12px}
+main strong{font-weight:590;color:var(--title)}
+.item+.item{margin-top:19px}
+.item h3,.row{display:flex;align-items:baseline;gap:14px;font-size:17px;line-height:1.5;color:var(--title);font-weight:600;letter-spacing:-.01em}
+.item p{margin-top:4px}
+.item .arrow{width:13px;height:13px;margin-left:6px;color:var(--accent)}
+.job{font-weight:400;font-size:15px;color:var(--body)}
+.dates{font-size:14px;letter-spacing:0;color:var(--sub);margin-left:auto;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.now h2{margin-bottom:14px}
+.now .row{margin-bottom:10px}
+.now .row strong{color:var(--accent)}
+.now .row .job{font-size:16px}
+.now details{margin-top:12px}
+.now summary{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:15px;font-weight:510;padding:4px 0;cursor:pointer;list-style:none}
+.now summary:before{content:'+';font:400 18px DM}
+.now details[open] summary:before{content:'−'}
+.now summary::-webkit-details-marker{display:none}
+.now summary:hover{text-decoration:underline;text-underline-offset:4px}
+.now details p{padding-left:19px;font-size:15.5px;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){
+ .steam path{animation:steam 5s infinite ease-in-out alternate}
+ .steam path:nth-child(2){animation-delay:-2s}
+ .steam path:nth-child(3){animation-delay:-3.5s}
+ @keyframes steam{0%{opacity:.4;transform:translateY(2px)}100%{opacity:1;transform:translateY(-4px)}}
+ .switch{transition:transform .25s ease}
+ .switch:hover{transform:rotate(-3deg) translateY(-3px)}
+}
+@media(max-width:1000px){
+ .layout{width:91%;grid-template-columns:35% 60%}
+ .person p{max-width:16em}
+ h1{font-size:5.9vw}
+}
+@media(max-width:810px){
+ .layout{display:block;width:min(580px,87%);padding:66px 0}
+ .person{position:relative;top:auto;padding-top:10px;margin-bottom:49px}
+ h1{font-size:52px}
+ .switch{position:absolute;right:-14px;top:10px;width:180px}
+ .person p{max-width:19em;margin:6px 0 16px}
+ .links{display:flex;flex-wrap:wrap;gap:12px 25px}
+ .links a{gap:7px}
+}
+@media(max-width:580px){
+ .layout{width:calc(100% - 48px);padding:45px 0 59px}
+ .person{margin-bottom:36px}
+ .switch{width:35%;top:18px;right:-10px}
+ .person p br{display:none}.person p{max-width:64%;font-size:16px;margin-top:8px}
+ h1{font-size:clamp(34px,10.2vw,50px)}
+ .links{gap:5px 20px;font-size:15px}
+ .links svg{display:none}
+ .links a{color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 44%,transparent);padding:7px 0}
+ .row,.item h3{flex-wrap:wrap;gap:0 10px}
+ .row .job,.item h3 .job{order:3;flex-basis:100%;font-size:15px;color:var(--sub)}
+ main h2{font-size:29px;margin-bottom:14px}
+ main section+section{margin-top:35px}
+ .item p{margin-top:6px}
+}
+@media(max-width:370px){
+ .layout{width:calc(100% - 36px)}
+ .links{justify-content:space-between;gap:0 7px;font-size:14px}
+}
+@media(max-height:560px){.person{position:relative;top:0}}
+</style>
+<link rel="stylesheet" href="/preview/editions/contact.css">
+<link rel="stylesheet" href="coffee.css">
+</head>
+<body>
+<div class="layout">
+<header class="person">
+<div class="book-scene">
+<svg xmlns="http://www.w3.org/2000/svg" class="books" viewBox="0 0 330 164" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <pattern id="hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><path d="M2 0v4" stroke="var(--key)" opacity=".45" stroke-width=".9"/></pattern>
+  <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)"><path d="M0 1h6" stroke="var(--key)" opacity=".65" stroke-width="1"/></pattern>
+  <linearGradient id="tea" x2=".3" y2="1"><stop stop-color="#a94e31"/><stop offset="1" stop-color="#f5b86f"/></linearGradient>
+  <linearGradient id="china" x2=".92" y2=".25"><stop stop-color="#fff6d7"/><stop offset=".44" stop-color="#e1dac1"/><stop offset="1" stop-color="#b0a28b"/></linearGradient>
+ </defs>
+ <g stroke="var(--sub)" opacity=".47"><path d="m12 145 108 8 92-2m-71-9 122-5m-48 4 33 1M69 156l85 2m-120-8 24 2m154-5 20-1"/><path stroke-width="2" d="m63 143 68 8 114-9m-96-7 114 2M34 144l76 6"/></g>
+ <g stroke="var(--sub)" opacity=".5">
+<path d="m233 145 93-2m-77 7 59-1m-79-2 17 1m-7 5 32 1m35-3h11" />
+</g>
+<g stroke="var(--fur-line)" stroke-width="1.6" fill="#24232a">
+<path d="M216 124Q183 93 213 72C239 49 284 64 298 96Q315 134 283 140L215 138Z"/>
+<path d="M272 74q28 16 25 46-9-12-20-8-10 4-9 11-7-10-26-13Z" fill="#36333c" stroke="none"/>
+<path d="M256 76q12 4 21 18m-22-11q6 4 9 10m23 10q-4-12-7-15" fill="none" stroke="#5d5659"/>
+<g class="sleepy-head">
+<path d="M203 58Q201 40 208 22Q221 29 231 43Q245 43 254 49Q269 39 285 38Q281 61 272 73Q271 98 238 104Q200 109 193 83Q190 71 203 58Z"/>
+<path d="M209 32Q216 38 222 46L207 51Q206 41 209 32ZM278 45Q275 54 270 61L262 53Z" fill="#c87e67" stroke="none"/>
+<path d="M208 57q20-18 43-7m-32 5 9-4m12-1 6 2" stroke="#585154" fill="none"/>
+<g class="awake" stroke="none">
+<ellipse cx="215" cy="70" rx="8.1" ry="9.1" fill="#ecb46c"/>
+<ellipse cx="250" cy="76" rx="8.1" ry="9.1" fill="#ecb46c"/>
+<ellipse cx="213" cy="71" rx="4.7" ry="7"/><ellipse cx="248" cy="77" rx="4.7" ry="7"/>
+<circle cx="211" cy="67" r="1.9" fill="#fff2db"/><circle cx="246" cy="73" r="1.9" fill="#fff2db"/>
+</g>
+<g class="sleep" fill="none" stroke="#eecb9e" stroke-width="2.15"><path d="M207 71q5 8 14 2m21 4q6 8 15 2"/></g>
+<path d="m227 79 6 .8-3.7 3.2Z" fill="#ffad93" stroke="#ffad93"/>
+<path d="M223 84q4 4 6-1 2 5 6 3" fill="none" stroke="#d5b4a0"/>
+<path d="m208 82-22-9m21 13-23-1m68 4 27 1m-30 3 25 7" stroke="#b69d86" stroke-width="1.3"/>
+</g>
+</g>
+<g class="zzz" stroke="var(--accent)" fill="none" stroke-width="2.2">
+<path d="M237 28h7l-7 8h7M247 17h9l-9 10h9m5-23h12l-12 12h12"/>
+</g>
+
+ <g stroke="var(--key)" stroke-width="1.5">
+  <path fill="#9b583c" d="m51 117 98-13 84 10 1 20q-3 6-11 6l-96 11-80-10Z"/>
+  <path fill="#d68b55" d="m44 121 100-13 84 10-96 12q-7 0-8 9t6 12l-88-10q-5-1-5-10t7-10Z"/>
+  <path fill="url(#hatch)" d="M37 132q0 8 5 9l88 10q-5-2-6-9z" stroke="none"/>
+  <path fill="#e9d4ad" d="m130 132 101-13q-4 8-1 18l-101 12q-8-5 1-17Z"/>
+  <path d="m131 136 97-13m-86 16 53-7m-66 12 100-12m-70 12 58-7m-62 5 58-7" opacity=".54" stroke-width=".7"/>
+  <path fill="#bd7850" d="m44 121 112-13 76 8-99 15Z"/>
+  <path d="M56 124q-8 4-4 17m7-17q-8 4-4 17m54-11q-7 7-3 17m7-17q-7 7-4 17" stroke="#593628"/>
+  <path fill="#ad603f" d="m52 111 87 9 82-13 1 9-81 14-90-9Z"/>
+  <path fill="#728478" d="m57 100 93-14 71 9q6 8 1 21l-83 13-43-10Z"/>
+  <path fill="#92a195" d="m49 99 98-15 72 9-81 16Z"/>
+  <path fill="#f2dfb9" d="m51 102 87 9q6 3 1 15l-88-8q4-8 0-16Z"/>
+  <path d="m55 106 62 6m-63-4 83 9m-74-5 75 8m-86-5 44 4m25 2 16 2" stroke="#8d7049" stroke-width=".76"/>
+  <path fill="#718679" d="M139 109q9 8 0 20l83-13q6-11-1-23Z"/>
+  <path fill="url(#hatch)" stroke="none" d="m142 122 83-14-3 8-83 13Z"/>
+  <path stroke="#efd5a2" d="M154 109q6 6 0 15m5-16q5 6 0 15m44-23q5 6 1 16m4-17q5 7 1 16"/>
+  <path stroke="#e5cca0" d="m169 113 24-4m-19 7 15-3"/>
+  <path d="m103 113-10 16-5-6-9 3 12-14Z" fill="#ba4928"/>
+ </g>
+ <ellipse cx="140" cy="96" rx="53" ry="6" fill="#31251e" opacity=".4"/>
+ <g stroke="var(--key)" stroke-width="1.75">
+  <path d="M157 52q29-12 34 3t-17 26l-20 7 4-11q23-9 24-16t-21 0Z" fill="url(#china)"/>
+  <path d="M182 51q7 1 7 7m-18 20q11-5 14-11" stroke="#fff2cd" stroke-width="1.6"/>
+  <path d="M91 43q3 52 21 54 16 5 34-1 16-6 21-53Z" fill="url(#china)"/>
+  <path stroke="none" d="M149 47q3 29-16 51l16-3q13-9 18-51Z" fill="url(#hatch)"/>
+  <path stroke="none" d="M113 97q35-4 47-26-6 27-25 27Z" fill="url(#shade)"/>
+  <path d="M98 55q1 14 6 24m2 5 2 3" stroke="#fff5da" stroke-width="4"/>
+  <ellipse cx="128.8" cy="43" rx="38" ry="8.1" fill="#fff2cf"/>
+  <ellipse cx="129" cy="44.2" rx="33.3" ry="5.9" fill="url(#tea)" stroke-width="1.1"/>
+  <path d="M103 45q3-3 21-4m16 1 8 1" stroke="#ffdfaa" stroke-width="1.2"/>
+  <path d="M94 59q34 14 70-1m-68 9q31 14 65 0" stroke="#3e7069" stroke-width="2.2"/>
+  <path d="M122 76q5 5 12 0" stroke="#9e512e"/>
+  <path d="M119 71v1m18-1v1" stroke-width="2.9"/>
+ </g>
+ <g class="steam" fill="none" stroke="var(--sub)" stroke-width="1.6">
+  <path d="M116 34c7-10-10-8-1-19"/>
+  <path d="M129 31c11-8-10-13 0-25"/>
+  <path d="M142 34c9-9-8-8 1-17"/>
+ </g>
+ <g stroke="var(--accent)" stroke-width="1.55">
+  <path d="M66 53q0 10-8 10 8 0 8 10 0-10 8-10-8 0-8-10ZM182 16q0 7-6 7 6 0 6 8 0-8 6-8-6 0-6-7Z"/>
+  <path d="M300 56v8m-4-4h8M76 20v6m-3-3h6M52 79v3m-1-1h3"/>
+ </g>
+<g stroke="var(--fur-line)" stroke-width="1.7" stroke-linecap="round" fill="#25252c">
+<path d="M245 105q-13 5-21 19c-6 14 6 20 21 11l16-12"/>
+<path d="M210 91q-10-1-23 6c-12 6-6 19 7 17q16-2 27-15"/>
+<path d="M188 113q-2-6 1-8m6 8q-1-6 2-8m32 32q-1-6 2-9m5 8q-1-5 2-7" stroke="#60565b" fill="none"/>
+<path d="M293 113Q295 142 265 133C238 125 207 133 210 144Q213 152 226 147Q236 142 262 148C295 154 314 133 304 109" fill="#272730"/>
+<path d="M216 141q8-7 30-5m33 5q13-1 19-14" fill="none" stroke="#504850" stroke-width="2.5"/>
+<path d="M275 147q13-4 17-12m-14 9q6-3 10-7" stroke="#514a52" stroke-width="1" fill="none"/>
+</g>
+</svg>
+<button class="switch" type="button" aria-label="Use light theme" title="Use light theme"></button>
+<button class="books-cat" type="button" title="Let the cat nap" aria-label="Let the cat nap" aria-pressed="false"></button>
+</div>
+<h1>James Kang<span>.</span></h1>
+<p>Data infrastructure engineer <br>at Valon.</p>
+<nav class="links" aria-label="Contact and profiles">
+ <a href="/img/resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>Résumé</a>
+ <a data-contact href="https://www.linkedin.com/in/jameskang2357"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
+ <a href="https://github.com/jameskang2357"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>GitHub</a>
+ <a href="https://www.linkedin.com/in/jameskang2357"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 11v6M7 7h.01M11 11v6m0-3c0-4 6-5 6-.5V17" stroke-width="2.25"/></svg>LinkedIn</a>
+</nav>
+</header>
+<main>
+<section class="now">
+<h2>These days</h2>
+<div class="row"><strong>Valon</strong><span class="dates">2026 – Present</span></div>
+<p>There are three of us running Valon’s data warehouses. I help bring in data from our own systems and third parties, and make sure we can trace changes to the infrastructure.</p>
+<details><summary>How we watch cloud costs</summary>
+<p>One of our Slack bots reviews the previous day’s cloud spending. It uses a language model to decide what’s worth a closer look. If nothing stands out, it can skip the message.</p>
+</details>
+</section>
+<section class="projects project-list">
+<h2>On the side</h2>
+<article class="item">
+<svg class="spot" aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="#543e31" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-10 28 26)">
+<rect x="5" y="12" width="43" height="30" rx="3" fill="#f1d1a0"/>
+<path d="M6 40 25 24l21 16" fill="#fbe3b7"/><path d="M6 13 24 29q2.5 2 5 0l18-16Z" fill="#fff2d5"/>
+</g>
+<path d="M44 41 55 52Q56 55 52 56L41 44" fill="#bd7954"/>
+<circle cx="37" cy="36" r="11" fill="#e49e52"/><circle cx="37" cy="36" r="8" fill="#bcdad8"/>
+<path d="M32 36q1-5 6-5" stroke="#fff" stroke-width="2.5"/>
+</svg><div><h3><a href="https://haechi.ai/">Haechi AI<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path id="out" d="M3 13 13 3M4 3h9v9"/></svg></a></h3>
+<p>A prototype that helps older adults check suspicious calls and mail with a family member.</p></div>
+</article>
+<article class="item">
+<svg class="spot" aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="#50382d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-10 30 30)">
+<path fill="#fff9e9" d="M10 29Q6 37 11 41q-1 4 6 4l16 3q3 1 6-2l10-6q6-3 2-14Z"/>
+<path d="M16 38q1-2 3 0m2 5 2-1m4-3q1-2 3 0m9 2 1-2m6-3 1-2" stroke-width="1.2" stroke="#b08e64"/>
+<path fill="#ec865c" d="M4 31Q5 20 20 15q4-2 9-1l19 4q10 3 8 11L37 36Q20 31 4 31Z"/>
+<path d="M12 30Q14 19 30 15M22 31Q24 22 39 17M32 34q5-10 15-14M42 32q4-6 11-8" stroke="#ffe4bd" stroke-width="3.5"/>
+<path d="M4 31Q5 20 20 15q4-2 9-1l19 4q10 3 8 11L37 36Q20 31 4 31Z"/>
+</g>
+</svg><div><h3><a href="https://eugenesushi.com/">Sushi Ya<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<p>A menu and ordering site for a sushi restaurant in Eugene, Oregon.</p></div>
+</article>
+</section>
+<section>
+<h2>Earlier</h2>
+<article class="item">
+<h3>BILL <span class="job">Data Engineer</span><span class="dates">2022 – 2025</span></h3>
+<p>I ran pipelines for billing, risk and compliance. Changes to how we stored and processed data brought AWS costs down by over 20%.</p>
+</article>
+<article class="item">
+<h3>Avant <span class="job">Software Developer</span><span class="dates">2020 – 2022</span></h3>
+<p>Alongside React and Kotlin work, I helped build pipelines that cut data extraction and model training time by over 40%.</p>
+</article>
+</section>
+</main>
+</div>
+<script>
+const nap=document.querySelector('.books-cat');
+nap.addEventListener('click',()=>{
+ const sleeping=nap.parentElement.classList.toggle('napping');
+ nap.setAttribute('aria-pressed',String(sleeping));
+ nap.title=sleeping?'Wake the cat':'Let the cat nap';
+ nap.setAttribute('aria-label',nap.title);
+});
+const cup=document.querySelector('.switch');
+cup.addEventListener('click',()=>{
+ const light=document.documentElement.toggleAttribute('data-light');
+ cup.title=light?'Use dark theme':'Use light theme';
+ cup.setAttribute('aria-label',cup.title);
+ document.querySelector('meta[name="theme-color"]').content=light?'#f9f4e9':'#1b1c1b';
+});
+</script>
+<script src="/preview/editions/contact.js"></script>
+</body>
+</html>
