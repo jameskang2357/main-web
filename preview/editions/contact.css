@@ -1,0 +1,37 @@
+/* Shared private-contact form. The public link remains available while mail is offline. */
+body:has(#contact-dialog[open]){overflow:hidden}
+#contact-dialog{
+  --card:#fffaf1;--primary:#2f2922;--secondary:#5e554b;--action:#8e3e20;--action-ink:#fff;
+  --field:#fffefb;--stroke:#9b8f80;
+  color-scheme:light;position:fixed;box-sizing:border-box;margin:auto;background:var(--card);color:var(--primary);
+  width:min(92vw,490px);max-width:92vw;max-height:92vh;max-height:92svh;padding:clamp(20px,4vw,32px);border:1px solid var(--stroke);border-radius:10px;
+  font:16px/1.5 DM,system-ui,sans-serif;letter-spacing:normal;text-align:left;overscroll-behavior:contain;
+}
+html.ink:not([data-light]) #contact-dialog,html.home:not([data-light]) #contact-dialog,html.desk[data-night] #contact-dialog,html.letter[data-scene=night] #contact-dialog{
+  color-scheme:dark;--card:#1e201d;--primary:#f4eee2;--secondary:#d4d0c7;--action:#eab189;--action-ink:#1f1f1a;
+  --field:#161714;--stroke:#858579
+}
+html.studio #contact-dialog{
+  --card:#fff9f0;--primary:#132645;--secondary:#395372;--action:#174fc6;--field:#fffefa;--stroke:#62738b;
+  font-family:system-ui,sans-serif;border:2px solid var(--primary);border-radius:17px;box-shadow:4px 4px 0 #172948;
+}
+html.studio[data-theme="night"] #contact-dialog{
+  color-scheme:dark;--card:#172849;--primary:#fff1cf;--secondary:#c9d8ec;--action:#98c1ff;--action-ink:#112447;--field:#12203c;--stroke:#899ab5
+}
+#contact-dialog::backdrop{background:#0b0c0ba8;backdrop-filter:blur(4px)}
+#contact-dialog .form-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#contact-dialog h2{display:block;color:inherit;letter-spacing:-.025em;text-transform:none;font:470 clamp(27px,4vw,34px)/1.2 News,Georgia,serif;margin:0;padding:0;border:0}
+html.studio #contact-dialog h2{font:680 26px/1.25 system-ui,sans-serif}
+#contact-dialog h2::after,#contact-dialog h2::before{display:none}
+#contact-dialog button{border:0;cursor:pointer;color:inherit;text-align:center}
+#contact-dialog #close-contact{padding:0;background:none;width:40px;height:40px;font:28px/1 Arial,sans-serif;display:grid;place-items:center}
+#contact-dialog .helper{font-size:15px;margin:13px 0 0;color:var(--secondary);line-height:1.55;letter-spacing:normal;text-transform:none}
+#contact-dialog form[hidden]{display:none!important}
+#contact-dialog .guard{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#contact-dialog :is(a,button,input,textarea):focus-visible{outline:2px solid var(--action);outline-offset:3px}
+#contact-dialog .helper a{display:inline-flex;align-items:center;min-height:36px;color:var(--action);text-decoration:underline;text-underline-offset:4px}
+#contact-dialog label{display:block;margin-top:15px;font-size:14px}
+#contact-dialog :is(input,textarea){display:block;background:var(--field);border:1px solid var(--stroke);border-radius:4px;color:var(--primary);padding:10px 12px;margin:6px 0 0;font:16px/1.4 system-ui,sans-serif;width:100%;box-sizing:border-box}
+#contact-dialog textarea{resize:vertical;min-height:92px}
+#contact-dialog [type=submit]{background:var(--action);color:var(--action-ink);font:600 15px/1.4 system-ui,sans-serif;border-radius:5px;padding:12px 20px;margin-top:18px;width:100%}
+#contact-dialog button:disabled{opacity:.65;cursor:wait}

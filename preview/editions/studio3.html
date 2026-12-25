@@ -1,0 +1,194 @@
+<!doctype html><html class="studio" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="James Kang, data infrastructure engineer at Valon. Work experience, side projects, and contact information."><title>James Kang — Data Infrastructure Engineer</title><style>*{box-sizing:border-box}html{--ink:#162846;--page:#fffaf0;--sub:#40516c;--blue:#174db8;--red:#ee6d48;--line:#b8bdc4;scroll-padding-top:3rem;color:var(--ink);background:var(--page);font:16.5px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}body,h1,h2,h3,p{margin:0}a{color:var(--blue);text-underline-offset:4px;text-decoration:none;font-weight:500}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:5px;border-radius:6px}h1,h2,h3{line-height:1.2}a:hover,a:focus-visible{text-decoration:underline}.title-art{width:100%;display:block}.gone{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}.links,.who,.block-head,footer{display:flex;align-items:center;gap:1.2rem}.who,.block-head,footer{justify-content:space-between}.links a,.block-head a,footer a{display:inline-flex;align-items:center;gap:4px;padding-block:6px;font-size:16px}
+main{width:min(88%,1110px);margin:auto;display:grid;grid-template-columns:39% 1fr;gap:10%;padding:clamp(56px,8.5vh,100px) 0 48px}.profile{align-self:start;position:sticky;top:6vh;display:flex;flex-direction:column;gap:22px}h1{position:relative}.cat-button{width:min(100%,46vh);align-self:center}.profile p{max-width:450px;font-size:19px;line-height:1.55;letter-spacing:-.01em;text-wrap:pretty}.profile strong{font-weight:500}.links{gap:1.5rem}.links a[data-contact]{padding:6px 18px 7px;box-shadow:2px 3px 0 var(--ink);color:var(--ink);background:#ffc990;border:2px solid var(--ink);border-radius:40px}.links a[data-contact]:hover{text-decoration:none;background-color:#ffac7e}
+h2{font-size:32px;letter-spacing:-.038em;font-weight:600}.block-head{border-bottom:2px solid var(--ink);padding-bottom:18px}.job-list article{padding:26px 0 28px}.job-list article+article,.projects a+a{border-top:1px dashed var(--line)}h3{font-size:22px;letter-spacing:-.025em;font-weight:600}.who span{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.role{font-size:17px;font-weight:500;margin:5px 0 6px}.content p{color:var(--sub);text-wrap:pretty}
+#projects{margin-top:52px}.projects a{display:grid;grid-template-columns:30% 1fr;gap:7px 22px;padding:26px 0;color:inherit;font-weight:400}.projects a:hover{text-decoration:none}.projects a:hover h3{color:var(--blue);text-decoration:underline}.visual{grid-row:1/span 2;align-self:center}.drawing{display:block;width:100%}.projects h3{align-self:end}footer{margin-top:40px;border-top:2px solid var(--ink);padding:20px 0 6px;justify-content:flex-end}footer a{font-size:15px}
+@media(max-width:1120px){main{gap:7%}.profile p{font-size:18px}.links{gap:16px}.projects a{grid-template-columns:29% 1fr;gap:6px 16px}.who span{font-size:14px}}
+@media(max-width:940px){main{width:90%;gap:6%}.links a{font-size:15px}.profile p{font-size:17px}.links a[data-contact]{padding:4px 12px 5px}.links{gap:14px}.who{gap:10px}.who span{font-size:13px}.content p{font-size:16px}}
+@media(max-width:800px){main{width:86%;max-width:570px;display:block;padding:28px 0 22px}.profile{position:relative;top:auto;gap:18px;margin-bottom:60px}.cat-button{width:min(77%,320px)}h1{max-width:435px}.profile p{font-size:18px}.links{justify-content:flex-start;gap:24px}.links a{font-size:16px}.links a[data-contact]{padding:6px 15px 7px}h2{font-size:29px}h3{font-size:21px}.block-head{padding-bottom:13px}.job-list article{padding:22px 0 24px}.visual{align-self:start}.projects a{grid-template-columns:32% 1fr;gap:6px 10px}#projects{margin-top:36px}footer{margin-top:24px}}
+@media(max-width:480px){.projects a{display:block}.visual{max-width:69%;margin:0 auto 12px}.project p{margin-top:6px}.links{gap:20px}.links a{font-size:15px}.role{font-size:16px}}@media(max-width:355px){.links{gap:15px}.links a{font-size:14px}}
+@media(max-height:665px) and (min-width:801px){.profile{position:relative;top:0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.drawing{transition:transform .25s ease}.project:hover .drawing{transform:rotate(-5deg) scale(1.04)}}.console{width:100%;display:block}.cat-button{display:block;position:relative;margin:0;border:0;padding:0;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}.hearts,.squint,.cat-button[aria-pressed=true] .eyes{opacity:0}.cat-button[aria-pressed=true] :is(.hearts,.squint){opacity:1}
+@media(prefers-reduced-motion:no-preference){.eyes{transform-box:fill-box;transform-origin:50% 70%;animation:blink 6s infinite}.steam{animation:breathe 4s ease-in-out infinite}.hearts{transition:opacity .2s}.cat-button[aria-pressed=true] :is(.hearts,#screen-cat){animation:joy .4s cubic-bezier(.48,.03,.36,.92) 2 alternate;transform-box:fill-box}.cat-button[aria-pressed=true] .hearts{animation-iteration-count:infinite;animation-duration:2.1s}@keyframes joy{to{translate:0 -5px}}@keyframes blink{0%,47%,50%,52%,55%,100%{transform:scaleY(1)}48%,49%,53%,54%{transform:scaleY(.15)}}@keyframes breathe{50%{transform:translate(1px,-5px);opacity:.75}}}</style><link rel="stylesheet" href="/preview/editions/contact.css">
+</head><body id="top"><main><section class="profile" aria-labelledby="name"><button class="cat-button" aria-label="Pet the pixel cat" aria-pressed="false"><svg viewBox="0 0 542 438" class="console" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><circle fill="#1d3358" cx="2" cy="2" r="1.05"/></pattern>
+ <pattern id="raster" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#172e66" stroke-width=".9" opacity=".52" d="M0 1h4"/></pattern>
+ <g id="key" fill="#fffcf1" stroke-linejoin="round" stroke-width="1.8">
+  <path d="M1 3l3-3h11l1 8-4 3H0Z" fill="#90b1da"/>
+  <path d="M3 0h12l-1 7H2Z"/>
+ </g>
+ <g id="six">
+  <use href="#key"/><use href="#key" x="17"/><use href="#key" x="34"/><use href="#key" x="51"/><use href="#key" x="68"/><use href="#key" x="85"/>
+ </g>
+ <path id="gleam" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13Z"/>
+</defs>
+<g stroke="#142644" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffbed">
+<!-- shadow and the braided cord -->
+<path fill="#dbe6f8" stroke="none" d="M23 333q0-14 132-18l178-36 154 4q25 4-14 12l-56 10 78 36q23 13-53 23l-62 3 11 13-273 29-57-40 60-19q-98-6-98-17Z"/>
+<path d="M139 161c-40-34-98-10-100 36-2 39 26 29 17 4s-45-7-41 38c2 24 19 27 51 39" stroke-width="5" fill="none"/>
+<path d="M139 161c-40-34-98-10-100 36-2 39 26 29 17 4s-45-7-41 38c2 24 19 27 51 39" stroke-width="1.25" stroke="#fff" opacity=".65" fill="none"/>
+<path d="M317 275q65 26 140 39c83 15 65-16 32-11-17 2-37 12-42 23" fill="none" stroke-width="4"/>
+<!-- plant -->
+<g>
+ <path fill="#ed7955" d="M417 239l14 53q22 10 51-1l10-54Z"/>
+ <path fill="url(#dots)" d="M417 239l14 53q10 5 23 4l-7-52Z" stroke="none"/>
+ <path fill="#ff9970" d="M414 225q29 8 80-2v15q-38 13-80 1Z"/>
+ <ellipse fill="#142644" cx="454" cy="225" rx="40" ry="7.5"/>
+ <path fill="#77b49d" d="M456 225q-48-44-48-80 20 12 35 39-22-61 19-93 10 22-7 78 21-70 46-64 16 8-13 38-11 10-22 30 21-31 43-23 19 13-9 23-22 10-41 41 32-39 49-26 15 12-7 14-23 4-38 24Z"/>
+ <path d="M453 225q-7-67 4-112m-.5 112q-1-65 35-108m-34 108q3-44 46-65m-44 66q15-26 41-31" fill="none" stroke-width="2.4"/>
+ <path d="M482 253l-5 28m-31 7h18" stroke="#ffbb84" stroke-width="4"/>
+</g>
+<!-- feet -->
+<path fill="#142644" d="M160 307v20l29 2 5-18m112-9 2 16 34-1 7-14m50-23v12l15-7v-11"/>
+<!-- case -->
+<path fill="#b5cde8" d="M129 113Q124 99 143 89L211 53q6-3 16-3l194 27q14 3 15 18l4 180q-1 11-10 15l-74 24q-7 3-16 3l-214-1Z"/>
+<path d="M129 111q-5-15 15-23l69-36q6-3 15-2l193 27q12 3 14 9l-81 32Z"/>
+<path fill="url(#dots)" stroke="none" opacity=".46" d="M438 170q-21 69-75 94l-6 49 75-26q6-5 6-11Z"/>
+<path d="M408 77l-59 28m72-23-59 25q11 3 11 16l4 168q0 7-7 14" fill="none" stroke-width="2"/>
+<g fill="none" stroke-width="4">
+ <path d="M389 130v28m7-31v28m7-31v28m7-31v28m7-31v28m7-31v28"/>
+</g>
+<g stroke-width="2.1"><path d="M390 255v15m7-17v15m7-17v15m7-17v15m7-17v15m7-17v15"/><path d="M410 185l5-6 3 6 9 2-3 10 2 8-9 5-6 9-8-2-9 4-1-9-7-3 2-10-2-8 9-3 6-8Z" fill="#f18c67"/><path d="M399 197v4m11-8v4m-12 11q7 7 16-5" fill="none"/></g>
+<path d="M126 102q1-16 18-15l198 17q18 1 18 19l4 178q0 17-17 18l-208 3q-19-1-19-19Z"/>
+<path d="M127 189l-3 113q-2 15 14 16l211-3q11-1 11-15l-1-21-6 26-207 3q-15-1-15-11Z" fill="#dae1e5" stroke="none"/>
+<path d="M141 134q1-24 24-22l151 12q23 2 23 25l2 96q0 16-20 16l-164-3q-20-1-19-16Z" fill="#8ca7c1"/>
+<path d="M140 240l14-8 176 3 8 11q0 12-20 14l-163-3q-16-1-15-17Z" fill="#dce9f4" stroke="none"/>
+<!-- cathode tube -->
+<path d="M157 147q1-17 18-17l133 9q16 1 16 17l1 75q0 15-16 15l-140-3q-15 0-15-14Z" fill="#2e60d8"/>
+<path d="M157 147q1-17 18-17l133 9q16 1 16 17l1 75q0 15-16 15l-140-3q-15 0-15-14Z" fill="url(#raster)"/>
+<path d="M165 177l1-26q0-11 13-11l19 1" stroke="#78b3f8" stroke-width="4.3" fill="none"/>
+<g id="screen-cat" transform="translate(207 163) skewY(3) scale(4)" fill="#fffbed" stroke="none">
+ <path fill-rule="evenodd" d="M1 0h2v1h1v1h1v1h6V2h1V1h1V0h2v5h1v6h-1v1h-1v1h-2v1H4v-1H2v-1H1v-1H0V5h1ZM2 2v3h2V4H3V3H2ZM14 2h-1v1h-1v1h-1v1h3Z"/>
+ <g class="eyes" fill="#142644"><path d="M4 7h2v2H4zM10 7h2v2h-2z"/></g><path class="squint" fill="#142644" d="M3 8h1V7h2v1h1v1H6V8H4v1H3zM9 8h1V7h2v1h1v1h-1V8h-2v1H9Z"/>
+ <path fill="#142644" d="M7 9h2v1H7zM5 10h2v1H5zM9 10h2v1H9zM4 9h1v1H4zM11 9h1v1h-1z"/>
+ <path d="M0 9h-2V8h2ZM0 11h-2v1h2ZM16 9h2V8h-2ZM16 11h2v1h-2Z"/>
+</g>
+<g class="hearts" stroke="none" fill="#ff9f83"><path id="heart" transform="translate(278 153) scale(3)" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1Z"/><path transform="translate(182 181) scale(2.5)" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1Z"/></g><path d="M181 201v11m-5-5h10m106-28v9m-4-4h8m-5 29h9" fill="none" stroke="#c3e2ff" stroke-width="3.2" stroke-linecap="square"/>
+<!-- floppy drive, button and fan -->
+<path fill="#142644" d="M236 281h99v7h-99Z"/>
+<path d="M152 277l21 1v18h-22Z" fill="#ff754f"/>
+<path d="M158 287h8m-4-4v8" stroke-width="2.5"/>
+<circle cx="188" cy="287" r="4.5" fill="#83c9a7"/>
+<path d="M316 298h19" stroke-width="4.8"/>
+<path d="M146 103l17 1m-30 8 .5-6" stroke-width="2.5" stroke="#ebae81"/>
+<!-- desk mug -->
+<g>
+ <path d="M55 263q-39-9-33 22 6 30 37 25v-12q-22 6-25-13-4-16 19-11Z" fill="#ea6e48"/>
+ <path fill="#fe8b5e" d="M46 251l5 62q4 19 37 17 33 1 36-20l5-58Z"/>
+ <path d="M48 256l5 57q5 13 27 15l-8-67Z" stroke="none" fill="url(#dots)" opacity=".68"/>
+ <ellipse cx="87.5" cy="251" rx="41.5" ry="10.8" fill="#ffd6ac"/>
+ <ellipse cx="88" cy="254" rx="33.5" ry="6.2" fill="#142644"/>
+ <path d="M91 280q-11-15-17-3-4 11 17 25 24-14 20-25-4-12-20 3Z" fill="#fffbed" stroke-width="2.4"/>
+ <g class="steam" stroke-width="2.75" fill="none"><path d="M80 226c15-12-15-30 3-45m15 45c12-13-12-20 2-32"/></g>
+</g>
+<!-- keyboard -->
+<path d="M73 355l241-22 69 32v11l-260 25-50-35Z" fill="#aecbe9"/>
+<path d="M73 355l241-22 69 32-260 25Z"/>
+<path d="M123 390v11l-50-35v-11Z" fill="#6c93c0"/>
+<g transform="matrix(1.132,-.101,1.34,.75,84,357)">
+ <use href="#six"/><use x="102" href="#six"/>
+ <use y="13" href="#six"/><use x="102" y="13" href="#six"/>
+ <g transform="translate(0,26)"><use href="#key"/><use href="#key" x="17"/><use href="#key" x="34"/><path d="M51 3l3-3h80l-1 8-2 3H50Z" stroke-width="1.8" fill="#b6d4ed"/><path d="M54 0h80l-1 7H53Z" stroke-width="1.8"/><use href="#key" x="136"/><use href="#key" x="153"/><use href="#key" x="170"/><path d="M189 0h13l-1 10h-14Z" stroke-width="2" fill="#f1825d"/></g>
+</g>
+<!-- mouse -->
+<path fill="#adc8e6" d="M413 335q15-21 33-12l26 16q10 12-9 20-22 9-39-1-19-10-11-23Z"/>
+<path d="M412 336q12-22 34-14l26 16q8 11-16 15-18 3-27-2l-15-8Z"/>
+<path d="M426 337q12-12 26-11m-22-4 12 6" fill="none" stroke-width="2.6"/>
+<!-- sparkles -->
+<g fill="#f8b24d" stroke-width="2.6"><use href="#gleam" transform="translate(82 115) scale(1.36)"/><use href="#gleam" transform="translate(469 60) scale(.82)"/><use href="#gleam" transform="translate(106 77) scale(.7)"/></g>
+<path d="M271 25l-3-13m18 18 9-15m-48 17-14-12" stroke-width="3.9" stroke="#f17148" fill="none"/>
+</g></svg>
+</button><h1 id="name"><span class="gone">James Kang</span><svg viewBox="0 0 619 110" xmlns="http://www.w3.org/2000/svg" class="title-art" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+<g transform="translate(1)">
+<!-- J -->
+<path d="M35 22Q35 15 27 14C19 14 18 5 26 4Q41 2 62 4C69 5 69 12 63 14Q59 15 59 22V54C59 73 46 82 29 82 11 82 1 74 1 62 1 54 6 48 14 48 24 48 27 56 24 62Q19 72 28 72C33 72 35 68 35 62Z"/>
+<!-- a -->
+<path id="a" transform="translate(62)" d="M33 45V39Q33 31 28 31C22 31 25 45 13 45 1 45 1 33 10 28 15 25 23 23 31 23 47 23 54 30 54 44V62C54 70 60 66 60 72 60 78 53 82 45 82 39 82 35 80 33 75Q25 82 17 82C7 82 1 76 1 67 1 53 15 49 29 48Q33 48 33 45ZM33 58Q33 54 30 55C21 56 20 72 28 72Q33 72 33 65Z"/>
+<!-- m -->
+<path transform="translate(121)" d="M6 42C6 37 0 39 0 34 0 30 11 23 21 23Q25 23 25 29V32H26Q33 23 44 23 55 23 59 32 66 23 77 23 94 23 94 44V64C94 71 99 69 99 75Q99 81 84 81 69 81 69 75C69 70 73 70 73 64V46C73 40 72 37 68 37 63 37 61 41 61 47V64C61 71 65 69 65 75Q65 81 51 81 36 81 36 75C36 71 40 70 40 64V46Q40 37 35 37C30 37 27 41 27 47V64C27 71 31 69 31 75Q31 81 16 81 1 81 1 75C1 70 6 71 6 64Z"/>
+<!-- e -->
+<path transform="translate(220)" d="M27 58Q24 59 26 62 31 73 47 64C53 60 57 64 54 70 51 76 42 82 30 82 12 82 1 70 1 53S14 23 31 23C47 23 56 34 56 47Q56 51 51 52ZM22 47Q22 51 25 50L34 47Q37 46 36 43C35 35 33 31 29 31Q22 31 22 47Z"/>
+<!-- s -->
+<path transform="translate(278)" d="M3 41C3 30 13 23 25 23 32 23 34 25 41 24Q46 23 48 27C53 37 51 42 46 42 41 42 37 31 28 31Q23 31 23 35C23 40 30 41 39 45 49 49 53 54 53 63 53 75 42 82 29 82 21 82 15 79 9 80Q5 81 3 76C-2 61 4 58 9 61 15 65 18 74 28 74Q34 74 34 69C34 60 3 62 3 41Z"/>
+<!-- K -->
+<path transform="translate(351)" d="M8 21Q8 15 3 13C-3 10-1 4 5 4Q17 2 32 4C39 4 39 11 35 13Q30 15 30 21V36Q30 40 33 37L49 19C54 13 43 15 43 9Q43 3 61 3 78 3 78 9C78 15 70 12 63 20L50 33Q48 35 50 38L71 67C75 72 81 71 80 76Q80 81 61 81 42 81 42 76C42 71 49 71 45 65L33 48Q30 44 30 50V63C30 71 37 69 37 75Q37 81 19 81 1 81 1 75C1 70 8 71 8 63Z"/>
+<use href="#a" x="367"/>
+<!-- n -->
+<path transform="translate(489)" d="M5 42C5 37 0 39 0 34 0 30 11 23 21 23Q25 23 25 29V32H26Q33 23 44 23 62 23 62 44V64C62 71 67 69 67 75Q67 81 52 81 36 81 36 75C36 71 40 70 40 64V46Q40 37 35 37C30 37 27 41 27 47V64C27 71 31 69 31 75Q31 81 16 81 1 81 1 75C1 70 5 71 5 64Z"/>
+<!-- g -->
+<path transform="translate(557)" d="M58 36V78C58 97 45 106 26 106 12 106 3 101 3 94 3 89 7 86 12 86 21 86 21 98 29 98Q37 98 37 86V74Q31 81 24 81C10 81 1 70 1 53 1 36 12 23 28 23 38 23 40 28 48 24 60 19 61 24 58 36ZM36 44C36 36 34 32 30 32 25 32 23 40 23 52 23 65 26 70 30 70 34 70 36 66 36 58Z"/>
+</g></svg>
+</h1><p>I’m a <strong>data infrastructure engineer at Valon</strong>. One of my team’s projects is a Slack bot that checks yesterday’s cloud spend and decides when to flag a high bill.</p><div class="links"><a data-contact href="https://www.linkedin.com/in/jameskang2357">Contact</a><a href="https://github.com/jameskang2357">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a href="https://www.linkedin.com/in/jameskang2357">LinkedIn <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div></section><div class="content"><section id="work"><div class="block-head"><h2>Work</h2><a href="/img/resume.pdf">Résumé <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div><div class="job-list"><article><div class="who"><h3>Valon</h3><span>Feb 2026 — Now</span></div><div class="role">Data Infrastructure Engineer</div><p>My team of three runs data warehouses for multiple projects and tenants. We connect internal and third-party sources, automate routine tasks, and keep infrastructure changes auditable.</p></article><article><div class="who"><h3>BILL</h3><span>Feb 2022 — Dec 2025</span></div><div class="role">Data Engineer</div><p>I ran batch and streaming pipelines for billing, risk, and compliance. Our changes brought AWS costs down by over 20%.</p></article><article><div class="who"><h3>Avant</h3><span>Nov 2020 — Feb 2022</span></div><div class="role">Software Developer</div><p>I worked in React and Kotlin and built data pipelines that cut extraction and model training time by over 40%.</p></article></div></section><section id="projects"><div class="block-head"><h2>Side projects</h2></div><div class="projects"><a href="https://haechi.ai/" class="project"><div class="visual"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="drawing" viewBox="0 0 300 192" fill="none" stroke="#142644" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+ <ellipse stroke="none" fill="#96accd" opacity=".48" cx="150" cy="161" rx="107" ry="11"/>
+ <g transform="rotate(12 198 110)">
+  <rect fill="#f08a61" x="143" y="64" width="109" height="81" rx="5"/>
+  <path fill="#ffcc94" d="M146 69q2-5 7-5h98q5 0 5 5v69q0 4-5 4h-99q-6 0-6-6Z"/>
+  <path d="M149 140l44-43q7-5 14 0l47 42"/>
+  <path fill="#ffecbb" d="M148 67q0-3 7-3h94q6 0 6 4l-47 43q-6 5-11 0Z"/>
+  <g transform="translate(202 108)">
+    <circle fill="#ef734c" r="14"/>
+    <path d="M0-6V2m0 5v.2" stroke-width="3.3"/>
+  </g>
+  <path stroke-width="1.75" d="M220 132h26m-15-5h9"/>
+ </g>
+ <g transform="rotate(-13 122 95)">
+   <rect fill="#8baad4" x="74" y="24" width="86" height="143" rx="14"/>
+   <path d="M75 148l83-2v9q-2 12-13 12H88q-12 0-13-12Z" fill="url(#dots)" stroke="none"/>
+   <rect fill="#fffbed" x="79" y="21" width="86" height="143" rx="14"/>
+   <rect fill="#416dde" x="85" y="28" width="74" height="129" rx="10"/>
+   <rect fill="url(#raster)" stroke="none" x="86" y="29" width="72" height="127" rx="9"/>
+   <path fill="#142644" d="M106 29h33l-2 6h-29Z"/>
+   <path d="M116 32h12" stroke="#c8d9f7" stroke-width="1"/>
+   <circle r="25" cx="122" cy="82" stroke-width="1.8" fill="#fffbed"/>
+   <path d="M113 68q-7 4-4 11c5 12 14 19 22 17q7-4 5-7l-7-6-5 4q-6-2-7-8l4-5-5-6Z" stroke-width="2" fill="#73c3a3"/>
+   <circle fill="#ff865e" cx="104" cy="130" r="9"/>
+   <circle fill="#7dcaad" cx="140" cy="130" r="9"/>
+   <path d="M101 127l6 6m-6 0 6-6m29 3 3 3 5-6" stroke-width="1.9"/>
+   <path d="M111 148h22M90 59V42" stroke="#c9dfff" stroke-width="2"/>
+ </g>
+ <g stroke-width="3.4">
+  <path d="M51 52q-11 11 2 26M41 47q-15 17 0 38"/>
+  <path d="M169 24q13 7 9 21M176 15q16 8 12 32"/>
+ </g>
+ <g fill="#ffc569" stroke-width="2.2"><use href="#gleam" transform="translate(226 40) scale(.94)"/><use href="#gleam" transform="translate(62 117) scale(.65)"/></g>
+</svg>
+</div><h3>Haechi AI <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></h3><p>A prototype to help older adults check suspicious calls or photos of mail and get a second opinion from family.</p></a><a href="https://eugenesushi.com/" class="project"><div class="visual"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="drawing" viewBox="0 0 300 192" fill="none" stroke="#142644" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+ <ellipse stroke="none" fill="#be8a66" opacity=".24" cx="150" cy="153" rx="128" ry="17"/>
+ <g fill="#ffbd7f">
+  <path d="M119 95l154-80 4 7-157 76Z"/>
+  <path d="M127 94l158-52 2 7-159 48Z"/>
+ </g>
+ <g stroke-width="1.8"><path d="M255 25l3 6m-9-3 3 6m13 15 2 6m-8-4 2 6"/></g>
+ <path fill="#8cb2e4" d="M26 118q6 44 123 44 112 0 124-44Z"/>
+ <ellipse cx="149.5" cy="118" rx="123.5" ry="34" fill="#fffbed"/>
+ <ellipse cx="149.5" cy="118" rx="106" ry="26" fill="#d4e6f9" stroke-width="1.75"/>
+ <g transform="translate(162 15) rotate(9 42 80)">
+  <path fill="#1c3553" d="M3 52v42c-2 29 75 30 76 0V52Z"/>
+  <path d="M12 68l1 24m4-21v15m53-12v20" stroke="#597388" stroke-width="2.8"/>
+  <path fill="#fffbed" d="M3 52c0-24 75-28 76 0 0 27-76 25-76 0Z"/>
+  <path fill="#f88155" d="M25 54q1-10 15-10 15 0 18 10-8 12-31 4Z" stroke-width="2"/>
+  <path fill="#73b889" d="M46 43q21-2 16 10-8 4-16-10Z" stroke-width="2"/>
+  <path d="M15 51l4-3m8-5 3-1m31 18 4-3m-44 1 3 2m11 4 5 1m18-26 3 1" stroke-width="1.8"/>
+  <path d="M27 81v5m28-5v5m-20 3q6 8 12 0" stroke="#fffbed" stroke-width="3.4"/>
+  <path d="M21 90h4m31 0h4" stroke="#f18c64" stroke-width="3"/>
+ </g>
+ <path fill="#89bf8c" d="M218 125q-2-8 6-9 4-13 10-14 11 0 11 11 9 5 4 10t-31 2Z"/>
+ <path d="M228 119q5-7 12-3" stroke-width="2"/>
+ <g transform="rotate(-9 112 96)">
+  <path fill="#fffbed" d="M60 90c-7 5-7 15-3 20-8 8 2 19 10 17 2 7 13 6 19 3q12 7 21 1 10 7 19 0c6 4 17 7 23 0 15 4 22-6 19-12q8-6 2-16 6-11-4-17Z"/>
+  <path fill="url(#dots)" d="M66 105q28 6 61-2 22-7 27 1 9 18-6 27c11 4 20-4 18-11q7-5 2-18 4-8-4-12l-107 3Z" stroke="none"/>
+  <path fill="#f7895e" d="M40 99q0-27 25-39 31-14 73-7 33 6 42 38 5 17-15 12-53-13-108 2-17 4-17-6Z"/>
+  <path d="M55 98q5-21 27-34m-3 26q11-25 23-32m2 28q8-18 21-27m4 27q8-13 18-18m5 21 11-8" stroke="#ffd3ad" stroke-width="5"/>
+  <path d="M58 81q14-17 28-20" stroke="#ffedd4" stroke-width="2.5"/>
+  <path d="M70 114l3-2m-8 6 2 2m14 3-3 1m64-13 3 1m-8 6 1 3" stroke-width="1.7"/>
+  <path d="M96 109v6m29-6v6m-21 2q6 7 12 0" stroke-width="3.2"/>
+  <path d="M88 118h4m35 0h4" stroke="#f18c64" stroke-width="3.4"/>
+ </g>
+ <g fill="#ffc569" stroke-width="2.2"><use href="#gleam" transform="translate(59 37) scale(.94)"/><use href="#gleam" transform="translate(266 84) scale(.72)"/><use href="#gleam" transform="translate(98 23) scale(.5)"/></g>
+</svg>
+</div><h3>Sushi Ya <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></h3><p>An online menu and ordering site for a sushi restaurant in Eugene, Oregon.</p></a></div></section><footer><a href="#top">Back to top ↑</a></footer></div></main><script>
+const pet = document.querySelector('.cat-button');
+pet.addEventListener('click',()=>{
+  pet.setAttribute('aria-pressed',pet.getAttribute('aria-pressed') !== 'true');
+});
+</script><script src="/preview/editions/contact.js"></script></body></html>
